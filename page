@@ -1,4 +1,5 @@
 <!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Aomi — Design Atlas, Vol. 01</title><meta name="claude:search" content="Aomi’s brand and product design atlas. Eight interactive chapters cover philosophy, color, typography, material, geometry, motion, voice and applications, with token downloads. It links to a live component registry and a mock Chat that runs on synthetic data. Also a style guide, brand book or design system.">
+<script>/* #registry and #chat open those pages, so a shared link can point at them */if(/^#(registry|chat)$/.test(location.hash))location.replace(location.hash.slice(1)+'.html')</script>
 <style>STYLE</style>
 <body>
 <a class="skip" href="#philosophy">Skip to the first chapter</a>
@@ -9,7 +10,7 @@
 <div class="intro"><small><b class="star">✦</b> Aomi Labs　 /　 Vol. 01</small>
 <h1>Design<br><em>Atlas</em></h1>
 <p>Human intent. Machine precision.</p>
-<button class="primary" onclick="location.hash='philosophy'">Explore atlas <span>↓</span></button></div>
+<button class="primary" onclick="location.hash='philosophy'">Explore atlas <span>↓</span></button><div class="also"><a class="primary" href="registry.html">Component registry <span>→</span></a><a class="primary" href="chat.html">Mock Chat <span>→</span></a></div></div>
 <div class="credit"><small>Fig. 00　/　Orbital study</small><button class="pause" aria-label="Pause motion">Ⅱ</button></div>
 </div>
 <nav aria-label="Chapters"></nav>

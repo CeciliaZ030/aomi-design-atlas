@@ -178,7 +178,7 @@ draw($('#waves'),(c,w,h,t)=>{
  }
 })
 all('[data-plate]').forEach(b=>b.onclick=()=>{let img=b.querySelector('img');$('#plate img').src=img.src;$('#plate img').alt=img.alt;$('#plate p').textContent=['The Observatory　/　Tilt the rings and keep one horizon level to anchor the scene.','The Pool　/　Reflect the pearl in moving water to make weightlessness visible.','The Cathedral　/　Repeat a tiny lace motif at architectural scale.'][+b.dataset.plate];$('#plate').showModal()})
-$('#contents .list').innerHTML='<a href="#cover">Cover<span>↑</span></a>'+$('nav').innerHTML
+$('#contents .list').innerHTML='<a href="#cover">Cover<span>↑</span></a>'+$('nav').innerHTML+'<a href="registry.html">Component registry<span>→</span></a><a href="chat.html">Mock Chat<span>→</span></a>'
 all('[data-open]').forEach(b=>b.onclick=()=>$('#'+b.dataset.open).showModal())
 all('dialog').forEach(d=>{d.onclick=e=>{if(e.target===d||e.target.closest('.close,a'))d.close()}})
 let timer
