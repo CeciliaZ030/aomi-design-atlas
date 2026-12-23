@@ -4,7 +4,7 @@
  * source by scripts/inventory.mjs, so nothing is typed here twice.
  * scripts/docs.mjs reads the first line of each entry: keep it on one line.
  */
-import { useState, type ComponentType, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { projectCommitLifecycle, type CommitView, type Display, type DisplayChip } from "@aomi-labs/client";
 import { buildTraceItems } from "@aomi-labs/client/trace";
 import { ActionsMenu } from "@/account/account-management/controls";
@@ -66,7 +66,7 @@ import { backend, Runtime } from "../mock/product";
 import { review, stage, USDC, type Finding } from "../mock/story";
 import { MODELS } from "../mock/routes";
 import { useSyntheticWallet } from "../mock/wallet";
-import { Ask, Card, Label, Named, OpenMenu, Pair, Reduced, Row, Stack, Turn, Window } from "./kit";
+import { Ask, Card, Label, Named, OpenMenu, Pair, Reduced, Replay, Row, Stack, Turn, Window } from "./kit";
 
 /** mirror: production as it is. extended: a production component Atlas v2 changes. proposed: new. */
 export type Kind = "mirror" | "extended" | "proposed";
@@ -132,12 +132,64 @@ const LIFECYCLE: [string, CommitView, Parameters<typeof projectCommitLifecycle>[
 
 const STATES: [MotifState, string][][] = [
   [[{ name: "pearl", state: "open" }, "Asked"], [{ name: "pearl", state: "held" }, "Waiting for you"], [{ name: "pearl", state: "set" }, "Done"]],
-  [[{ name: "thread", state: "loose" }, "Not connected"], [{ name: "thread", state: "joined" }, "Connected"]],
-  [[{ name: "orbit", state: "still" }, "Route chosen"], [{ name: "orbit", state: "working" }, "Working"]],
-  [[{ name: "veil", layers: 0 }, "No guard coverage"], [{ name: "veil", layers: 2 }, "Limited coverage"], [{ name: "veil", layers: 3 }, "Full coverage"]],
+  [[{ name: "thread", state: "loose" }, "Connecting"], [{ name: "thread", state: "joined" }, "Connected"]],
+  [[{ name: "orbit", state: "working" }, "Working"], [{ name: "orbit", state: "still" }, "Route chosen"]],
+  [[{ name: "veil", checking: true }, "Checking"], [{ name: "veil", layers: 3 }, "Full coverage"], [{ name: "veil", layers: 2 }, "Limited coverage"], [{ name: "veil", layers: 0 }, "No guard coverage"]],
   [[{ name: "ripple", state: "sending" }, "Sending"], [{ name: "ripple", state: "landed" }, "Confirmed"], [{ name: "ripple", state: "broken" }, "Failed"]],
   [[{ name: "horizon", left: 1 }, "Fresh quote"], [{ name: "horizon", left: 0.35 }, "Expires soon"], [{ name: "horizon", left: 0 }, "Expired"]],
 ];
+/** Color only where the state itself is good, urgent or bad. */
+const TONE: Record<string, string> = {
+  "Waiting for you": "text-aomi-warning", Done: "text-aomi-success", "Full coverage": "text-aomi-success", "Limited coverage": "text-aomi-warning",
+  Confirmed: "text-aomi-success", Failed: "text-aomi-danger", "Expires soon": "text-aomi-warning", Expired: "text-aomi-danger",
+};
+/** A sun that sets to where the state leaves it, so the time running out can be seen. */
+function Sunset({ to, className }: { to: number; className: string }) {
+  const [left, setLeft] = useState(to);
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const from = to === 1 ? 1 : Math.min(1, to + 0.5), start = performance.now(), ms = to ? 2400 : 480;
+    let frame = 0;
+    const tick = (now: number) => { const at = Math.min(1, (now - start) / ms); setLeft(from + (to - from) * at); if (at < 1) frame = requestAnimationFrame(tick); };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [to]);
+  return <Motif name="horizon" left={left} className={className} />;
+}
+/** One form and its states. They play when the row comes into view, and again when you point at one. */
+function SignalRow({ row, run }: { row: [MotifState, string][]; run: number }) {
+  const name = row[0]![0].name;
+  const ref = useRef<HTMLLIElement>(null);
+  const [seen, setSeen] = useState(0);
+  const [again, setAgain] = useState<Record<string, number>>({});
+  useEffect(() => {
+    const watch = new IntersectionObserver(([entry]) => { if (entry?.isIntersecting) setSeen((n) => n + 1); }, { threshold: 0.6 });
+    if (ref.current) watch.observe(ref.current);
+    return () => watch.disconnect();
+  }, []);
+  return (
+    <li ref={ref} className="flex flex-col gap-3 px-5 py-4">
+      <span><span className="type-row font-medium capitalize">{name}</span> <span className="type-meta text-aomi-muted">{MEANING[name][1]}</span></span>
+      <span className="flex flex-wrap gap-x-6 gap-y-2">{row.map(([motif, word]) => {
+        const key = `${run}-${seen}-${again[word] ?? 0}`, look = `size-5 ${TONE[word] ?? "text-aomi-muted"}`;
+        return (
+          <span key={word} className="type-meta flex items-center gap-2 whitespace-nowrap" onPointerEnter={() => setAgain((n) => ({ ...n, [word]: (n[word] ?? 0) + 1 }))}>
+            {motif.name === "horizon" ? <Sunset key={key} to={motif.left ?? 1} className={look} /> : <Motif key={key} {...motif} className={look} />}{word}
+          </span>
+        );
+      })}</span>
+    </li>
+  );
+}
+function Signals() {
+  const [run, setRun] = useState(0);
+  return (
+    <div className="r-turn">
+      <ul className="border-aomi-border divide-aomi-border-soft bg-aomi-raised rounded-card m-0 list-none divide-y border p-0">{STATES.map((row) => <SignalRow key={row[0]![0].name} row={row} run={run} />)}</ul>
+      <div className="r-controls"><Replay onClick={() => setRun(run + 1)} /></div>
+    </div>
+  );
+}
 export const MEANING: Record<MotifState["name"], [string, string]> = {
   pearl: ["Intent", "Something you asked for that has not happened yet. It fills when it is done."],
   thread: ["Connection", "Two things that belong together: a wallet and a chat, one step and the next."],
@@ -168,22 +220,22 @@ const WORDS = { kind: "form", title: "Name", fields: [{ name: "name", label: "Wh
 const STEPS = { kind: "form", title: "Before I prepare this", fields: [AMOUNT.fields[0], LIMIT.fields[0], { name: "notify", label: "Tell you when the rate drops?", field_type: "boolean", required: false }] };
 
 const ask: Entry[] = [
-  { id: "option-list", name: "Option list", code: "QuestionDock", source: "composer/question/question-dock.tsx", also: ["composer/question/field.tsx"], kind: "mirror", who: "Aomi asks: one radio field", when: "The request is clear but one choice is missing, and the options are few and known.", tall: 590,
-    shape: ["The question is the title. No chat text repeats it.", "Each option is a full row with one line that helps you choose.", "The safer option is marked and already chosen.", "Continue is the only ink button. Skip stays quiet beside it.", "You can always answer in your own words below."],
+  { id: "option-list", name: "Option list", code: "QuestionDock", source: "composer/question/question-dock.tsx", also: ["composer/question/field.tsx"], kind: "extended", who: "Aomi asks: one radio field", note: "The title gets more room above it, the options line up with it, Continue loses its arrow and the chosen dot is black.", when: "The request is clear but one choice is missing, and the options are few and known.", tall: 590,
+    shape: ["The question is the title. No chat text repeats it.", "Each option is a full row with one line that helps you choose.", "The safer option is marked and already chosen.", "Continue is the only filled button. Skip stays quiet beside it.", "The title has more room above it than beside it, and the options start on its left edge.", "You can always answer in your own words below."],
     data: ["Pending question", json(LIMIT)], Demo: () => <Ask id="options" message="Supply 1,200 USDC to Aave on Base" steps={LOOKED} request={LIMIT} reply="Got it. I’ll prepare the approval and the supply with that limit." height={590} /> },
-  { id: "checklist", name: "Checklist", code: "QuestionField", source: "composer/question/field.tsx", kind: "mirror", who: "Aomi asks: one multi-select field", when: "More than one answer can be right at the same time.", tall: 640,
+  { id: "checklist", name: "Checklist", code: "QuestionField", source: "composer/question/field.tsx", kind: "extended", who: "Aomi asks: one multi-select field", note: "The chosen box is black. Production uses blue.", when: "More than one answer can be right at the same time.", tall: 640,
     shape: ["Same rows as the option list, so nothing new to learn.", "The footer says how many you may pick.", "Continue stays off until something is picked.", "Three to six options. A longer list should be a search."],
     data: ["Pending question", json(MARKETS)], Demo: () => <Ask id="checklist" message="Compare lending rates for my USDC" steps={LOOKED.slice(0, 1)} request={MARKETS} reply="Thanks. I’ll compare just those." height={640} /> },
-  { id: "amount", name: "Amount", code: "QuestionField", source: "composer/question/field.tsx", kind: "mirror", who: "Aomi asks: one amount field", when: "The only thing missing is how much, and the balance is known.", tall: 580,
+  { id: "amount", name: "Amount", code: "QuestionField", source: "composer/question/field.tsx", kind: "extended", who: "Aomi asks: one amount field", note: "The slider is black. Production uses blue.", when: "The only thing missing is how much, and the balance is known.", tall: 580,
     shape: ["The number is the largest thing on the card.", "Typing, the slider and the presets all change the same value.", "The most you can use is written at the end of the track.", "What stays in the wallet updates in the footer.", "Too much or too little is explained next to the number, and Continue turns off."],
     data: ["Pending question", json(AMOUNT)], Demo: () => <Ask id="amount" message="Supply USDC to Aave on Base" steps={LOOKED} request={AMOUNT} reply="Thanks. Next I’ll prepare the supply for you to review." height={580} /> },
-  { id: "split", name: "Split", code: "QuestionField", source: "composer/question/field.tsx", kind: "mirror", who: "Aomi asks: one split field", when: "One amount goes to exactly two places.", tall: 620,
+  { id: "split", name: "Split", code: "QuestionField", source: "composer/question/field.tsx", kind: "extended", who: "Aomi asks: one split field", note: "The slider is black. Production uses blue.", when: "One amount goes to exactly two places.", tall: 620,
     shape: ["Both sides are always visible and always add up.", "Each side shows its share and the exact amount.", "Three presets cover the usual answers."],
     data: ["Pending question", json(SPLIT)], Demo: () => <Ask id="split" message="Split 1,200 USDC between Aave and Morpho" steps={LOOKED.slice(0, 1)} request={SPLIT} reply="Good. I’ll prepare both deposits with that split." height={620} /> },
-  { id: "written-answer", name: "Written answer", code: "QuestionDock", source: "composer/question/question-dock.tsx", kind: "mirror", who: "Aomi asks: one text field", when: "Only words will do: a name, a reason, an address.", tall: 430,
+  { id: "written-answer", name: "Written answer", code: "QuestionDock", source: "composer/question/question-dock.tsx", kind: "extended", who: "Aomi asks: one text field", note: "More room above the title. Continue loses its arrow.", when: "Only words will do: a name, a reason, an address.", tall: 430,
     shape: ["You answer in the message box you already use. There is no second input.", "The placeholder is an example answer, not an instruction.", "Continue stays off until you write something."],
     data: ["Pending question", json(WORDS)], Demo: () => <Ask id="words" message="Buy 50 USDC of ETH every Monday" steps={[quiet("Opened", "schedules")]} request={WORDS} reply="Saved under that name." height={430} /> },
-  { id: "steps", name: "Several questions", code: "QuestionDock", source: "composer/question/question-dock.tsx", kind: "mirror", who: "Aomi asks: two or more fields", when: "Two or three things are missing and they belong to one action.", tall: 580,
+  { id: "steps", name: "Several questions", code: "QuestionDock", source: "composer/question/question-dock.tsx", kind: "extended", who: "Aomi asks: two or more fields", note: "More room above the title. Next loses its arrow.", when: "Two or three things are missing and they belong to one action.", tall: 580,
     shape: ["One question at a time, with “1 of 3” in the corner.", "Back keeps what you already answered.", "Next becomes Continue on the last question.", "Skip all drops the whole request, never half of it.", "Optional questions say so."],
     data: ["Pending question", json(STEPS)], Demo: () => <Ask id="steps" message="Supply USDC to Aave on Base" steps={LOOKED} request={STEPS} reply="That’s everything I need. I’ll prepare it for you to review." height={580} /> },
 ];
@@ -201,9 +253,9 @@ const ORDER = {
 };
 function Review({ request, id, sent = "Sent to the synthetic wallet.", ...props }: { request: unknown; id: string; sent?: string } & Partial<Parameters<typeof TransactionReview>[0]>) {
   const [state, setState] = useState<"open" | "sending" | "sent" | "rejected">("open");
-  if (state === "sent" || state === "rejected") return <div role="status" className="r-panel border-aomi-border bg-aomi-raised rounded-card border p-4"><p className="type-row m-0">{state === "sent" ? sent : "Rejected. Nothing was sent."}</p><p className="type-meta text-aomi-muted m-0 mt-1">{state === "sent" ? "Follow it under Past transactions." : "Your balances are where they were."}</p></div>;
+  if (state === "sent" || state === "rejected") return <div role="status" className="r-panel border-aomi-border bg-aomi-raised rounded-card border p-5"><p className="type-row m-0">{state === "sent" ? sent : "Rejected. Nothing was sent."}</p><p className="type-meta text-aomi-muted m-0 mt-1">{state === "sent" ? "Follow it under Past transactions." : "Your balances are where they were."}</p></div>;
   return (
-    <div className="r-panel">
+    <div className="r-panel border-aomi-border bg-aomi-raised rounded-card border p-5 [&>section]:mt-0">
       <TransactionReview
         review={{ id, revision: 1, request: request as never, details: detail }} supportedChains={[{ id: 8453, name: "Base" }] as never} submitting={state === "sending"}
         onApprove={() => { setState("sending"); setTimeout(() => setState("sent"), 1800); }} onReject={() => setState("rejected")} {...props}
@@ -244,10 +296,10 @@ function Expiries() {
 }
 
 const signing: Entry[] = [
-  { id: "review", name: "Transaction review", code: "TransactionReview", source: "sidebar/activity/transaction-review.tsx", also: ["sidebar/activity/wallet-impact.tsx"], kind: "extended", motif: "veil", who: "The runtime shows it when a transaction is ready", note: "New: the action bar at the foot, the coverage mark, the quote’s time left and the contract calls at Pro. Send turns off once a quote expires.", when: "Every time Aomi prepares a transaction. The model can’t skip it or restyle it.",
-    shape: ["Amounts are the largest thing on the card. What leaves comes first, then what arrives.", "Then what you allow and to whom, in the same row shape.", "The simulation and the guard’s coverage sit just above the button.", "One ink button sends. Reject is always one press.", "A block or a failed simulation removes Send. Only Reject is left.", "Pro adds every check and contract call. Warnings show at both levels."],
+  { id: "review", name: "Transaction review", code: "TransactionReview", source: "sidebar/activity/transaction-review.tsx", also: ["sidebar/activity/wallet-impact.tsx"], kind: "extended", motif: "veil", who: "The runtime shows it when a transaction is ready", note: "New: no box of its own inside the panel, labels that are never cut, the coverage mark, the quote’s time left and the contract calls at Pro. Send turns off once a quote expires.", when: "Every time Aomi prepares a transaction. The model can’t skip it or restyle it.",
+    shape: ["Amounts are the largest thing on the card. What leaves comes first, then what arrives.", "Then what you allow and to whom, in the same row shape.", "The simulation and the guard’s coverage sit just above the button.", "Send is the one filled button. Reject sits beside it in wine text, only as wide as its word.", "Labels are never cut. In a tight panel the wallet mark goes first, then the words shorten to “Send 2”.", "A block or a failed simulation removes Send. Reject turns solid wine, because it is the only choice.", "Pro adds every check and contract call. Warnings show at both levels."],
     data: ["Pending action", json({ type: "execute_evm", transactions: supply().transactions, simulation: { status: "passed", balanceChanges: supply().simulation.balanceChanges.map(({ symbol, amount, direction }) => ({ symbol, amount, direction })) } })], Demo: ReviewDemo },
-  { id: "signature", name: "Signature request", code: "TransactionReview", source: "sidebar/activity/transaction-review.tsx", kind: "extended", who: "The runtime shows it when a message needs signing", note: "New: the action bar at the foot.", when: "A signature is enough: an order, a permit or a sign-in. No transaction is sent and there is no network fee.",
+  { id: "signature", name: "Signature request", code: "TransactionReview", source: "sidebar/activity/transaction-review.tsx", kind: "extended", who: "The runtime shows it when a message needs signing", note: "New: no box of its own inside the panel, and labels that are never cut.", when: "A signature is enough: an order, a permit or a sign-in. No transaction is sent and there is no network fee.",
     shape: ["Say what the signature allows before showing any raw data.", "The button says Sign, never Send.", "“At least” is written out when an amount is a minimum.", "The full message is one press away and never cut."],
     data: ["Pending action", json({ type: "sign", payloads: ORDER.payloads })], Demo: () => <Turn ask="Buy ETH with 1,000 USDC if it falls to $3,200" steps={[step("Prepared", "limit order", { tier: 1, icon: "glyph:order", chips: [BASE, amount(BASE, "1000", "USDC"), STAGED] })]} panel after="This is a signature, not a transaction. It costs nothing."><Review id="order" request={ORDER} sent="Signed. The order is open." /></Turn> },
   { id: "progress", name: "Transaction progress", code: "TransactionCard", source: "sidebar/activity/transactions.tsx", kind: "extended", motif: "thread", who: "The runtime shows it above the review", note: "Four separate bars become one line with a mark at each finished step.", when: "From the moment a transaction is prepared until it is signed.",
@@ -303,7 +355,7 @@ const answers: Entry[] = [
   { id: "background-task", name: "Background task", code: "SubagentRow", source: "sidebar/activity/subagent-row.tsx", kind: "mirror", who: "The runtime shows it when Aomi hands off work", when: "A longer job runs beside the chat.",
     shape: ["One line with the task’s name and state.", "Press it to read what it found, or why it stopped.", "A stalled task says Stalled. It doesn’t keep spinning."],
     Demo: () => <Card className="r-panel divide-aomi-border-soft divide-y px-4 py-1"><SubagentRow agent={run("Compare lending rates", "running")} /><SubagentRow agent={run("Read the vault contract", "completed", "The owner can withdraw every deposit. There is no delay.")} /><SubagentRow agent={run("Check the bridge history", "failed", "The explorer didn’t answer. Try again in a minute.")} /></Card> },
-  { id: "low-credit", name: "Out of credit", code: "CreditNotice", source: "controls/payment-required-gate.tsx", kind: "mirror", who: "The runtime shows it when a request can’t be paid for", when: "The account has too little credit for this request.",
+  { id: "low-credit", name: "Out of credit", code: "CreditNotice", source: "controls/payment-required-gate.tsx", kind: "extended", who: "The runtime shows it when a request can’t be paid for", note: "The link is black with an underline. Production uses blue.", when: "The account has too little credit for this request.",
     shape: ["Say what happened in one sentence, then give the one fix.", "It sits above the message box, so your text is kept.", "Once funds arrive it says you can try again."], Demo: () => <CreditNotice /> },
 ];
 
@@ -355,30 +407,31 @@ const menus: Entry[] = [
 
 /* ---------- controls ---------- */
 const controls: Entry[] = [
-  { id: "button", name: "Button", code: "AomiButton", source: "ui/aomi/button.tsx", kind: "mirror", who: "On every surface", when: "Pressing it does something. If it only goes somewhere, use a link.",
-    shape: ["One ink button per view: the action that commits.", "Manage, Add and Open are gray. They are never ink.", "Cancel is plain text. Reject is pale red.", "Solid red only for the last step of something you can’t undo.", "Disabled keeps its label, and something near it says why."],
+  { id: "button", name: "Button", code: "AomiButton", source: "ui/aomi/button.tsx", kind: "extended", who: "On every surface", note: "Primary is warm charcoal, Reject and Remove are wine, and a button that is off is plain gray. Production uses near-black and pale pink.", when: "Pressing it does something. If it only goes somewhere, use a link.",
+    shape: ["One charcoal button per view: the action that commits. It has no arrow.", "Manage, Add and Open are gray.", "Cancel is plain text.", "Solid wine removes, disconnects or refuses when it is the only choice.", "Beside a charcoal button, Reject is wine text in a thin outline.", "Off is plain gray, whatever the button was. Something near it says why."],
     Demo: () => <Stack>
       <Row label="Commits"><AomiButton variant="primary">Send transaction</AomiButton><AomiButton variant="primary" disabled>Send transaction</AomiButton></Row>
       <Row label="Everything else"><AomiButton>Add funds</AomiButton><AomiButton disabled>Add funds</AomiButton></Row>
       <Row label="Steps back"><AomiButton variant="ghost">Cancel</AomiButton><AomiButton variant="ghost" disabled>Cancel</AomiButton></Row>
-      <Row label="Refuses, removes"><AomiButton variant="danger">Reject</AomiButton><AomiButton variant="danger" disabled>Reject</AomiButton><AomiButton variant="danger-fill">Remove wallet</AomiButton></Row>
+      <Row label="Removes, refuses"><AomiButton variant="danger">Remove wallet</AomiButton><AomiButton variant="danger">Reject request</AomiButton><AomiButton variant="danger" disabled>Remove wallet</AomiButton></Row>
+      <Row label="Refuses, beside the main button"><AomiButton variant="danger-outline">Reject</AomiButton><AomiButton variant="primary">Send transaction</AomiButton></Row>
       <Row label="Small, for rows"><AomiButton size="sm">Manage</AomiButton><AomiButton size="sm" variant="ghost">Dismiss</AomiButton></Row>
     </Stack> },
-  { id: "icon-button", name: "Icon button", code: "AomiButton", source: "ui/aomi/button.tsx", kind: "mirror", who: "In toolbars and at the end of rows", when: "Space is tight and the mark is one everyone knows: close, copy, add.",
+  { id: "icon-button", name: "Icon button", code: "AomiButton", source: "ui/aomi/button.tsx", kind: "extended", who: "In toolbars and at the end of rows", note: "Pressed is one step darker than hover.", when: "Space is tight and the mark is one everyone knows: close, copy, add.",
     shape: ["It always has a name for screen readers, and a tooltip.", "Gray fill when it stands alone, none inside a row.", "If you’d have to explain the mark, use words."],
     Demo: () => <TooltipProvider><Row>{([["Add", PlusIcon, "secondary"], ["Copy address", CopyIcon, "ghost"], ["Close", XIcon, "ghost"]] as const).map(([name, Icon, variant]) => <Tooltip key={name}><TooltipTrigger asChild><AomiButton size="icon" variant={variant} aria-label={name}><Icon /></AomiButton></TooltipTrigger><TooltipContent>{name}</TooltipContent></Tooltip>)}<AomiButton size="icon" disabled aria-label="Add, unavailable"><PlusIcon /></AomiButton></Row></TooltipProvider> },
   { id: "segmented", name: "Segmented control", code: "Segmented", source: "ui/aomi/segmented.tsx", kind: "mirror", who: "In settings and over charts", when: "Two to four choices, all worth seeing, applied at once.",
-    shape: ["The choice is a raised pale tile, stronger than hover.", "It is never ink. Ink is for actions.", "Labels are one or two words.", "Arrow keys move the choice."],
+    shape: ["The choice is a raised pale tile, stronger than hover.", "It is never a dark fill. That is for actions.", "Labels are one or two words.", "Arrow keys move the choice."],
     Demo: () => { const [value, set] = useState("light"); const [range, setRange] = useState("30"); return <Stack><Row label="Regular"><Segmented label="Theme example" value={value} onChange={set} options={[{ value: "light", label: "Light" }, { value: "dark", label: "Dark" }, { value: "system", label: "System" }]} /></Row><Row label="Small"><Segmented size="sm" label="Range" value={range} onChange={setRange} options={[{ value: "1", label: "1D" }, { value: "7", label: "7D" }, { value: "30", label: "30D" }]} /></Row><Row label="One choice off"><Segmented label="Speed" value="normal" onChange={nothing} options={[{ value: "normal", label: "Normal" }, { value: "fast", label: "Fast", disabled: true }]} /></Row></Stack>; } },
-  { id: "switch", name: "Switch", code: "Switch", source: "ui/aomi/switch.tsx", kind: "mirror", who: "In settings", when: "A setting is on or off and takes effect at once.",
+  { id: "switch", name: "Switch", code: "Switch", source: "ui/aomi/switch.tsx", kind: "mirror", who: "In settings", note: "On is black. Production uses blue.", when: "A setting is on or off and takes effect at once.",
     shape: ["The label says what is on when it’s on.", "No Save button. If it needs one, use a checkbox.", "If turning it off costs something, confirm first."],
     Demo: () => { const [on, set] = useState(true); return <Card className="divide-aomi-border-soft divide-y"><DetailRow label="Notify me" hint="When a transaction confirms or fails"><Switch aria-label="Notify me" checked={on} onCheckedChange={set} /></DetailRow><DetailRow label="Weekly summary" hint="Every Monday"><Switch aria-label="Weekly summary" checked={!on} onCheckedChange={() => set(!on)} /></DetailRow><DetailRow label="Require approval" hint="Set by your wallet policy"><Switch aria-label="Require approval" checked disabled onCheckedChange={nothing} /></DetailRow></Card>; } },
-  { id: "tabs", name: "Tabs", code: "SectionTabs", source: "ui/aomi/section-tabs.tsx", kind: "mirror", who: "At the top of a panel", when: "One subject has two to five views.",
-    shape: ["The current tab is blue and underlined.", "Tabs stay on one line. They scroll before they wrap.", "Switching never loses what you typed."],
+  { id: "tabs", name: "Tabs", code: "SectionTabs", source: "ui/aomi/section-tabs.tsx", kind: "mirror", who: "At the top of a panel", note: "The current tab and its line are black. Production draws them blue.", when: "One subject has two to five views.",
+    shape: ["The current tab is black with a black underline. The others are gray.", "Tabs stay on one line. They scroll before they wrap.", "Switching never loses what you typed."],
     Demo: () => { const [tab, set] = useState<"Overview" | "Usage" | "Payments">("Overview"); return <Stack><SectionTabs label="Billing" items={["Overview", "Usage", "Payments"]} value={tab} onChange={set} /><p className="type-row text-aomi-muted m-0">{{ Overview: "$17.40 available", Usage: "$4.60 used in December", Payments: "Two payments" }[tab]}</p></Stack>; } },
-  { id: "nav-row", name: "Navigation row", code: "NavigationTab", source: "ui/aomi/navigation-tab.tsx", kind: "mirror", who: "In the settings sidebar", when: "You move between pages of one window.",
-    shape: ["The current page is pale blue with blue text.", "Hover is a paler fill with no blue, so it never looks chosen.", "Every row has a mark, or none do."],
-    Demo: () => { const [at, set] = useState("General"); return <div className="flex w-52 flex-col gap-0.5">{([["General", GearSixIcon], ["Account", WalletIcon], ["Connections", StackIcon]] as const).map(([name, Icon]) => <NavigationTab key={name} active={at === name} onClick={() => set(name)}><Icon className="size-4" /> {name}</NavigationTab>)}</div>; } },
+  { id: "nav-row", name: "Navigation row", code: "NavigationTab", source: "ui/aomi/navigation-tab.tsx", kind: "mirror", who: "In the settings sidebar", note: "The current page is gray. Production fills it pale blue with blue text.", when: "You move between pages of one window.",
+    shape: ["The current page is a soft gray fill with black text. No color: you press these all day.", "Hover is a paler gray, so it never looks chosen.", "Every row has a mark, or none do."],
+    Demo: () => { const [at, set] = useState("General"); return <div className="flex w-52 flex-col gap-1">{([["General", GearSixIcon], ["Account", WalletIcon], ["Connections", StackIcon]] as const).map(([name, Icon]) => <NavigationTab key={name} active={at === name} onClick={() => set(name)}><Icon className="size-4" /> {name}</NavigationTab>)}</div>; } },
   { id: "field", name: "Text field", code: "FormField", source: "ui/aomi/form-field.tsx", also: ["ui/input.tsx"], kind: "extended", who: "In forms", note: "Production’s field draws no edge, and no red edge on error. Atlas v2 draws both.", when: "You need a short piece of text.",
     shape: ["The label is always visible. A placeholder is not a label.", "The hint sits under the field. An error takes its place.", "The error says how to fix it.", "Disabled says who set it."],
     Demo: () => { const [value, set] = useState("Main wal/et"); const bad = /[^\w ]/.test(value); return <Pair><FormField label="Name" hint="Only you see this"><Input placeholder="Savings" /></FormField><FormField label="Wallet name" hint="Only you see this" error={bad ? "Use letters, numbers and spaces" : undefined}><Input value={value} aria-invalid={bad} onChange={(e) => set(e.target.value)} /></FormField><FormField label="Network" hint="Set by your wallet"><Input value="Base" disabled readOnly /></FormField></Pair>; } },
@@ -408,7 +461,7 @@ const cards: Entry[] = [
   { id: "action-row", name: "Action row", code: "ActionRow", source: "ui/aomi/action-row.tsx", kind: "mirror", who: "In sheets and account menus", when: "The whole row is the button.",
     shape: ["A caret means it opens another step.", "The one that removes something is red and last.", "Disabled rows stay and say why."],
     Demo: () => <Card><ActionRow icon={WalletIcon} label="Add a wallet" description="Connect one you already use" step onClick={nothing} /><ActionRow icon={CopyIcon} label="Export history" description="Nothing to export yet" disabled onClick={nothing} /><ActionRow icon={SignOutIcon} label="Disconnect" danger onClick={nothing} /></Card> },
-  { id: "table", name: "Table", code: "PaymentsTable", source: "account/usage/credits/payments-table.tsx", kind: "extended", note: "It looks the same. A screen reader can now read each cell with its column.", who: "In Billing. Other tables share its recipe", when: "Records have the same fields and people compare or look one up.",
+  { id: "table", name: "Table", code: "PaymentsTable", source: "account/usage/credits/payments-table.tsx", kind: "extended", note: "Column names are one step darker, with more room before Status. A screen reader can now read each cell with its column.", who: "In Billing. Other tables share its recipe", when: "Records have the same fields and people compare or look one up.",
     shape: ["A plain gray header, hairlines between rows, no stripes.", "Amounts line up on the right in even digits.", "Muted words for facts, full ink for the amount.", "On a phone each record becomes two lines."], Demo: () => <PaymentsTable entries={PAYMENTS} /> },
   { id: "header", name: "Section header", code: "SectionHeader", source: "ui/aomi/section-header.tsx", kind: "mirror", who: "Above a list or a card", when: "A page has more than one group.",
     shape: ["Name first, then how many.", "Longer help hides behind the question mark.", "One gray action at the far end."], Demo: () => <Stack><SectionHeader title="Connections" count={2} help="Sites and assistants that can use this account." action={<AomiButton size="sm">Add</AomiButton>} /><SectionHeader title="Wallets" detail="Two can sign" /></Stack> },
@@ -419,7 +472,7 @@ const cards: Entry[] = [
   { id: "status", name: "Status pill", code: "StatusPill", source: "ui/aomi/status-pill.tsx", kind: "extended", motif: "pearl", who: "At the end of a row", note: "The pending mark becomes a held pearl. Production spins a ring.", when: "Something has a state that can change.",
     shape: ["One or two words. The word carries the meaning, not the color.", "Green is done, amber needs you, red failed, gray is neutral.", "It isn’t a button and never looks like one."],
     Demo: () => <Stack><Row label="States"><StatusPill>Idle</StatusPill><StatusPill tone="accent">Signing</StatusPill><StatusPill tone="success">Active</StatusPill><StatusPill tone="warning">Needs renewal</StatusPill><StatusPill tone="danger">Failed</StatusPill></Row><Row label="Live, with a dot"><StatusPill tone="success" dot>Active</StatusPill><StatusPill tone="warning" dot>Needs renewal</StatusPill><StatusPill tone="danger" dot>Failed</StatusPill></Row><Row label="Pending"><PendingMark label="Activating" /><span className="type-row">Activating</span></Row></Stack> },
-  { id: "tag", name: "Tag", code: "Tag", source: "ui/aomi/status-pill.tsx", kind: "mirror", who: "Beside a name", when: "A name needs one fixed fact: a plan, a wallet family.",
+  { id: "tag", name: "Tag", code: "Tag", source: "ui/aomi/status-pill.tsx", kind: "mirror", who: "Beside a name", note: "The word is one step darker on its gray fill.", when: "A name needs one fixed fact: a plan, a wallet family.",
     shape: ["It never changes. If it can, it’s a status.", "One per name."], Demo: () => <Row><span className="type-row">Main wallet</span><Tag>EVM</Tag><span className="type-row ml-6">Your plan</span><Tag>Free</Tag></Row> },
   { id: "exact-amount", name: "Exact amount", code: "ExactAmount", source: "ui/exact-amount.tsx", kind: "mirror", who: "Wherever an amount is shortened", when: "The full number is too long for the row.",
     shape: ["Short on screen, exact on hover and to a screen reader.", "A minimum is rounded down and a spending limit up, so neither flatters."], Demo: () => <Row><span className="type-row tabular-nums"><ExactAmount shown="1,748" exact="1748.204417" sign="+" /> USDC</span><Label>Hover the number</Label></Row> },
@@ -438,8 +491,8 @@ const windows: Entry[] = [
     shape: ["The old name is selected, so you can type over it.", "Save stays off until something changed.", "If saving fails, it stays open and says so."],
     Demo: () => { const { rename, dialog } = useRenameDialog(); const [name, set] = useState("Main wallet"); return <Stack><Row label="Press it"><span className="type-row">{name}</span><AomiButton size="sm" onClick={() => rename({ title: "Rename wallet", value: name, onSave: (next) => set(next) })}>Rename</AomiButton>{dialog}</Row>
       <Named name="After a save that failed"><Window title="Rename wallet" footer={<><AomiButton variant="ghost">Cancel</AomiButton><AomiButton variant="primary">Save</AomiButton></>}><div className="flex flex-col gap-1.5"><span className="type-meta font-medium">Name</span><div className="border-aomi-field-ring bg-aomi-bg rounded-control type-control flex h-10 items-center gap-2 border px-3"><span className="flex-1">Savings wallet</span><span className="type-meta text-aomi-muted tabular-nums">14/60</span></div><p className="type-meta text-aomi-danger m-0">Couldn’t save that. Try again.</p></div></Window></Named></Stack>; } },
-  { id: "sheet", name: "Sheet", code: "AomiSheet", source: "ui/aomi/aomi-sheet.tsx", kind: "mirror", who: "After you start a short task", when: "A task has a few steps and shouldn’t lose your place.",
-    shape: ["One task per sheet, one ink button.", "It holds the page until you finish or close it.", "Focus goes back to what opened it."],
+  { id: "sheet", name: "Sheet", code: "AomiSheet", source: "ui/aomi/aomi-sheet.tsx", kind: "mirror", who: "After you start a short task", note: "A lighter shadow.", when: "A task has a few steps and shouldn’t lose your place.",
+    shape: ["One task per sheet, one charcoal button.", "It holds the page until you finish or close it.", "Focus goes back to what opened it."],
     Demo: () => { const [open, set] = useState(false); const body = <div className="p-6"><h3 className="type-title m-0">Add a wallet</h3><p className="type-row text-aomi-muted my-3">Choose how you want to connect. Nothing is shared until you confirm in your wallet.</p><AomiButton variant="primary" onClick={() => set(false)}>Done</AomiButton></div>; return <Stack><Row label="Press it"><AomiButton onClick={() => set(true)}>Open sheet</AomiButton></Row>{open && <AomiSheet onClose={() => set(false)}>{body}</AomiSheet>}<Named name="Open"><div inert className="border-aomi-border bg-aomi-raised rounded-shell shadow-modal max-w-[422px] border">{body}</div></Named></Stack>; } },
   { id: "settings", name: "Settings window", code: "SettingsModal", source: "account/settings-modal.tsx", also: ["ui/aomi/modal-shell.tsx", "account/general-settings.tsx"], kind: "extended", who: "From the account menu", note: "Atlas v2 moves focus into the window and back. Production leaves it behind the backdrop. General gains Review detail.", when: "You change how Aomi works for you, not for one chat.",
     shape: ["Six pages on the left, one open on the right.", "Changes apply at once. There is no Save for the whole window.", "Dangerous things sit last on their page.", "On a phone it fills the screen."],
@@ -448,11 +501,8 @@ const windows: Entry[] = [
 
 const signals: Entry[] = [
   { id: "motif", name: "Six signals", code: "Motif", source: "ui/aomi/motif.tsx", kind: "proposed", who: "Beside a word that says the same", when: "A state is worth recognizing at a glance: waiting, working, protected, sent.",
-    shape: ["Each mark means one thing everywhere.", "It always sits next to the word. It never replaces it.", "It moves only while the thing it names is happening.", "It is never decoration."],
-    Demo: () => <ul className="border-aomi-border divide-aomi-border-soft bg-aomi-raised rounded-card m-0 list-none divide-y border p-0">{STATES.map((row) => { const name = row[0]![0].name; return (
-      <li key={name} className="flex flex-col gap-2 px-4 py-3.5"><span><span className="type-row font-medium capitalize">{name}</span> <span className="type-meta text-aomi-muted">{MEANING[name][1]}</span></span>
-        <span className="flex flex-wrap gap-x-6 gap-y-1.5">{row.map(([motif, word]) => <span key={word} className="type-meta flex items-center gap-1.5 whitespace-nowrap"><Motif {...motif} className="text-aomi-accent" />{word}</span>)}</span></li>
-    ); })}</ul> },
+    shape: ["Each mark means one thing everywhere.", "It always sits next to the word. It never replaces it.", "What is still happening loops slowly. What has ended plays once, in under half a second, then rests.", "Marks are gray. Green, amber and red appear only when the state means it.", "With reduced motion every mark holds still and still reads.", "It is never decoration."],
+    Demo: Signals },
 ];
 
 export const GROUPS: Group[] = [
@@ -460,7 +510,7 @@ export const GROUPS: Group[] = [
   { id: "sign", title: "Review and sign", intro: "The runtime draws these from the transaction itself. The model can’t write, skip or restyle them, so what you read is what you sign.", entries: signing },
   { id: "answers", title: "Answers", intro: "What Aomi can put inside a reply. It names the data and these components draw it, so a figure in a chart is always the figure the tool returned.", entries: answers },
   { id: "menus", title: "Menus", intro: "Everything that opens over the page. They share one panel: a single outline, inset rows, a check on the choice and gray only under the pointer.", entries: menus },
-  { id: "controls", title: "Buttons and controls", intro: "The parts you press and type into. Ink is kept for the one action that commits.", entries: controls },
+  { id: "controls", title: "Buttons and controls", intro: "The parts you press and type into. The more often you touch something, the less color it gets.", entries: controls },
   { id: "cards", title: "Rows and cards", intro: "One card recipe: a single outline, 16 px corners, a hairline between rows. The most important thing is the largest, and color is only for state.", entries: cards },
   { id: "windows", title: "Windows", intro: "What takes over the page for a moment. Each one gives focus back to whatever opened it.", entries: windows },
   { id: "signals", title: "Signals", intro: "The brand’s six forms, reduced to small marks for state.", entries: signals },

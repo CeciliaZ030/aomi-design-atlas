@@ -1,15 +1,15 @@
 # From brand to product
 
-Orbital Romanticism is the brand. Humanist Futurism is the product. The brand can use large pictures, lace, pearls and haze. The product keeps four things from it: warm paper, one serif voice, six small forms and dark ink pills.
+Orbital Romanticism is the brand. Humanist Futurism is the product. The brand can use large pictures, lace, pearls and haze. The product keeps four things from it: near-white paper, one serif voice, six small forms and rounded charcoal buttons.
 
 ## Direction
 
-Cecilia chose the Vol. 01 page over the smoother second pass on December 23, 2026. These rules follow from that choice. They hold for the Atlas page. The registry and the product have their own rules below.
+Cecilia chose the Vol. 01 page over the smoother second pass on December 23, 2026. These rules follow from that choice. They hold for the pictures, layout and type of the Atlas page. Its colors now come from the same tokens as the registry and the Chat.
 
 - **Grain.** Every picture has fine film grain. A smooth gradient on its own is not finished.
-- **Plate and panel.** A wide picture or specimen joins a beige panel that explains it. The title sits on the left and the introduction on the right. A figure number sits in the corner.
-- **Warm all over.** The Atlas page is cream (`#faf6ee`) and its panels are beige (`#f1eade`).
-- **Print furniture.** Chapters are numbered, labels are set in small typewriter capitals, and buttons are dark ink pills.
+- **Plate and panel.** A wide picture or specimen joins a gray panel that explains it. The title sits on the left and the introduction on the right. A figure number sits in the corner.
+- **One set of tokens.** The page is near-white (`#fdfcfa`), its panels are the light gray fill (`#f3f1ed`) and its cards are white. The lines, buttons, chosen tabs and shadow are the product’s own. The warmth comes from the pictures.
+- **Print furniture.** Chapters are numbered, labels are set in small typewriter capitals, and buttons are charcoal pills.
 - **Own pictures.** Older Aomi artwork, such as the bubbles, the helmet and the shore, does not set the look.
 
 Inside the product there is no grain and no illustration. Text and numbers stay clean.
@@ -22,9 +22,9 @@ Cecilia chose her earlier Aomi tool UI page as the baseline for clarity, formali
 - **Two questions on every entry.** "Shows up when" says what brings the component on screen. "Ideal shape" says what must stay true.
 - **In its own setting.** A component that belongs to a chat turn is shown inside one, with the question that led to it. Replay runs the turn again.
 - **Every state is in view.** Menus and windows are drawn open, with the pointer on a row, after a search, with no match, loading and unavailable.
-- **One ink button per view.** It is the action that commits. Manage, Add and Open are gray. Cancel is plain text. Reject is pale red.
+- **One charcoal button per view.** It is the action that commits, and the only filled dark thing in view. It is 28 px tall inside a conversation and has no arrow. Manage, Add and Open are gray. Cancel is plain text.
 - **Chosen is stronger than hovered.** A segment is a raised pale tile. A menu row gets a check, and gray only follows the pointer.
-- **One card recipe.** One outline, a raised fill, hairlines between rows, and a tinted bar at the foot when there is something to press.
+- **One card recipe.** One outline, a raised fill, hairlines between rows, and one thin line above the buttons.
 - **What we changed is said once.** Each entry says whether it matches production, and what Atlas v2 changes.
 
 ## Three voices
@@ -39,13 +39,35 @@ Production sets amounts in Geist with tabular figures. Atlas v2 adds one utility
 
 ## Color
 
-The seven original colors are unchanged in the Atlas, and the warmer companion set sits beside them. The product uses values from both, adjusted where text needs more contrast. On December 24, 2026 Cecilia found the cream too yellow for the product and asked to tone it down. The product, the registry and the Chat now sit on a near-white page (`#fdfcfa`) with white cards and light, barely warm fills (`#f3f1ed`). The cream stays on the Atlas page. Coral is for brand moments. In the product, money leaving a wallet and failures use a separate red, so a warning never looks like decoration.
+The seven original colors are unchanged in the Atlas, and the warmer companion set sits beside them. The product uses values from both, adjusted where text needs more contrast. Cecilia then found the cream too yellow and asked to tone it down, first in the product and then on the Atlas page. All three pages now sit on a near-white page (`#fdfcfa`) with white cards and light, barely warm fills (`#f3f1ed`). Coral is for brand moments. In the product, money leaving a wallet and failures use a separate red, so a warning never looks like decoration.
 
-The button that commits is ink, not cobalt. Cobalt marks links, selection and progress. The segmented control stays as production has it. In the dark theme the hover fill is lighter than before, because it could not be seen on a menu.
+**The more often you touch something, the less color it gets.** Cecilia set this rule on December 23, 2026.
+
+| How often | What | Color |
+| --- | --- | --- |
+| All day | Sidebar rows, tabs, menus, pickers, fields, switches, options | None. Gray fill and black text mean “you are here”. Hover is a paler gray. |
+| Once per task | Continue, Send | Warm charcoal (`#38333a`), pearl in the dark theme |
+| Rarely, with consequences | Remove, Disconnect, Revoke, Reject, turning on Yolo | Wine (`#942a3c`) |
+| Only read | Amounts, status, charts | Green, red, amber or blue, where the color means something |
+
+- **Text is black or gray.** It is never blue. A link in a sentence is black with an underline. The keyboard focus ring stays blue.
+- **Wine is solid when it is the only choice.** Beside Send, Reject is wine text in a thin outline. A button that is off is plain gray, whatever it was.
+- **Amber asks for you.** A dot in the chat list is amber only when something waits on you.
+- **Gray text on a gray fill is one step darker.** Table heads, tags and gray pills use `--aomi-muted-strong`.
+- **Shadows are light.** Windows use 8 px down and 28 px of blur at 8 percent. Menus use 4, 14 and 7. A dark theme keeps its deeper shadow.
+
+## Space
+
+- **Padding is never smaller than the corner.** A question has 20 px at the sides and the bottom and 22 px above its title.
+- **One left edge.** A title and the words of its options start at the same place. The gray row reaches past them on both sides.
+- **One outline per surface.** The review has no box of its own inside the Activity panel or the sheet.
+- **A button label is never cut.** The mark goes first, then the words get shorter. “Send 2 transactions” becomes “Send 2”.
 
 ## Six forms
 
 Each form has one meaning. In the product it is a 16 px glyph beside a word that says the same thing, so nobody has to learn the glyphs.
+
+All six move. What is still happening loops slowly, once every two to four seconds. What has ended plays once in under half a second and rests. With reduced motion they hold still, and the resting drawing still reads. Marks are gray unless the state itself is good, urgent or bad.
 
 | Form | Meaning | In the product |
 | --- | --- | --- |
@@ -87,11 +109,11 @@ These are defects at the pinned commit. The patch fixes all of them except the m
 | Changes in a blocked review are dimmed to half opacity, and their text falls to between 2.2 and 3.2 to 1. | `sidebar/activity/wallet-impact.tsx` |
 | With reduced motion, "Working" falls back to a gray outside the Aomi tokens. | `themes/default.css` |
 | The message box has `role="textbox"` with `aria-expanded`, which that role does not allow. | The composer. Not fixed. The accessibility tests skip this one rule on registry and Chat. |
-| 16 of 98 measured color pairs miss WCAG AA, 15 of them in the light theme. | `design-tokens.css`. The v2 values pass all 98. |
+| 16 of 102 measured color pairs miss WCAG AA, 15 of them in the light theme. | `design-tokens.css`. The v2 values pass all 102. |
 
 ## Checked against production
 
-In a scratch copy at the pinned commit, with the patch applied, `pnpm typecheck` passes and so do 1,996 of the 1,997 widget unit tests. The last one is in `agent-wallets-section.test.tsx`. It waits one second for a window and fails on a busy machine with or without the patch. One line of one test changed. It names the class that colors an unsigned step, and the new thread uses a text color where the old bar used a background. The tooltip keeps production's grey because a test records that choice. The browser and end to end suites were not run.
+In a scratch copy at the pinned commit, with the patch applied, `pnpm typecheck` passes and so do 1,997 widget unit tests. The six package tests were not checked because they need a built package. Two tests changed. One names the class that colors an unsigned step. The other names the height and widths of the review buttons. The tooltip keeps production's grey because a test records that choice. The browser and end to end suites were not run.
 
 ## With After Sleep
 

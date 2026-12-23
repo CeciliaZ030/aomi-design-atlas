@@ -102,10 +102,30 @@ def theme_wins():
             expect(theme()).to_be_checked(); painted(page, pick)
             page.get_by_role("navigation", name="Design Atlas").get_by_role("link", name="Chat").click(); page.wait_for_url("**/chat.html**"); page.wait_for_timeout(1500); painted(page, pick)
 
+def labels_whole():
+    """No button in a review or a question loses the end of its label, down to a 240 px panel."""
+    for width in (1440, 390):
+        with opened("registry.html", "?theme=light", width=width) as page:
+            warm(page)
+            for size in (320, 280, 240):
+                page.add_style_tag(content=f"#review .r-panel,#signature .r-panel{{width:{size}px!important}}")
+                cut = page.evaluate("""() => [...document.querySelectorAll('#review footer button, #signature footer button, #option-list .r-frame button, #steps .r-frame button, #button button')]
+                  .flatMap((b) => [b, ...b.querySelectorAll('span')]).filter((e) => e.offsetParent && e.clientWidth > 2 && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline').map((e) => e.textContent)""")
+                assert not cut, (width, size, cut)
+
+def marks_move():
+    """Every signal has something that moves, and all of it holds still when motion is reduced."""
+    count = "() => document.querySelectorAll('#motif .aui-motif').length && [...document.querySelectorAll('#motif .r-demo li')].map((li) => [...li.querySelectorAll('[data-motion]')].filter((e) => getComputedStyle(e).animationName !== 'none').length)"
+    for reduced in (False, True):
+        with opened("registry.html", "?theme=light", **({"reduced_motion": "reduce"} if reduced else {"reduced_motion": "no-preference"})) as page:
+            page.locator("#motif").scroll_into_view_if_needed(); page.wait_for_timeout(800)
+            moving = page.evaluate(count)
+            assert len(moving) == 6 and (not any(moving) if reduced else all(moving)), (reduced, moving)
+
 def axe_in(theme, production=False):
     with opened("registry.html", f"?theme={theme}", reduced_motion="reduce") as page:
         warm(page); found = axe(page, skip=("aria-allowed-attr",)); assert not found, found
 def accessibility_light(): axe_in("light")
 def accessibility_dark(): axe_in("dark")
 
-run([every_entry, variables_exist, entries_match_source, dialogs_return_focus, review_works, questions_answer, menus_open, controls, widths, theme_wins, accessibility_light, accessibility_dark])
+run([every_entry, variables_exist, entries_match_source, dialogs_return_focus, review_works, questions_answer, menus_open, controls, widths, theme_wins, labels_whole, marks_move, accessibility_light, accessibility_dark])

@@ -388,7 +388,7 @@ export const WorkingTrace: FC<{
                   </span>
                 ) : leaving || outcome === "running" ? (
                   <span className="inline-flex items-center gap-1.5">
-                    <Motif name="orbit" state="working" className="text-aomi-accent" />
+                    <Motif name="orbit" state="working" className="text-aomi-muted" />
                     <span className="aui-working-shimmer font-medium">
                       Working
                     </span>

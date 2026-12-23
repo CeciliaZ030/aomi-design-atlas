@@ -19,19 +19,19 @@
 :root,
 .light {
   /* Neutrals, near-white paper with a trace of warmth and cosmic black ink: g0 recessed, g1 every fill,
-     g1-soft hover, g2 hover and structure, line hairline, g3 muted text,
-     g4 the primary fill (ink in light, pearl in dark). */
+     g1-soft hover, g2 the hover on a fill, line hairline and pressed, g3 muted
+     text, g4 the primary fill (warm charcoal in light, pearl in dark). */
   --aomi-paper: #fdfcfa; /* page */
   --aomi-panel: #ffffff; /* menus, modals, panels */
   --aomi-ink: #1c171d; /* body text */
-  --aomi-g0: #f8f6f3;
+  --aomi-g0: #faf8f6;
   --aomi-g1: #f3f1ed;
-  --aomi-g1-soft: #f8f6f3; /* the light hover on rows and icon buttons */
-  --aomi-g2: #e9e5df;
+  --aomi-g1-soft: #f6f4f1; /* the light hover on rows and icon buttons */
+  --aomi-g2: #eeebe6;
   --aomi-line: #e2ded8;
   --aomi-g3: #5e5557;
-  --aomi-g4: #1c171d;
-  --aomi-g4-hover: #3a3238;
+  --aomi-g4: #38333a;
+  --aomi-g4-hover: #4a444c;
   /* The selected segment on its g1 track: panel in light; in dark one clear
      step above the g2 hover, so selected never looks like hovered. */
   --aomi-segment-fill: #ffffff;
@@ -41,17 +41,19 @@
   --aomi-white: #ffffff;
   --aomi-black: #000000;
 
-  /* Blues: b2 selection, b3 bands, sky for progress, strong blue
-     for links, verification, selected text and keyboard focus. */
-  --aomi-b2: #e6e9ea;
+  /* b2 is the chosen fill: neutral, one step past g1, so "you are here" never
+     needs a color. Blues: b3 bands, sky for charts and progress, strong blue
+     for keyboard focus only. */
+  --aomi-b2: #edeae5;
   --aomi-b3: #416ca3;
   --aomi-brand-blue: #233d69;
   --aomi-sky: #416ca3;
   --aomi-sky-strong: #233d69;
 
-  /* Status. r1/r2/r3 are the quiet destructive action: fill, hover, ink. */
+  /* Status. Removing is solid danger-strong; r3 is its ink when it has to be
+     text (beside a primary button). r1/r2 stay for hosts that use them. */
   --aomi-success: #1c6a49;
-  --aomi-warning: #8a4f0c;
+  --aomi-warning: #b9770e; /* a mark; text uses the warning ink */
   --aomi-danger: #a63244;
   --aomi-danger-strong: #942a3c;
   --aomi-r1: #f9e3de;
@@ -70,9 +72,9 @@
   --aomi-radius-pill: 9999px;
 
   /* Elevation: lift (resting controls), popover (menus), modal (sheets). */
-  --aomi-shadow-lift: 0 1px 2px rgb(28 23 29 / 0.05), 0 4px 14px rgb(28 23 29 / 0.05);
-  --aomi-shadow-popover: 0 6px 20px rgb(28 23 29 / 0.12);
-  --aomi-shadow-modal: 0 24px 70px rgb(28 23 29 / 0.18);
+  --aomi-shadow-lift: 0 1px 3px rgb(28 23 29 / 0.04);
+  --aomi-shadow-popover: 0 4px 14px rgb(28 23 29 / 0.07);
+  --aomi-shadow-modal: 0 8px 28px rgb(28 23 29 / 0.08);
 
   /* Layers, one scale: windows (Settings, Library, full pages), then dialogs
      and sheets opened over them, then menus and tooltips, then toasts.
@@ -151,21 +153,21 @@
   --aomi-g0: #211b23;
   --aomi-g1: #2e2731;
   --aomi-g1-soft: #322a35;
-  --aomi-g2: #3a323d;
+  --aomi-g2: #382f3b;
   --aomi-line: #463d49;
   --aomi-g3: #bfb0ae;
-  --aomi-g4: #f4e3d9;
-  --aomi-g4-hover: #fff3ea;
+  --aomi-g4: #eae2dd;
+  --aomi-g4-hover: #f6eee9;
   --aomi-segment-fill: #4a404d;
   --aomi-tip: #454545;
 
-  --aomi-b2: #2a3a55;
+  --aomi-b2: #3a323d;
   --aomi-sky: #82b5d1;
   --aomi-sky-strong: #a5c8dd;
 
   --aomi-success: #7fd3a8;
   --aomi-danger: #f7919b;
-  --aomi-danger-strong: #c34255;
+  --aomi-danger-strong: #a8384b;
   --aomi-r1: #45252e;
   --aomi-r2: #56303a;
   --aomi-r3: #ffb7bd;

@@ -52,13 +52,14 @@ import {
 /** The panel's one decision: 40 px high, with every button's corner. Labels
  * never wrap: a narrow card shows their short form (`Fit`), and an ellipsis
  * is the last resort. */
-const reviewButtonClass = cn(focusRing, "rounded-control h-10 min-w-0");
+// One line, and never cut: the wallet mark goes first, then the short form.
+const reviewButtonClass = cn(focusRing, "h-9 min-w-0");
 // One half of the "Send 1 of 3 | Send all" split button. No size variant:
 // the shared container owns the radius, so the halves stay square.
 const splitSegment = cn(
   aomiButton({ variant: "primary", size: null }),
   focusRing,
-  "type-control h-10 rounded-none px-3 @max-[17.5rem]/review:px-2.5",
+  "type-control h-9 rounded-none px-3.5 @max-[17.5rem]/review:px-2.5",
 );
 
 /** A label in its full form, or its short form when the card is narrow
@@ -76,6 +77,19 @@ function Fit({ full, short }: { full: string; short?: string }) {
         aria-hidden="true"
         className="@max-[17.5rem]/review:inline hidden min-w-0 truncate"
       >
+        {short}
+      </span>
+    </>
+  );
+}
+
+/** The Send label: whole, or its short form in a very narrow panel. */
+function SendLabel({ full, short }: { full: string; short: string }) {
+  if (short === full) return <span>{full}</span>;
+  return (
+    <>
+      <span className="@max-[14.5rem]/review:hidden">{full}</span>
+      <span aria-hidden="true" className="@max-[14.5rem]/review:inline hidden">
         {short}
       </span>
     </>
@@ -261,9 +275,10 @@ export function TransactionReview({
       data-testid={testIds.txReview}
       data-action-id={review.id}
       aria-label="Wallet impact"
-      className="@container/review text-aomi-fg border-aomi-border bg-aomi-raised rounded-card animate-in fade-in-0 slide-in-from-top-2 duration-slow mt-3 min-w-0 overflow-hidden border motion-reduce:animate-none"
+      // No frame of its own: the panel or card it sits in is the one outline.
+      className="@container/review text-aomi-fg animate-in fade-in-0 slide-in-from-top-2 duration-slow mt-4 min-w-0 motion-reduce:animate-none"
     >
-      <div className="px-3.5 pb-3.5 pt-3">
+      <div>
       {warnings.length > 0 && (
         <div className="border-aomi-warning-line bg-aomi-warning-tint text-aomi-warning-ink rounded-card type-meta mb-3 border p-3">
           {warnings.map((warning, index) => (
@@ -362,7 +377,7 @@ export function TransactionReview({
       )}
       </div>
       {/* The action bar: what is true now, then the one decision. */}
-      <div className="border-aomi-border bg-aomi-well border-t p-3.5">
+      <div className="border-aomi-border mt-4 border-t pt-4">
       {status && (
         <p
           role={statusIsError ? "alert" : "status"}
@@ -401,18 +416,22 @@ export function TransactionReview({
         className={
           failed || approveHidden
             ? undefined
-            : split
-              ? "grid grid-cols-[auto_minmax(0,1fr)] gap-2"
-              : "grid grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] gap-2"
+            : "grid grid-cols-[auto_minmax(0,1fr)] gap-2"
         }
       >
         <AomiButton
-          variant={onDismiss ? "secondary" : "danger"}
+          variant={
+            onDismiss
+              ? "secondary"
+              : failed || approveHidden
+                ? "danger"
+                : "danger-outline"
+          }
           className={reviewButtonClass}
           onClick={onDismiss ?? onReject}
           disabled={approving || (!onDismiss && rejectDisabled)}
         >
-          <span className="truncate">
+          <span>
             {onDismiss
               ? "Dismiss"
               : rejecting
@@ -434,7 +453,7 @@ export function TransactionReview({
               {connect.label}
             </AomiButton>
           ) : split ? (
-            <div className="rounded-control bg-aomi-action-primary text-aomi-action-ink flex min-w-0 overflow-hidden">
+            <div className="rounded-pill bg-aomi-action-primary text-aomi-action-ink flex min-w-0 overflow-hidden">
               <button
                 type="button"
                 onClick={onApprove}
@@ -468,7 +487,7 @@ export function TransactionReview({
                 reviewButtonClass,
               )}
             >
-              <span className="min-w-0 truncate">
+              <span>
                 {approveLabel ?? "Approve on Aomi"}
               </span>
               <ArrowSquareOutIcon />
@@ -485,12 +504,12 @@ export function TransactionReview({
               {sending ? (
                 <Motif name="ripple" state="sending" />
               ) : (
-                <WalletIcon />
+                <WalletIcon className="@max-[16rem]/review:hidden size-3.5" />
               )}
               {sending ? (
-                <Fit full={busyLabel} />
+                <span>{busyLabel}</span>
               ) : (
-                <Fit full={label[0]} short={label[1]} />
+                <SendLabel full={label[0]} short={label[1]} />
               )}
             </AomiButton>
           ))}

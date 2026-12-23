@@ -715,7 +715,7 @@ function MessageEffect({
         className={cn(
           "flex size-8 shrink-0 items-center justify-center rounded-full border",
           tone === "warning"
-            ? "border-aomi-warning-line bg-aomi-warning-tint text-aomi-warning"
+            ? "border-aomi-warning-line bg-aomi-warning-tint text-aomi-warning-ink"
             : tone === "accent"
               ? "border-aomi-accent-outline bg-aomi-accent-subtle text-aomi-accent-strong"
               : "border-aomi-border bg-aomi-raised text-aomi-muted",
@@ -729,7 +729,7 @@ function MessageEffect({
           className={cn(
             "type-control font-medium",
             row.kind === "text" ? "line-clamp-4 break-words" : "truncate",
-            tone === "warning" ? "text-aomi-warning" : "text-aomi-fg",
+            tone === "warning" ? "text-aomi-warning-ink" : "text-aomi-fg",
           )}
           title={groupedExact(cap?.("exact") ?? title)}
         >

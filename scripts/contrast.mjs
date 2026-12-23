@@ -36,10 +36,10 @@ export function scopes(file) {
 const GROUNDS = ["bg", "raised", "well", "surface"];
 export const PAIRS = [
   ...GROUNDS.flatMap((g) => [["fg", g, "Body text", 4.5], ["muted", g, "Secondary text", 4.5]]),
-  ...["bg", "raised", "well"].flatMap((g) => [["accent-strong", g, "Links, selected", 4.5], ["success", g, "Success text", 4.5], ["danger", g, "Danger text", 4.5], ["warning-ink", g, "Warning text", 4.5], ["accent", g, "Progress, motif", 3], ["warning", g, "Warning mark", 3], ["ring", g, "Focus ring", 3]]),
+  ...["bg", "raised", "well"].flatMap((g) => [["accent-strong", g, "Links, chosen", 4.5], ["success", g, "Success text", 4.5], ["danger", g, "Danger text", 4.5], ["warning-ink", g, "Warning text", 4.5], ["accent", g, "Progress, motif", 3], ["warning", g, "Warning mark", 3], ["ring", g, "Focus ring", 3]]),
   ["action-ink", "action-primary", "Primary button", 4.5], ["action-ink", "action-primary-hover", "Primary hover", 4.5],
   ["action-tonal-ink", "action-tonal", "Secondary button", 4.5], ["action-tonal-ink", "action-tonal-hover", "Secondary hover", 4.5],
-  ["action-danger-fg", "action-danger-bg", "Reject", 4.5], ["action-danger-fg", "action-danger-hover", "Reject hover", 4.5], ["on-danger", "danger-strong", "Danger fill", 4.5],
+  ["action-danger-fg", "action-danger-bg", "Remove button", 4.5], ["action-danger-fg", "action-danger-hover", "Remove hover", 4.5], ["r3", "raised", "Reject beside Send", 4.5], ["r3", "well", "Reject on well", 4.5], ["on-danger", "danger-strong", "Danger fill", 4.5],
   ["success", "success-tint", "Success pill", 4.5, "raised"], ["warning-ink", "warning-tint", "Warning pill", 4.5, "raised"], ["danger", "danger-tint", "Danger pill", 4.5, "raised"], ["accent-strong", "accent-subtle", "Accent pill", 4.5],
   ["success", "success-tint", "Success pill on well", 4.5, "well"], ["warning-ink", "warning-tint", "Warning pill on well", 4.5, "well"], ["danger", "danger-tint", "Danger pill on well", 4.5, "well"],
   ["tag-ink", "tag", "Tag", 4.5], ["on-segment", "segment", "Selected segment", 4.5], ["tooltip-ink", "tooltip", "Tooltip", 4.5], ["on-band", "b3", "White on band", 4.5], ["fg", "hover", "Hovered row", 4.5], ["muted", "hover", "Hovered row, secondary", 4.5],

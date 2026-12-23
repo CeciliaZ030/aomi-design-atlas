@@ -46,7 +46,7 @@
   "base": null,
   "label": "Body text",
   "min": 4.5,
-  "ratio": 16.36,
+  "ratio": 16.66,
   "production": 16.84
  },
  {
@@ -56,7 +56,7 @@
   "base": null,
   "label": "Secondary text",
   "min": 4.5,
-  "ratio": 6.68,
+  "ratio": 6.8,
   "production": 5.5
  },
  {
@@ -84,9 +84,9 @@
   "ink": "accent-strong",
   "ground": "bg",
   "base": null,
-  "label": "Links, selected",
+  "label": "Links, chosen",
   "min": 4.5,
-  "ratio": 10.54,
+  "ratio": 17.21,
   "production": 5.29
  },
  {
@@ -116,7 +116,7 @@
   "base": null,
   "label": "Warning text",
   "min": 4.5,
-  "ratio": 9.71,
+  "ratio": 6.58,
   "production": 5.02
  },
  {
@@ -136,7 +136,7 @@
   "base": null,
   "label": "Warning mark",
   "min": 3,
-  "ratio": 6.39,
+  "ratio": 3.58,
   "production": 2.47
  },
  {
@@ -154,9 +154,9 @@
   "ink": "accent-strong",
   "ground": "raised",
   "base": null,
-  "label": "Links, selected",
+  "label": "Links, chosen",
   "min": 4.5,
-  "ratio": 10.8,
+  "ratio": 17.65,
   "production": 5.29
  },
  {
@@ -186,7 +186,7 @@
   "base": null,
   "label": "Warning text",
   "min": 4.5,
-  "ratio": 9.96,
+  "ratio": 6.75,
   "production": 5.02
  },
  {
@@ -206,7 +206,7 @@
   "base": null,
   "label": "Warning mark",
   "min": 3,
-  "ratio": 6.55,
+  "ratio": 3.67,
   "production": 2.47
  },
  {
@@ -224,9 +224,9 @@
   "ink": "accent-strong",
   "ground": "well",
   "base": null,
-  "label": "Links, selected",
+  "label": "Links, chosen",
   "min": 4.5,
-  "ratio": 10.01,
+  "ratio": 16.66,
   "production": 5.07
  },
  {
@@ -236,7 +236,7 @@
   "base": null,
   "label": "Success text",
   "min": 4.5,
-  "ratio": 6.07,
+  "ratio": 6.18,
   "production": 4.41
  },
  {
@@ -246,7 +246,7 @@
   "base": null,
   "label": "Danger text",
   "min": 4.5,
-  "ratio": 6.15,
+  "ratio": 6.27,
   "production": 4.15
  },
  {
@@ -256,7 +256,7 @@
   "base": null,
   "label": "Warning text",
   "min": 4.5,
-  "ratio": 9.23,
+  "ratio": 6.37,
   "production": 4.81
  },
  {
@@ -266,7 +266,7 @@
   "base": null,
   "label": "Progress, motif",
   "min": 3,
-  "ratio": 4.99,
+  "ratio": 5.08,
   "production": 3.55
  },
  {
@@ -276,7 +276,7 @@
   "base": null,
   "label": "Warning mark",
   "min": 3,
-  "ratio": 6.07,
+  "ratio": 3.47,
   "production": 2.37
  },
  {
@@ -286,7 +286,7 @@
   "base": null,
   "label": "Focus ring",
   "min": 3,
-  "ratio": 10.01,
+  "ratio": 10.2,
   "production": 5.07
  },
  {
@@ -296,7 +296,7 @@
   "base": null,
   "label": "Primary button",
   "min": 4.5,
-  "ratio": 17.21,
+  "ratio": 12.02,
   "production": 17.58
  },
  {
@@ -306,7 +306,7 @@
   "base": null,
   "label": "Primary hover",
   "min": 4.5,
-  "ratio": 12.09,
+  "ratio": 9.21,
   "production": 12.63
  },
  {
@@ -326,7 +326,7 @@
   "base": null,
   "label": "Secondary hover",
   "min": 4.5,
-  "ratio": 14.06,
+  "ratio": 14.84,
   "production": 13.95
  },
  {
@@ -334,9 +334,9 @@
   "ink": "action-danger-fg",
   "ground": "action-danger-bg",
   "base": null,
-  "label": "Reject",
+  "label": "Remove button",
   "min": 4.5,
-  "ratio": 6.42,
+  "ratio": 7.9,
   "production": 4.68
  },
  {
@@ -344,10 +344,30 @@
   "ink": "action-danger-fg",
   "ground": "action-danger-hover",
   "base": null,
-  "label": "Reject hover",
+  "label": "Remove hover",
   "min": 4.5,
-  "ratio": 5.64,
+  "ratio": 9.01,
   "production": 4.16
+ },
+ {
+  "theme": "light",
+  "ink": "r3",
+  "ground": "raised",
+  "base": null,
+  "label": "Reject beside Send",
+  "min": 4.5,
+  "ratio": 7.9,
+  "production": 5.64
+ },
+ {
+  "theme": "light",
+  "ink": "r3",
+  "ground": "well",
+  "base": null,
+  "label": "Reject on well",
+  "min": 4.5,
+  "ratio": 7.46,
+  "production": 5.4
  },
  {
   "theme": "light",
@@ -376,7 +396,7 @@
   "base": "raised",
   "label": "Warning pill",
   "min": 4.5,
-  "ratio": 7.96,
+  "ratio": 5.69,
   "production": 4.42
  },
  {
@@ -396,7 +416,7 @@
   "base": null,
   "label": "Accent pill",
   "min": 4.5,
-  "ratio": 8.85,
+  "ratio": 14.71,
   "production": 4.47
  },
  {
@@ -406,7 +426,7 @@
   "base": "well",
   "label": "Success pill on well",
   "min": 4.5,
-  "ratio": 5.1,
+  "ratio": 5.19,
   "production": 3.79
  },
  {
@@ -416,7 +436,7 @@
   "base": "well",
   "label": "Warning pill on well",
   "min": 4.5,
-  "ratio": 7.43,
+  "ratio": 5.41,
   "production": 4.26
  },
  {
@@ -426,7 +446,7 @@
   "base": "well",
   "label": "Danger pill on well",
   "min": 4.5,
-  "ratio": 5.28,
+  "ratio": 5.37,
   "production": 3.65
  },
  {
@@ -436,7 +456,7 @@
   "base": null,
   "label": "Tag",
   "min": 4.5,
-  "ratio": 6.39,
+  "ratio": 9.01,
   "production": 5.17
  },
  {
@@ -476,7 +496,7 @@
   "base": null,
   "label": "Hovered row",
   "min": 4.5,
-  "ratio": 16.36,
+  "ratio": 16.07,
   "production": 16.41
  },
  {
@@ -486,7 +506,7 @@
   "base": null,
   "label": "Hovered row, secondary",
   "min": 4.5,
-  "ratio": 6.68,
+  "ratio": 6.56,
   "production": 5.35
  },
  {
@@ -574,9 +594,9 @@
   "ink": "accent-strong",
   "ground": "bg",
   "base": null,
-  "label": "Links, selected",
+  "label": "Links, chosen",
   "min": 4.5,
-  "ratio": 10,
+  "ratio": 14.92,
   "production": 8.35
  },
  {
@@ -644,9 +664,9 @@
   "ink": "accent-strong",
   "ground": "raised",
   "base": null,
-  "label": "Links, selected",
+  "label": "Links, chosen",
   "min": 4.5,
-  "ratio": 9.01,
+  "ratio": 13.43,
   "production": 8.35
  },
  {
@@ -714,9 +734,9 @@
   "ink": "accent-strong",
   "ground": "well",
   "base": null,
-  "label": "Links, selected",
+  "label": "Links, chosen",
   "min": 4.5,
-  "ratio": 9.55,
+  "ratio": 14.25,
   "production": 7.98
  },
  {
@@ -786,7 +806,7 @@
   "base": null,
   "label": "Primary button",
   "min": 4.5,
-  "ratio": 14.15,
+  "ratio": 13.8,
   "production": 14.42
  },
  {
@@ -796,7 +816,7 @@
   "base": null,
   "label": "Primary hover",
   "min": 4.5,
-  "ratio": 16.18,
+  "ratio": 15.4,
   "production": 11.49
  },
  {
@@ -816,7 +836,7 @@
   "base": null,
   "label": "Secondary hover",
   "min": 4.5,
-  "ratio": 10.42,
+  "ratio": 10.83,
   "production": 10.38
  },
  {
@@ -824,9 +844,9 @@
   "ink": "action-danger-fg",
   "ground": "action-danger-bg",
   "base": null,
-  "label": "Reject",
+  "label": "Remove button",
   "min": 4.5,
-  "ratio": 8.19,
+  "ratio": 6.3,
   "production": 7.73
  },
  {
@@ -834,10 +854,30 @@
   "ink": "action-danger-fg",
   "ground": "action-danger-hover",
   "base": null,
-  "label": "Reject hover",
+  "label": "Remove hover",
   "min": 4.5,
-  "ratio": 6.78,
+  "ratio": 7.32,
   "production": 6.51
+ },
+ {
+  "theme": "dark",
+  "ink": "r3",
+  "ground": "raised",
+  "base": null,
+  "label": "Reject beside Send",
+  "min": 4.5,
+  "ratio": 9.65,
+  "production": 10.01
+ },
+ {
+  "theme": "dark",
+  "ink": "r3",
+  "ground": "well",
+  "base": null,
+  "label": "Reject on well",
+  "min": 4.5,
+  "ratio": 10.24,
+  "production": 9.57
  },
  {
   "theme": "dark",
@@ -846,7 +886,7 @@
   "base": null,
   "label": "Danger fill",
   "min": 4.5,
-  "ratio": 4.96,
+  "ratio": 6.3,
   "production": 4.96
  },
  {
@@ -886,7 +926,7 @@
   "base": null,
   "label": "Accent pill",
   "min": 4.5,
-  "ratio": 6.48,
+  "ratio": 10.42,
   "production": 6.05
  },
  {
@@ -926,7 +966,7 @@
   "base": null,
   "label": "Tag",
   "min": 4.5,
-  "ratio": 6.91,
+  "ratio": 8.56,
   "production": 5.69
  },
  {

@@ -10,7 +10,7 @@ export type StatusTone =
   | "danger";
 
 const TONE: Record<StatusTone, string> = {
-  neutral: "bg-aomi-surface-2 text-aomi-muted",
+  neutral: "bg-aomi-surface-2 text-aomi-muted-strong",
   accent: "bg-aomi-accent-subtle text-aomi-accent-strong",
   success: "bg-aomi-success-tint text-aomi-success",
   // Amber text uses the warning ink: raw amber on its own tint is under AA.
@@ -131,7 +131,7 @@ export function PendingMark({
     <span
       role="status"
       aria-label={label}
-      className={cn("text-aomi-accent inline-flex shrink-0", className)}
+      className={cn("text-aomi-muted inline-flex shrink-0", className)}
     >
       <Motif name="pearl" state="held" className="size-3.5" />
     </span>

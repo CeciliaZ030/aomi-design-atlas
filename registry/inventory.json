@@ -3223,7 +3223,30 @@
    ],
    "sha256": "91b455823de498e4",
    "status": "bundled",
-   "changed": false,
+   "changed": true,
+   "v2Roles": [
+    "bg-aomi-accent",
+    "bg-aomi-pink",
+    "bg-aomi-raised",
+    "bg-aomi-surface",
+    "bg-aomi-surface-2",
+    "border-aomi-border",
+    "divide-aomi-border",
+    "rounded-card",
+    "rounded-control",
+    "text-aomi-fg",
+    "text-aomi-muted",
+    "text-aomi-muted-soft",
+    "text-aomi-success",
+    "z-popover"
+   ],
+   "v2Type": [
+    "type-address",
+    "type-label",
+    "type-meta",
+    "type-section-page",
+    "type-title"
+   ],
    "components": [
     {
      "name": "MatrixTable",
@@ -3932,7 +3955,37 @@
    ],
    "sha256": "3b63f358f4346b0d",
    "status": "shown",
-   "changed": false,
+   "changed": true,
+   "v2Roles": [
+    "bg-aomi-accent-strong",
+    "bg-aomi-bg",
+    "bg-aomi-hover",
+    "bg-aomi-muted",
+    "bg-aomi-surface-2",
+    "border-aomi-accent-strong",
+    "border-aomi-border",
+    "border-aomi-fg",
+    "border-aomi-field-ring",
+    "border-aomi-muted-soft",
+    "divide-aomi-border",
+    "duration-fast",
+    "ease-aomi",
+    "rounded-check",
+    "rounded-control",
+    "text-aomi-bg",
+    "text-aomi-danger",
+    "text-aomi-fg",
+    "text-aomi-muted"
+   ],
+   "v2Type": [
+    "type-amount",
+    "type-body",
+    "type-control",
+    "type-meta",
+    "type-row",
+    "type-section-page",
+    "type-title"
+   ],
    "components": [
     {
      "name": "QuestionField",
@@ -3993,7 +4046,19 @@
    ],
    "sha256": "181841cf337739f4",
    "status": "shown",
-   "changed": false,
+   "changed": true,
+   "v2Roles": [
+    "bg-aomi-bg",
+    "border-aomi-border",
+    "duration-base",
+    "ease-aomi",
+    "text-aomi-danger",
+    "text-aomi-muted"
+   ],
+   "v2Type": [
+    "type-meta",
+    "type-section"
+   ],
    "components": [
     {
      "name": "QuestionDock",
@@ -4189,7 +4254,14 @@
    ],
    "sha256": "e0cf02d7a0912fc8",
    "status": "shown",
-   "changed": false,
+   "changed": true,
+   "v2Roles": [
+    "text-aomi-fg",
+    "text-aomi-muted"
+   ],
+   "v2Type": [
+    "type-control"
+   ],
    "components": [
     {
      "name": "PaymentRequiredGate",
@@ -9171,6 +9243,7 @@
     "rounded-card",
     "rounded-chip",
     "rounded-control",
+    "rounded-pill",
     "text-aomi-action-ink",
     "text-aomi-fg",
     "text-aomi-muted",
@@ -9495,7 +9568,7 @@
     "text-aomi-fg",
     "text-aomi-muted",
     "text-aomi-success",
-    "text-aomi-warning"
+    "text-aomi-warning-ink"
    ],
    "v2Type": [
     "type-control",
@@ -9720,7 +9793,27 @@
    ],
    "sha256": "2ee2521b0bc05829",
    "status": "bundled",
-   "changed": false,
+   "changed": true,
+   "v2Roles": [
+    "bg-aomi-accent",
+    "bg-aomi-bg",
+    "bg-aomi-border",
+    "border-aomi-border",
+    "duration-base",
+    "from-aomi-well",
+    "ring-aomi-ring",
+    "rounded-control",
+    "text-aomi-accent-strong",
+    "text-aomi-danger",
+    "text-aomi-fg",
+    "text-aomi-muted"
+   ],
+   "v2Type": [
+    "type-body",
+    "type-control",
+    "type-meta",
+    "type-row"
+   ],
    "components": [
     {
      "name": "ThreadList",
@@ -10793,7 +10886,40 @@
    ],
    "sha256": "c7e04ca49ce9e4e9",
    "status": "bundled",
-   "changed": false,
+   "changed": true,
+   "v2Roles": [
+    "bg-aomi-accent-subtle",
+    "bg-aomi-bg",
+    "bg-aomi-fg",
+    "bg-aomi-fill-hover",
+    "bg-aomi-hover",
+    "bg-aomi-raised",
+    "bg-aomi-surface",
+    "bg-aomi-surface-2",
+    "bg-aomi-well",
+    "border-aomi-border",
+    "duration-base",
+    "duration-fast",
+    "duration-slow",
+    "ease-aomi",
+    "rounded-card",
+    "rounded-control",
+    "rounded-shell",
+    "shadow-lift",
+    "shadow-popover",
+    "text-aomi-accent-strong",
+    "text-aomi-bg",
+    "text-aomi-danger",
+    "text-aomi-fg",
+    "text-aomi-muted"
+   ],
+   "v2Type": [
+    "type-body",
+    "type-control",
+    "type-display",
+    "type-meta",
+    "type-row"
+   ],
    "components": [
     {
      "name": "Thread",
@@ -11102,7 +11228,6 @@
     "bg-aomi-fg",
     "outline-aomi-ring",
     "rounded-control",
-    "text-aomi-accent",
     "text-aomi-fg",
     "text-aomi-muted",
     "text-aomi-warning"
@@ -11469,7 +11594,35 @@
    ],
    "sha256": "bd8b8543e3cab4cf",
    "status": "shown",
-   "changed": false,
+   "changed": true,
+   "v2Roles": [
+    "bg-aomi-action-danger-bg",
+    "bg-aomi-action-danger-hover",
+    "bg-aomi-action-ghost-hover",
+    "bg-aomi-action-primary",
+    "bg-aomi-action-primary-hover",
+    "bg-aomi-action-tonal",
+    "bg-aomi-action-tonal-hover",
+    "bg-aomi-border",
+    "bg-aomi-danger-tint",
+    "bg-aomi-on-band",
+    "bg-aomi-surface",
+    "border-aomi-action-danger-line",
+    "border-aomi-border",
+    "duration-fast",
+    "rounded-control",
+    "rounded-pill",
+    "text-aomi-action-danger-fg",
+    "text-aomi-action-danger-ink",
+    "text-aomi-action-ink",
+    "text-aomi-action-tonal-ink",
+    "text-aomi-muted",
+    "text-aomi-on-band-ink",
+    "text-aomi-on-danger"
+   ],
+   "v2Type": [
+    "type-control"
+   ],
    "components": [
     {
      "name": "AomiButton",
@@ -13063,10 +13216,10 @@
     "bg-aomi-tag",
     "bg-aomi-warning-tint",
     "rounded-chip",
-    "text-aomi-accent",
     "text-aomi-accent-strong",
     "text-aomi-danger",
     "text-aomi-muted",
+    "text-aomi-muted-strong",
     "text-aomi-success",
     "text-aomi-tag-ink",
     "text-aomi-warning-ink"
@@ -16052,6 +16205,12 @@
        "note": ""
       },
       {
+       "name": "checking",
+       "type": "boolean",
+       "optional": true,
+       "note": ""
+      },
+      {
        "name": "left",
        "type": "number",
        "optional": true,
@@ -16105,7 +16264,7 @@
    "roles": [],
    "type": [],
    "states": [],
-   "sha256": "f58c0a24810ac6b8"
+   "sha256": "dd7aee5dbdbb3593"
   },
   {
    "path": "ui/aomi/quote-expiry.tsx",

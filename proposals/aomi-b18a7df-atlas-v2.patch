@@ -1,5 +1,5 @@
 diff --git a/packages/widget/design-tokens.css b/packages/widget/design-tokens.css
-index d533879..4706af9 100644
+index d533879..b0be9c3 100644
 --- a/packages/widget/design-tokens.css
 +++ b/packages/widget/design-tokens.css
 @@ -1,4 +1,10 @@
@@ -14,16 +14,17 @@ index d533879..4706af9 100644
  
     The only file with colour, radius, shadow, layer and motion literals.
     `src/themes/default.css` maps the semantic `aomi-*` roles onto these names;
-@@ -12,46 +18,46 @@
+@@ -12,46 +18,48 @@
  
  :root,
  .light {
 -  /* Neutrals, pure grey with no blue tint: g0 recessed, g1 every fill,
-+  /* Neutrals, near-white paper with a trace of warmth and cosmic black ink: g0 recessed, g1 every fill,
-      g1-soft hover, g2 hover and structure, line hairline, g3 muted text,
+-     g1-soft hover, g2 hover and structure, line hairline, g3 muted text,
 -     g4 the near-black primary fill. */
 -  --aomi-paper: #ffffff; /* page */
-+     g4 the primary fill (ink in light, pearl in dark). */
++  /* Neutrals, near-white paper with a trace of warmth and cosmic black ink: g0 recessed, g1 every fill,
++     g1-soft hover, g2 the hover on a fill, line hairline and pressed, g3 muted
++     text, g4 the primary fill (warm charcoal in light, pearl in dark). */
 +  --aomi-paper: #fdfcfa; /* page */
    --aomi-panel: #ffffff; /* menus, modals, panels */
 -  --aomi-ink: #191919; /* body text */
@@ -37,14 +38,14 @@ index d533879..4706af9 100644
 -  --aomi-g4-hover: #333333;
 -  /* The selected segment on its g1 track: white in light; in dark one clear
 +  --aomi-ink: #1c171d; /* body text */
-+  --aomi-g0: #f8f6f3;
++  --aomi-g0: #faf8f6;
 +  --aomi-g1: #f3f1ed;
-+  --aomi-g1-soft: #f8f6f3; /* the light hover on rows and icon buttons */
-+  --aomi-g2: #e9e5df;
++  --aomi-g1-soft: #f6f4f1; /* the light hover on rows and icon buttons */
++  --aomi-g2: #eeebe6;
 +  --aomi-line: #e2ded8;
 +  --aomi-g3: #5e5557;
-+  --aomi-g4: #1c171d;
-+  --aomi-g4-hover: #3a3238;
++  --aomi-g4: #38333a;
++  --aomi-g4-hover: #4a444c;
 +  /* The selected segment on its g1 track: panel in light; in dark one clear
       step above the g2 hover, so selected never looks like hovered. */
    --aomi-segment-fill: #ffffff;
@@ -56,20 +57,15 @@ index d533879..4706af9 100644
    --aomi-white: #ffffff;
    --aomi-black: #000000;
  
-   /* Blues: b2 selection, b3 bands, sky for progress, strong blue
-      for links, verification, selected text and keyboard focus. */
+-  /* Blues: b2 selection, b3 bands, sky for progress, strong blue
+-     for links, verification, selected text and keyboard focus. */
 -  --aomi-b2: #e5edf4;
 -  --aomi-b3: #56759f;
 -  --aomi-brand-blue: #416cac;
 -  --aomi-sky: #5288c2;
 -  --aomi-sky-strong: #416cac;
-+  --aomi-b2: #e6e9ea;
-+  --aomi-b3: #416ca3;
-+  --aomi-brand-blue: #233d69;
-+  --aomi-sky: #416ca3;
-+  --aomi-sky-strong: #233d69;
- 
-   /* Status. r1/r2/r3 are the quiet destructive action: fill, hover, ink. */
+-
+-  /* Status. r1/r2/r3 are the quiet destructive action: fill, hover, ink. */
 -  --aomi-success: #1f8558;
 -  --aomi-warning: #d9982b;
 -  --aomi-danger: #d2495b;
@@ -78,8 +74,19 @@ index d533879..4706af9 100644
 -  --aomi-r2: #f5d6da;
 -  --aomi-r3: #b8394a;
 -  --aomi-pink: #df5d90; /* decorative only */
++  /* b2 is the chosen fill: neutral, one step past g1, so "you are here" never
++     needs a color. Blues: b3 bands, sky for charts and progress, strong blue
++     for keyboard focus only. */
++  --aomi-b2: #edeae5;
++  --aomi-b3: #416ca3;
++  --aomi-brand-blue: #233d69;
++  --aomi-sky: #416ca3;
++  --aomi-sky-strong: #233d69;
++
++  /* Status. Removing is solid danger-strong; r3 is its ink when it has to be
++     text (beside a primary button). r1/r2 stay for hosts that use them. */
 +  --aomi-success: #1c6a49;
-+  --aomi-warning: #8a4f0c;
++  --aomi-warning: #b9770e; /* a mark; text uses the warning ink */
 +  --aomi-danger: #a63244;
 +  --aomi-danger-strong: #942a3c;
 +  --aomi-r1: #f9e3de;
@@ -89,20 +96,20 @@ index d533879..4706af9 100644
  
    /* Corners, "softer": check 4, chip 8, control 10, card 16, shell 24, pill. */
    --aomi-radius-check: 4px; /* checkboxes: chip would be near round at 16 px */
-@@ -64,9 +70,9 @@
+@@ -64,9 +72,9 @@
    --aomi-radius-pill: 9999px;
  
    /* Elevation: lift (resting controls), popover (menus), modal (sheets). */
 -  --aomi-shadow-lift: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 14px rgb(0 0 0 / 0.04);
 -  --aomi-shadow-popover: 0 4px 14px rgb(0 0 0 / 0.08);
 -  --aomi-shadow-modal: 0 24px 70px rgb(0 0 0 / 0.08);
-+  --aomi-shadow-lift: 0 1px 2px rgb(28 23 29 / 0.05), 0 4px 14px rgb(28 23 29 / 0.05);
-+  --aomi-shadow-popover: 0 6px 20px rgb(28 23 29 / 0.12);
-+  --aomi-shadow-modal: 0 24px 70px rgb(28 23 29 / 0.18);
++  --aomi-shadow-lift: 0 1px 3px rgb(28 23 29 / 0.04);
++  --aomi-shadow-popover: 0 4px 14px rgb(28 23 29 / 0.07);
++  --aomi-shadow-modal: 0 8px 28px rgb(28 23 29 / 0.08);
  
    /* Layers, one scale: windows (Settings, Library, full pages), then dialogs
       and sheets opened over them, then menus and tooltips, then toasts.
-@@ -78,7 +84,7 @@
+@@ -78,7 +86,7 @@
    --aomi-z-popover: 90;
    --aomi-z-toast: 100;
    /* The dim (and slight blur) behind every modal, sheet and drawer. */
@@ -111,7 +118,7 @@ index d533879..4706af9 100644
    --aomi-backdrop-blur: 3px;
  
    /* Focus: one ring. */
-@@ -139,34 +145,37 @@
+@@ -139,34 +147,37 @@
  }
  
  .dark {
@@ -133,30 +140,31 @@ index d533879..4706af9 100644
 +  --aomi-g0: #211b23;
 +  --aomi-g1: #2e2731;
 +  --aomi-g1-soft: #322a35;
-+  --aomi-g2: #3a323d;
++  --aomi-g2: #382f3b;
 +  --aomi-line: #463d49;
 +  --aomi-g3: #bfb0ae;
-+  --aomi-g4: #f4e3d9;
-+  --aomi-g4-hover: #fff3ea;
++  --aomi-g4: #eae2dd;
++  --aomi-g4-hover: #f6eee9;
 +  --aomi-segment-fill: #4a404d;
    --aomi-tip: #454545;
  
 -  --aomi-b2: #28354a;
 -  --aomi-sky: #7facd6;
 -  --aomi-sky-strong: #92b8ec;
-+  --aomi-b2: #2a3a55;
++  --aomi-b2: #3a323d;
 +  --aomi-sky: #82b5d1;
 +  --aomi-sky-strong: #a5c8dd;
  
 -  --aomi-success: #35b37b;
 -  --aomi-danger: #e2687a;
-+  --aomi-success: #7fd3a8;
-+  --aomi-danger: #f7919b;
-   --aomi-danger-strong: #c34255;
+-  --aomi-danger-strong: #c34255;
 -  --aomi-r1: #49262c;
 -  --aomi-r2: #5a2f36;
 -  --aomi-r3: #ffb2bc;
 -  --aomi-pink: #e77ba6;
++  --aomi-success: #7fd3a8;
++  --aomi-danger: #f7919b;
++  --aomi-danger-strong: #a8384b;
 +  --aomi-r1: #45252e;
 +  --aomi-r2: #56303a;
 +  --aomi-r3: #ffb7bd;
@@ -254,9 +262,18 @@ index adb56c3..673cc04 100644
      danger: true,
    },
 diff --git a/packages/widget/src/account/usage/credits/payments-table.tsx b/packages/widget/src/account/usage/credits/payments-table.tsx
-index 5f88454..88e356e 100644
+index 5f88454..09ccad4 100644
 --- a/packages/widget/src/account/usage/credits/payments-table.tsx
 +++ b/packages/widget/src/account/usage/credits/payments-table.tsx
+@@ -29,7 +29,7 @@ const NETWORKS: Record<string, { name: string; explorer: string }> = {
+ // Six columns from 560px; below that each row stacks into two lines:
+ // description and amount, then date · method and status.
+ const COLS =
+-  "@[560px]:grid-cols-[64px_minmax(0,1fr)_minmax(0,140px)_80px_76px_28px] gap-x-3";
++  "@[560px]:grid-cols-[60px_minmax(0,1fr)_minmax(0,112px)_72px_92px_20px] gap-x-3";
+ 
+ /** Top-ups, refunds and balance usage, newest first, in a scrolling table. */
+ export function PaymentsTable({
 @@ -51,14 +51,20 @@ export function PaymentsTable({
                COLS,
              )}
@@ -277,7 +294,7 @@ index 5f88454..88e356e 100644
              </span>
 -            <span role="columnheader">Status</span>
 -            <span role="columnheader" aria-label="Link" />
-+            <span role="columnheader" aria-colindex={5}>
++            <span role="columnheader" aria-colindex={5} className="@[560px]:pl-3">
 +              Status
 +            </span>
 +            <span role="columnheader" aria-colindex={6} aria-label="Link" />
@@ -333,10 +350,162 @@ index 5f88454..88e356e 100644
        </span>
        <span className="@[560px]:contents flex items-center justify-end gap-1">
 -        <span className="@[560px]:order-5">
-+        <span role="cell" aria-colindex={5} className="@[560px]:order-5">
++        <span role="cell" aria-colindex={5} className="@[560px]:order-5 @[560px]:pl-3">
            <StatusPill
              tone={entry.entry_kind === "purchase" ? "success" : "neutral"}
            >
+@@ -142,7 +162,7 @@ function PaymentRow({ entry }: { entry: CreditLedgerEntry }) {
+             target="_blank"
+             rel="noreferrer"
+             aria-label="View transaction"
+-            className="text-aomi-muted hover:text-aomi-fg @[560px]:order-6 @[560px]:size-7 flex size-6 items-center justify-center rounded-chip transition-colors"
++            className="text-aomi-muted hover:text-aomi-fg @[560px]:order-6 @[560px]:size-5 flex size-6 items-center justify-center rounded-chip transition-colors"
+           >
+             <ArrowSquareOutIcon size={14} />
+           </a>
+diff --git a/packages/widget/src/account/usage/usage-shared.tsx b/packages/widget/src/account/usage/usage-shared.tsx
+index 4e2cc29..61acdba 100644
+--- a/packages/widget/src/account/usage/usage-shared.tsx
++++ b/packages/widget/src/account/usage/usage-shared.tsx
+@@ -328,7 +328,7 @@ export function Chip({
+ }) {
+   return (
+     <Tag
+-      className={accent ? "bg-aomi-accent-tint text-aomi-accent" : undefined}
++      className={accent ? "text-aomi-fg" : undefined}
+     >
+       {children}
+     </Tag>
+@@ -455,7 +455,7 @@ export function OutcomeTable({
+               </span>
+             </span>
+             <Tag className="justify-self-end">{item.chain}</Tag>
+-            <span className="text-aomi-accent flex items-center justify-end gap-1 type-address">
++            <span className="text-aomi-fg flex items-center justify-end gap-1 type-address">
+               {shortAddress(item.tx)}
+               <ArrowSquareOutIcon size={11} />
+             </span>
+diff --git a/packages/widget/src/composer/question/field.tsx b/packages/widget/src/composer/question/field.tsx
+index ced35ba..15872be 100644
+--- a/packages/widget/src/composer/question/field.tsx
++++ b/packages/widget/src/composer/question/field.tsx
+@@ -83,7 +83,7 @@ function Slider({
+         className="bg-aomi-surface-2 relative h-1.5 w-full rounded-full peer-focus-visible:[&>b]:outline-2 peer-focus-visible:[&>b]:outline-offset-2"
+       >
+         <span
+-          className="bg-aomi-accent absolute inset-y-0 rounded-full"
++          className="bg-aomi-accent-strong absolute inset-y-0 rounded-full"
+           style={{ width: progress + "%" }}
+         />
+         {(
+@@ -336,7 +336,7 @@ function Choices({ field, draft, change, choices, sharedWallet }: Props) {
+     <div
+       className={cn(
+         "grid grid-cols-1 gap-0.5",
+-        grid && "gap-2 @min-[22rem]:grid-cols-2",
++        grid ? "gap-2 @min-[22rem]:grid-cols-2" : "-mx-2.5",
+       )}
+     >
+       {choices.map(
+diff --git a/packages/widget/src/composer/question/question-dock.tsx b/packages/widget/src/composer/question/question-dock.tsx
+index 420dc5a..d1c06f8 100644
+--- a/packages/widget/src/composer/question/question-dock.tsx
++++ b/packages/widget/src/composer/question/question-dock.tsx
+@@ -9,7 +9,6 @@ import { formatUnits, parseUnits } from "viem";
+ import { shownAmount } from "@aomi-labs/client/trace";
+ import {
+   WalletIcon,
+-  ArrowRightIcon,
+   CaretDownIcon,
+   CaretLeftIcon,
+ } from "@/icons/ui-icons";
+@@ -188,7 +187,7 @@ function Question({
+         exit={{ height: 0, opacity: 0, y: 6 }}
+         transition={{ duration: reduced ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
+       >
+-        <div className="border-aomi-border bg-aomi-bg border-b px-4 py-3">
++        <div className="border-aomi-border bg-aomi-bg border-b px-5 pb-5 pt-[22px]">
+           <div className="flex items-center gap-2">
+             {step > 0 && !collapsed && (
+               <AomiButton
+@@ -240,9 +239,11 @@ function Question({
+               collapsed ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr]",
+             )}
+           >
+-            <div ref={body} className="overflow-hidden">
++            {/* Rows reach past the text on both sides, so their words share the
++                title's left edge. */}
++            <div ref={body} className="-mx-3.5 overflow-hidden">
+               {scope && (
+-                <div className="type-meta text-aomi-muted mt-1 flex items-center gap-1">
++                <div className="type-meta text-aomi-muted mt-1 flex items-center gap-1 px-3.5">
+                   <ScopeIcon className="size-3.5" />
+                   <span className="truncate">{scope.wallet}</span>
+                 </div>
+@@ -261,12 +262,12 @@ function Question({
+                 style={{ maxHeight: "min(34dvh, 214px)" }}
+                 className={cn(
+                   "min-h-0 min-w-0 scroll-py-9 overflow-y-auto overscroll-contain [scrollbar-width:none]",
+-                  field.description && !scope ? "mt-0.5" : "mt-3",
++                  field.description && !scope ? "mt-1" : "mt-3.5",
+                 )}
+               >
+-                <div>
++                <div className="px-3.5">
+                   {field.description && (
+-                    <p className="type-meta text-aomi-muted mb-2">
++                    <p className="type-meta text-aomi-muted mb-3">
+                       {field.description}
+                     </p>
+                   )}
+@@ -280,11 +281,11 @@ function Question({
+                 </div>
+               </m.fieldset>
+               {error && (
+-                <p role="alert" className="type-meta text-aomi-danger mt-2">
++                <p role="alert" className="type-meta text-aomi-danger mt-2 px-3.5">
+                   {error}
+                 </p>
+               )}
+-              <div className="mt-3 flex items-center gap-1">
++              <div className="mt-4 flex items-center gap-1 px-3.5">
+                 <span className="type-meta text-aomi-muted mr-auto min-w-0 [overflow-wrap:anywhere]">
+                   {reply?.value.trim() && current === undefined ? (
+                     "Message only"
+@@ -306,6 +307,7 @@ function Question({
+                 </span>
+                 <AomiButton
+                   variant="ghost"
++                  size="sm"
+                   disabled={busy}
+                   onClick={() => void send(true)}
+                 >
+@@ -313,11 +315,11 @@ function Question({
+                 </AomiButton>
+                 <AomiButton
+                   variant="primary"
++                  size="sm"
+                   disabled={busy || invalid}
+                   onClick={() => void send(false)}
+                 >
+                   {busy ? "Sending…" : last ? "Continue" : "Next"}
+-                  <ArrowRightIcon />
+                 </AomiButton>
+               </div>
+             </div>
+diff --git a/packages/widget/src/controls/payment-required-gate.tsx b/packages/widget/src/controls/payment-required-gate.tsx
+index 0b9dd9f..b1c3233 100644
+--- a/packages/widget/src/controls/payment-required-gate.tsx
++++ b/packages/widget/src/controls/payment-required-gate.tsx
+@@ -57,7 +57,7 @@ export function CreditNotice({
+       {active && !paid && (
+         <button
+           type="button"
+-          className="text-aomi-accent font-medium hover:underline"
++          className="text-aomi-fg font-medium underline underline-offset-2"
+           onClick={() => setCheckoutOpen(true)}
+         >
+           Add funds
 diff --git a/packages/widget/src/sidebar/activity/activity-sidebar.test.tsx b/packages/widget/src/sidebar/activity/activity-sidebar.test.tsx
 index 42ca81f..d7acb57 100644
 --- a/packages/widget/src/sidebar/activity/activity-sidebar.test.tsx
@@ -350,8 +519,44 @@ index 42ca81f..d7acb57 100644
      );
      runtime.pendingActions = [];
      runtime.events = [
+diff --git a/packages/widget/src/sidebar/activity/transaction-review.test.tsx b/packages/widget/src/sidebar/activity/transaction-review.test.tsx
+index 958be3e..062a740 100644
+--- a/packages/widget/src/sidebar/activity/transaction-review.test.tsx
++++ b/packages/widget/src/sidebar/activity/transaction-review.test.tsx
+@@ -243,7 +243,7 @@ describe("TransactionReview labels", () => {
+ 
+ // jsdom has no layout, so this pins what keeps every label on one line
+ // (checked in a browser at 352 to 270 px rails, FX-U): the short forms a
+-// narrow card switches to, nowrap 40 px buttons, and ellipsis as last resort.
++// narrow card switches to, nowrap 36 px buttons, and no ellipsis on Send.
+ describe("TransactionReview labels stay on one line", () => {
+   afterEach(cleanup);
+ 
+@@ -251,19 +251,19 @@ describe("TransactionReview labels stay on one line", () => {
+     const { container } = show(transactions(3));
+     const send = screen.getByRole("button", { name: "Send 3 transactions" });
+     expect(send).toHaveTextContent("Send 3 transactionsSend 3");
+-    expect(send.className).toMatch(/(^|\s)h-10(\s|$)/);
++    expect(send.className).toMatch(/(^|\s)h-9(\s|$)/);
+     expect(send.className).toMatch(/\bwhitespace-nowrap\b/);
+     expect(send.className).not.toMatch(/\bwhitespace-normal\b/);
+     expect(
+       container.querySelector("[data-testid] footer")?.className,
+-    ).toContain("grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]");
++    ).toContain("grid-cols-[auto_minmax(0,1fr)]");
+     // The review is the container the short forms answer to.
+     expect(screen.getByTestId("aomi-tx-review").className).toContain(
+       "@container/review",
+     );
+     const short = within(send).getByText("Send 3");
+     expect(short).toHaveAttribute("aria-hidden", "true");
+-    expect(short.className).toContain("@max-[17.5rem]/review:inline");
++    expect(short.className).toContain("@max-[14.5rem]/review:inline");
+     // The meta line: the address short (6…4), then truncated.
+     const signer = screen.getByLabelText(`Signing wallet ${SIGNER}`);
+     expect(signer).toHaveTextContent("0x1111…1111");
 diff --git a/packages/widget/src/sidebar/activity/transaction-review.tsx b/packages/widget/src/sidebar/activity/transaction-review.tsx
-index 9d75f90..e1876c5 100644
+index 9d75f90..9cda278 100644
 --- a/packages/widget/src/sidebar/activity/transaction-review.tsx
 +++ b/packages/widget/src/sidebar/activity/transaction-review.tsx
 @@ -23,12 +23,13 @@ import {
@@ -371,7 +576,44 @@ index 9d75f90..e1876c5 100644
  import { testIds } from "@/test-ids";
  import { useIsomorphicLayoutEffect } from "@/thread/trace-motion";
  import { useAomiWalletKit } from "@/wallet/context";
-@@ -173,6 +174,17 @@ export function TransactionReview({
+@@ -51,13 +52,14 @@ import {
+ /** The panel's one decision: 40 px high, with every button's corner. Labels
+  * never wrap: a narrow card shows their short form (`Fit`), and an ellipsis
+  * is the last resort. */
+-const reviewButtonClass = cn(focusRing, "rounded-control h-10 min-w-0");
++// One line, and never cut: the wallet mark goes first, then the short form.
++const reviewButtonClass = cn(focusRing, "h-9 min-w-0");
+ // One half of the "Send 1 of 3 | Send all" split button. No size variant:
+ // the shared container owns the radius, so the halves stay square.
+ const splitSegment = cn(
+   aomiButton({ variant: "primary", size: null }),
+   focusRing,
+-  "type-control h-10 rounded-none px-3 @max-[17.5rem]/review:px-2.5",
++  "type-control h-9 rounded-none px-3.5 @max-[17.5rem]/review:px-2.5",
+ );
+ 
+ /** A label in its full form, or its short form when the card is narrow
+@@ -81,6 +83,19 @@ function Fit({ full, short }: { full: string; short?: string }) {
+   );
+ }
+ 
++/** The Send label: whole, or its short form in a very narrow panel. */
++function SendLabel({ full, short }: { full: string; short: string }) {
++  if (short === full) return <span>{full}</span>;
++  return (
++    <>
++      <span className="@max-[14.5rem]/review:hidden">{full}</span>
++      <span aria-hidden="true" className="@max-[14.5rem]/review:inline hidden">
++        {short}
++      </span>
++    </>
++  );
++}
++
+ /** The signer isn't the active wallet: the primary action gets it ready first. */
+ export type ConnectAction = {
+   label: ReactNode;
+@@ -173,6 +188,17 @@ export function TransactionReview({
    onReject: () => void;
  }) {
    const reviewRef = useRef<HTMLElement>(null);
@@ -389,21 +631,22 @@ index 9d75f90..e1876c5 100644
    useEffect(() => {
      const review = reviewRef.current;
      if (!review) return;
-@@ -249,10 +261,11 @@ export function TransactionReview({
+@@ -249,10 +275,12 @@ export function TransactionReview({
        data-testid={testIds.txReview}
        data-action-id={review.id}
        aria-label="Wallet impact"
 -      className="@container/review text-aomi-fg animate-in fade-in-0 slide-in-from-top-2 duration-slow mt-3 min-w-0 motion-reduce:animate-none"
-+      className="@container/review text-aomi-fg border-aomi-border bg-aomi-raised rounded-card animate-in fade-in-0 slide-in-from-top-2 duration-slow mt-3 min-w-0 overflow-hidden border motion-reduce:animate-none"
++      // No frame of its own: the panel or card it sits in is the one outline.
++      className="@container/review text-aomi-fg animate-in fade-in-0 slide-in-from-top-2 duration-slow mt-4 min-w-0 motion-reduce:animate-none"
      >
-+      <div className="px-3.5 pb-3.5 pt-3">
++      <div>
        {warnings.length > 0 && (
 -        <div className="border-aomi-warning-line bg-aomi-warning-tint text-aomi-warning rounded-card type-meta mb-3 border p-3">
 +        <div className="border-aomi-warning-line bg-aomi-warning-tint text-aomi-warning-ink rounded-card type-meta mb-3 border p-3">
            {warnings.map((warning, index) => (
              <p key={index} className="break-words">
                {warning}
-@@ -313,6 +326,12 @@ export function TransactionReview({
+@@ -313,6 +341,12 @@ export function TransactionReview({
            }
          />
        </div>
@@ -416,13 +659,13 @@ index 9d75f90..e1876c5 100644
        {/* The exact signed payload, always: rows summarize it, they never
            replace it (a long message's text row is cut short). */}
        {request.type === "sign" && (
-@@ -341,10 +360,13 @@ export function TransactionReview({
+@@ -341,10 +375,13 @@ export function TransactionReview({
            </pre>
          </details>
        )}
 +      </div>
 +      {/* The action bar: what is true now, then the one decision. */}
-+      <div className="border-aomi-border bg-aomi-well border-t p-3.5">
++      <div className="border-aomi-border mt-4 border-t pt-4">
        {status && (
          <p
            role={statusIsError ? "alert" : "status"}
@@ -431,7 +674,7 @@ index 9d75f90..e1876c5 100644
          >
            {status}
            {statusAction ? (
-@@ -373,15 +395,15 @@ export function TransactionReview({
+@@ -373,24 +410,28 @@ export function TransactionReview({
          </p>
        )}
        {note && !failed ? (
@@ -442,16 +685,37 @@ index 9d75f90..e1876c5 100644
          className={
            failed || approveHidden
 -            ? "mt-3"
-+            ? undefined
-             : split
+-            : split
 -              ? "mt-3 grid grid-cols-[auto_minmax(0,1fr)] gap-2"
 -              : "mt-3 grid grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] gap-2"
-+              ? "grid grid-cols-[auto_minmax(0,1fr)] gap-2"
-+              : "grid grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] gap-2"
++            ? undefined
++            : "grid grid-cols-[auto_minmax(0,1fr)] gap-2"
          }
        >
          <AomiButton
-@@ -416,7 +438,7 @@ export function TransactionReview({
+-          variant={onDismiss ? "secondary" : "danger"}
++          variant={
++            onDismiss
++              ? "secondary"
++              : failed || approveHidden
++                ? "danger"
++                : "danger-outline"
++          }
+           className={reviewButtonClass}
+           onClick={onDismiss ?? onReject}
+           disabled={approving || (!onDismiss && rejectDisabled)}
+         >
+-          <span className="truncate">
++          <span>
+             {onDismiss
+               ? "Dismiss"
+               : rejecting
+@@ -412,11 +453,11 @@ export function TransactionReview({
+               {connect.label}
+             </AomiButton>
+           ) : split ? (
+-            <div className="rounded-control bg-aomi-action-primary text-aomi-action-ink flex min-w-0 overflow-hidden">
++            <div className="rounded-pill bg-aomi-action-primary text-aomi-action-ink flex min-w-0 overflow-hidden">
                <button
                  type="button"
                  onClick={onApprove}
@@ -460,7 +724,7 @@ index 9d75f90..e1876c5 100644
                  aria-label={label[0]}
                  title={label[0]}
                  className={`${splitSegment} min-w-0 flex-1`}
-@@ -430,7 +452,7 @@ export function TransactionReview({
+@@ -430,7 +471,7 @@ export function TransactionReview({
                <button
                  type="button"
                  onClick={onApproveAll}
@@ -469,7 +733,16 @@ index 9d75f90..e1876c5 100644
                  className={splitSegment}
                >
                  Send all
-@@ -456,11 +478,15 @@ export function TransactionReview({
+@@ -446,7 +487,7 @@ export function TransactionReview({
+                 reviewButtonClass,
+               )}
+             >
+-              <span className="min-w-0 truncate">
++              <span>
+                 {approveLabel ?? "Approve on Aomi"}
+               </span>
+               <ArrowSquareOutIcon />
+@@ -456,19 +497,47 @@ export function TransactionReview({
                variant="primary"
                className={reviewButtonClass}
                onClick={onApprove}
@@ -479,15 +752,18 @@ index 9d75f90..e1876c5 100644
                title={sending ? busyLabel : label[0]}
              >
 -              <WalletIcon />
-+              {sending ? (
-+                <Motif name="ripple" state="sending" />
-+              ) : (
-+                <WalletIcon />
-+              )}
                {sending ? (
-                 <Fit full={busyLabel} />
+-                <Fit full={busyLabel} />
++                <Motif name="ripple" state="sending" />
                ) : (
-@@ -469,6 +495,30 @@ export function TransactionReview({
+-                <Fit full={label[0]} short={label[1]} />
++                <WalletIcon className="@max-[16rem]/review:hidden size-3.5" />
++              )}
++              {sending ? (
++                <span>{busyLabel}</span>
++              ) : (
++                <SendLabel full={label[0]} short={label[1]} />
+               )}
              </AomiButton>
            ))}
        </footer>
@@ -518,7 +794,7 @@ index 9d75f90..e1876c5 100644
      </section>
    );
  }
-@@ -567,7 +617,7 @@ function Signer({ address, brand }: { address: string; brand?: string }) {
+@@ -567,7 +636,7 @@ function Signer({ address, brand }: { address: string; brand?: string }) {
          ref={shown}
          aria-label={`Signing wallet ${address}`}
          className={cn(
@@ -527,7 +803,7 @@ index 9d75f90..e1876c5 100644
            label ? "text-aomi-muted shrink-0" : "min-w-0 truncate",
          )}
        >
-@@ -611,7 +661,9 @@ function ReviewFacts({
+@@ -611,7 +680,9 @@ function ReviewFacts({
    /** The simulated fee exactly; `gas` rounds it. */
    fee?: string;
  }) {
@@ -538,7 +814,7 @@ index 9d75f90..e1876c5 100644
    const reasons = coverage?.split(" · ").filter(Boolean) ?? [];
    const shownGuard = coverage ? "limited" : guard;
    const detailsId = useId();
-@@ -661,7 +713,7 @@ function ReviewFacts({
+@@ -661,7 +732,7 @@ function ReviewFacts({
            {networkFee ? (
              <span
                title={`Network fee ≈ ${networkFee}${networkFeeUsd ? ` (${networkFeeUsd})` : ""}`}
@@ -547,7 +823,7 @@ index 9d75f90..e1876c5 100644
              >
                <GasPumpIcon aria-hidden="true" className="size-3.5 shrink-0" />
                <span className="sr-only">Network fee</span>
-@@ -689,11 +741,10 @@ function ReviewFacts({
+@@ -689,11 +760,10 @@ function ReviewFacts({
                check === "unavailable" ? "text-aomi-muted" : "text-aomi-success",
              )}
            >
@@ -563,7 +839,7 @@ index 9d75f90..e1876c5 100644
              <Fit full={checkLabel[0]} short={checkLabel[1]} />
            </span>
          ) : null}
-@@ -707,14 +758,14 @@ function ReviewFacts({
+@@ -707,14 +777,14 @@ function ReviewFacts({
              className={cn(
                "inline-flex min-w-0 items-center gap-1.5",
                shownGuard === "limited"
@@ -580,7 +856,7 @@ index 9d75f90..e1876c5 100644
              ) : null}
              <Fit full={guardLabel[0]} short={guardLabel[1]} />
            </span>
-@@ -759,7 +810,7 @@ function ReviewFacts({
+@@ -759,7 +829,7 @@ function ReviewFacts({
          <p className="flex items-center gap-1.5">
            <GasPumpIcon className="size-3.5 shrink-0" />
            {gas}
@@ -741,7 +1017,7 @@ index 639b251..c2ecb34 100644
      </m.div>
    );
 diff --git a/packages/widget/src/sidebar/activity/wallet-impact.tsx b/packages/widget/src/sidebar/activity/wallet-impact.tsx
-index b01b994..5547f39 100644
+index b01b994..a8794ea 100644
 --- a/packages/widget/src/sidebar/activity/wallet-impact.tsx
 +++ b/packages/widget/src/sidebar/activity/wallet-impact.tsx
 @@ -184,7 +184,9 @@ export function ImpactPanel({
@@ -793,11 +1069,78 @@ index b01b994..5547f39 100644
              incoming ? "text-aomi-success" : "text-aomi-danger",
            )}
            title={groupedExact(exact)}
+@@ -711,7 +715,7 @@ function MessageEffect({
+         className={cn(
+           "flex size-8 shrink-0 items-center justify-center rounded-full border",
+           tone === "warning"
+-            ? "border-aomi-warning-line bg-aomi-warning-tint text-aomi-warning"
++            ? "border-aomi-warning-line bg-aomi-warning-tint text-aomi-warning-ink"
+             : tone === "accent"
+               ? "border-aomi-accent-outline bg-aomi-accent-subtle text-aomi-accent-strong"
+               : "border-aomi-border bg-aomi-raised text-aomi-muted",
+@@ -725,7 +729,7 @@ function MessageEffect({
+           className={cn(
+             "type-control font-medium",
+             row.kind === "text" ? "line-clamp-4 break-words" : "truncate",
+-            tone === "warning" ? "text-aomi-warning" : "text-aomi-fg",
++            tone === "warning" ? "text-aomi-warning-ink" : "text-aomi-fg",
+           )}
+           title={groupedExact(cap?.("exact") ?? title)}
+         >
+diff --git a/packages/widget/src/sidebar/thread-list.tsx b/packages/widget/src/sidebar/thread-list.tsx
+index 1d20370..8cd5dfc 100644
+--- a/packages/widget/src/sidebar/thread-list.tsx
++++ b/packages/widget/src/sidebar/thread-list.tsx
+@@ -406,13 +406,14 @@ const ThreadListItem: FC = () => {
+         <>
+           <ThreadListItemPrimitive.Trigger
+             onClick={() => go({ name: "chat", thread: thread.id })}
+-            className="aui-thread-list-item-trigger relative flex min-w-0 flex-1 items-center gap-2 py-2 pr-1 pl-4 text-start max-md:py-2.5"
++            className="aui-thread-list-item-trigger relative flex min-w-0 flex-1 items-center gap-2 py-2 pr-1 pl-9 text-start max-md:py-2.5"
+           >
+             {/* The dot pulses while Aomi works and turns amber for pending
+-                signatures or approvals. Idle chats have no dot. */}
++                signatures or approvals. Idle chats have no dot. It sits in the icon
++                column, so titles line up with New chat above. */}
+             <span
+               aria-hidden="true"
+-              className="aui-thread-status absolute top-1/2 left-[5px] size-1.5 -translate-y-1/2 rounded-full opacity-0 group-data-active/thread:opacity-100"
++              className="aui-thread-status absolute top-1/2 left-[17px] size-1.5 -translate-y-1/2 rounded-full opacity-0 group-data-active/thread:opacity-100"
+             />
+             <ThreadListItemTitle />
+             {/* At the row's end, always visible; the ⋯ that opens on hover
 diff --git a/packages/widget/src/themes/default.css b/packages/widget/src/themes/default.css
-index ccbe6cc..4f927bf 100644
+index ccbe6cc..ed515f2 100644
 --- a/packages/widget/src/themes/default.css
 +++ b/packages/widget/src/themes/default.css
-@@ -319,26 +319,37 @@
+@@ -124,6 +124,7 @@
+   --color-aomi-control-ink: var(--aomi-control-ink);
+   --color-aomi-muted: var(--aomi-muted);
+   --color-aomi-muted-soft: var(--aomi-muted-soft);
++  --color-aomi-muted-strong: var(--aomi-muted-strong);
+   --color-aomi-accent: var(--aomi-accent);
+   --color-aomi-accent-strong: var(--aomi-accent-strong);
+   --color-aomi-accent-subtle: var(--aomi-accent-subtle);
+@@ -158,6 +159,8 @@
+   --color-aomi-action-danger-bg: var(--aomi-action-danger-bg);
+   --color-aomi-action-danger-fg: var(--aomi-action-danger-fg);
+   --color-aomi-action-danger-hover: var(--aomi-action-danger-hover);
++  --color-aomi-action-danger-ink: var(--aomi-action-danger-ink);
++  --color-aomi-action-danger-line: var(--aomi-action-danger-line);
+   /* Controls: tags, the selected segment, white-on-band, tooltips. */
+   --color-aomi-tag: var(--aomi-tag);
+   --color-aomi-tag-ink: var(--aomi-tag-ink);
+@@ -217,7 +220,8 @@
+    Shared recipes (from Cecilia's design layer)
+    ============================================ */
+ 
+-/* Navigation uses blue for the active destination. React may render a
++/* The active destination is a gray fill with ink text: the more often a thing
++   is touched, the less color it gets. React may render a
+    false data-active prop as the string "false". */
+ @utility aomi-nav-row {
+   &:hover,
+@@ -319,26 +323,37 @@
    letter-spacing: -0.02em;
  }
  
@@ -841,7 +1184,76 @@ index ccbe6cc..4f927bf 100644
  }
  
  @utility type-section-page {
-@@ -828,6 +839,66 @@
+@@ -510,14 +525,18 @@
+   --aomi-fg: var(--aomi-ink);
+   --aomi-control-ink: var(--aomi-fg);
+   --aomi-muted: var(--aomi-g3);
++  /* secondary text on a gray fill (table heads, tags): one step darker, so it
++     reads as clearly as muted text does on white */
++  --aomi-muted-strong: color-mix(in srgb, var(--aomi-muted) 65%, var(--aomi-fg));
+   /* placeholders, disabled marks, zero values, separators in a line */
+   --aomi-muted-soft: color-mix(in srgb, var(--aomi-muted) 60%, transparent);
+ 
+-  /* accent: sky is the interactive accent; brand blue marks what is active */
++  /* accent: sky is for charts and progress. What is chosen (a row, a tab, a
++     radio, a switch) is ink, never blue */
+   --aomi-accent: var(--aomi-sky);
+-  --aomi-accent-strong: var(--aomi-sky-strong);
++  --aomi-accent-strong: var(--aomi-fg);
+   --aomi-accent-subtle: var(--aomi-b2);
+-  --aomi-accent-tint: color-mix(in srgb, var(--aomi-accent) 10%, transparent);
++  --aomi-accent-tint: color-mix(in srgb, var(--aomi-accent-strong) 5%, transparent);
+   --aomi-accent-outline: color-mix(
+     in srgb,
+     var(--aomi-accent-strong) 24%,
+@@ -529,8 +548,8 @@
+      so g1 tiles inside a hovered row stay visible */
+   --aomi-hover: var(--aomi-g1-soft);
+   --aomi-fill-hover: var(--aomi-g2); /* the hover on something already filled g1 */
+-  --aomi-ring: var(--aomi-accent-strong);
+-  --aomi-field-ring: color-mix(in srgb, var(--aomi-ring) 78%, var(--aomi-border));
++  --aomi-ring: var(--aomi-sky-strong); /* keyboard focus, the one blue control color */
++  --aomi-field-ring: color-mix(in srgb, var(--aomi-fg) 62%, var(--aomi-border));
+ 
+   /* status (success, warning, danger, danger-strong and pink are palette
+      names used as they are) */
+@@ -548,11 +567,10 @@
+   /* A whisper of green behind the active row (the wallet in use). */
+   --aomi-success-wash: color-mix(in srgb, var(--aomi-success) 5%, transparent);
+ 
+-  /* actions, all neutral: primary is near-black with white ink (flips to
+-     near-white with black ink in dark); tonal is the g1 fill with ink text
+-     (add, open, manage); ghost uses the row hover fill; then the
+-     pale-pink Reject with red text. Blue is left for state: focus, switches,
+-     progress. */
++  /* actions: primary is warm charcoal with paper ink (pearl with dark ink in
++     dark); tonal is the g1 fill with ink text (add, open, manage); ghost uses
++     the row hover fill; removing is solid wine, or wine text with a thin
++     outline where it sits beside a primary button. */
+   --aomi-action-primary: var(--aomi-g4);
+   --aomi-action-primary-hover: var(--aomi-g4-hover);
+   --aomi-action-ink: var(--aomi-paper);
+@@ -560,13 +578,15 @@
+   --aomi-action-tonal-hover: var(--aomi-g2);
+   --aomi-action-tonal-ink: var(--aomi-fg);
+   --aomi-action-ghost-hover: var(--aomi-hover);
+-  --aomi-action-danger-bg: var(--aomi-r1);
+-  --aomi-action-danger-fg: var(--aomi-r3);
+-  --aomi-action-danger-hover: var(--aomi-r2);
++  --aomi-action-danger-bg: var(--aomi-danger-strong);
++  --aomi-action-danger-fg: var(--aomi-on-danger);
++  --aomi-action-danger-hover: color-mix(in srgb, var(--aomi-danger-strong) 90%, var(--aomi-black));
++  --aomi-action-danger-ink: var(--aomi-r3);
++  --aomi-action-danger-line: color-mix(in srgb, var(--aomi-r3) 45%, transparent);
+ 
+   /* controls */
+   --aomi-tag: var(--aomi-g1); /* borderless tags */
+-  --aomi-tag-ink: var(--aomi-g3);
++  --aomi-tag-ink: var(--aomi-muted-strong);
+   --aomi-segment: var(--aomi-segment-fill); /* the selected segment on its track */
+   --aomi-on-segment: var(--aomi-fg);
+   --aomi-on-band: var(--aomi-white); /* white on a blue band */
+@@ -828,6 +848,215 @@
    transform-origin: center;
  }
  
@@ -853,35 +1265,151 @@ index ccbe6cc..4f927bf 100644
 +  letter-spacing: -0.05em;
 +}
 +
-+/* Motifs move only while the state they name is happening. */
++/* A link inside a sentence is ink with an underline, never a color. */
++.aui-md-a {
++  text-decoration: underline;
++  text-decoration-color: var(--aomi-muted-soft);
++  text-underline-offset: 3px;
++}
++.aui-md-a:hover {
++  text-decoration-color: currentColor;
++}
++
++/* Motifs. What is still happening loops slowly; what has ended plays once and
++   rests. The resting drawing is the element's own shape, so with reduced
++   motion the state still reads. */
++.aui-motif {
++  --motif-once: calc(var(--aomi-duration-slow) * 2);
++}
 +.aui-motif [data-motion] {
 +  transform-origin: 8px 8px;
 +}
-+.aui-motif [data-motion="breathe"] {
-+  animation: aui-motif-breathe var(--aomi-loop-pulse) ease-in-out infinite;
++.aui-motif [data-motion="shine"] {
++  animation: aui-motif-turn var(--aomi-loop-working) linear infinite;
 +}
-+.aui-motif [data-motion="orbit"] {
++.aui-motif [data-motion="breathe"] {
++  clip-path: inset(50% 0 0 0);
++  animation: aui-motif-breathe var(--aomi-loop-working) ease-in-out infinite;
++}
++.aui-motif [data-motion="fill"] {
++  animation: aui-motif-fill var(--motif-once) var(--aomi-ease-out);
++}
++.aui-motif [data-motion="drift"] {
++  animation: aui-motif-drift var(--aomi-loop-pulse) linear infinite;
++}
++.aui-motif [data-motion="pull"] {
++  transform-origin: 8px 5px;
++  animation: aui-motif-pull var(--motif-once) ease-out;
++}
++.aui-motif [data-motion="orbit"],
++.aui-motif [data-motion="settle"] {
 +  offset-path: path("M13.96 4.83A6.75 3 -28 1 1 2.04 11.17 6.75 3 -28 1 1 13.96 4.83");
 +  offset-rotate: 0deg;
++  transform-origin: 0 0; /* the dot itself rides the ring */
 +  cx: 0;
 +  cy: 0;
 +  animation: aui-motif-orbit var(--aomi-loop-working) linear infinite;
 +}
++.aui-motif [data-motion="settle"] {
++  animation: aui-motif-settle var(--motif-once) cubic-bezier(0.1, 0.7, 0.2, 1);
++}
++.aui-motif [data-motion="check"] {
++  animation: aui-motif-check var(--aomi-loop-pulse) ease-in-out infinite;
++  animation-delay: calc(var(--motif-step) * var(--aomi-stagger));
++}
++.aui-motif [data-motion="close"] {
++  transform-origin: 8px 12px;
++  animation: aui-motif-close calc(var(--motif-once) * 0.7) ease-out backwards;
++  animation-delay: calc(var(--motif-step) * 60ms);
++}
 +.aui-motif [data-motion="ripple"],
 +.aui-motif [data-motion="ripple-late"] {
-+  animation: aui-motif-ripple var(--aomi-loop-progress) ease-out infinite;
++  animation: aui-motif-ripple var(--aomi-loop-pulse) ease-out infinite;
 +}
 +.aui-motif [data-motion="ripple-late"] {
-+  animation-delay: calc(var(--aomi-loop-progress) / -2);
++  animation-delay: calc(var(--aomi-loop-pulse) / -2);
++}
++.aui-motif [data-motion="land"] {
++  animation: aui-motif-land var(--motif-once) var(--aomi-ease-out);
++}
++.aui-motif [data-motion="break"] {
++  animation: aui-motif-break var(--motif-once) ease-out;
++}
++.aui-motif [data-motion="shimmer"] {
++  animation: aui-motif-shimmer var(--aomi-loop-pulse) ease-in-out infinite alternate;
++}
++.aui-motif [data-motion="still"] {
++  animation: aui-motif-still var(--motif-once) ease-out;
++}
++@keyframes aui-motif-turn {
++  to {
++    transform: rotate(360deg);
++  }
 +}
 +@keyframes aui-motif-breathe {
++  0%,
++  100% {
++    clip-path: inset(82% 0 0 0);
++  }
 +  50% {
-+    opacity: 0.35;
++    clip-path: inset(14% 0 0 0);
++  }
++}
++@keyframes aui-motif-fill {
++  from {
++    clip-path: inset(100% 0 0 0);
++  }
++  to {
++    clip-path: inset(0);
++  }
++}
++@keyframes aui-motif-drift {
++  to {
++    stroke-dashoffset: -9.6;
++  }
++}
++@keyframes aui-motif-pull {
++  from {
++    transform: scaleY(1.3);
++  }
++  45% {
++    transform: scaleY(0.68);
++  }
++  72% {
++    transform: scaleY(1.12);
 +  }
 +}
 +@keyframes aui-motif-orbit {
 +  to {
 +    offset-distance: 100%;
++  }
++}
++@keyframes aui-motif-settle {
++  from {
++    offset-distance: 35%;
++  }
++  to {
++    offset-distance: 100%;
++  }
++}
++@keyframes aui-motif-check {
++  0%,
++  70%,
++  100% {
++    opacity: 0.28;
++  }
++  30% {
++    opacity: 1;
++  }
++}
++@keyframes aui-motif-close {
++  from {
++    transform: scale(0.6);
++    opacity: 0;
++  }
++  70% {
++    transform: scale(1.07);
++    opacity: 1;
 +  }
 +}
 +@keyframes aui-motif-ripple {
@@ -894,11 +1422,44 @@ index ccbe6cc..4f927bf 100644
 +    opacity: 0;
 +  }
 +}
++@keyframes aui-motif-land {
++  from {
++    transform: scale(0.35);
++    opacity: 0;
++  }
++}
++@keyframes aui-motif-break {
++  from {
++    stroke-dasharray: 43 0;
++    transform: scale(0.85) rotate(-28deg);
++  }
++  35% {
++    stroke-dasharray: 43 0;
++    transform: scale(1.08) rotate(-28deg);
++  }
++}
++@keyframes aui-motif-shimmer {
++  from {
++    transform: translateX(-1.5px) scaleX(0.7);
++  }
++  to {
++    transform: translateX(1.5px) scaleX(1.05);
++  }
++}
++@keyframes aui-motif-still {
++  from {
++    transform: scaleX(0.6);
++  }
++  55% {
++    transform: scaleX(1.08);
++  }
++}
 +@media (prefers-reduced-motion: reduce) {
 +  .aui-motif [data-motion] {
 +    animation: none;
 +  }
-+  .aui-motif [data-motion="orbit"] {
++  .aui-motif [data-motion="orbit"],
++  .aui-motif [data-motion="settle"] {
 +    offset-path: none;
 +    cx: 13.6px;
 +    cy: 4.4px;
@@ -908,7 +1469,7 @@ index ccbe6cc..4f927bf 100644
  .aui-working-cog {
    animation: aui-working-turn 3s linear infinite;
    transform-origin: center;
-@@ -874,8 +945,8 @@
+@@ -874,8 +1103,8 @@
    .aui-working-shimmer {
      animation: none;
      background-image: none;
@@ -984,8 +1545,39 @@ index ed770f4..89c3de7 100644
          >
            {grouped(stop.amount)}
          </span>
+diff --git a/packages/widget/src/thread/thread.tsx b/packages/widget/src/thread/thread.tsx
+index c6f5b10..d448035 100644
+--- a/packages/widget/src/thread/thread.tsx
++++ b/packages/widget/src/thread/thread.tsx
+@@ -477,7 +477,11 @@ const ComposerBox: FC<{ placeholder: string }> = ({ placeholder }) => {
+             <ComposerInput
+               reply={reply}
+               placeholder={reply?.placeholder ?? placeholder}
+-              className="aui-composer-input text-aomi-fg placeholder:text-aomi-muted type-control max-h-32 w-full resize-none overflow-x-hidden whitespace-pre-wrap break-words bg-transparent px-4 pb-2 pt-1.5 outline-none"
++              className={cn(
++                "aui-composer-input text-aomi-fg placeholder:text-aomi-muted type-control max-h-32 w-full resize-none overflow-x-hidden whitespace-pre-wrap break-words bg-transparent pb-2 pt-1.5 outline-none",
++                // On the question's left edge while it answers one.
++                reply ? "px-5" : "px-4",
++              )}
+             />
+             <ComposerAction answering={reply && Boolean(reply.value.trim())} />
+             <ComposerSafetyStatus />
+@@ -644,12 +648,7 @@ const ComposerAction: FC<{ answering?: boolean }> = ({ answering }) => {
+               variant="default"
+               size="icon"
+               data-testid={testIds.stop}
+-              className={cn(
+-                "aui-composer-cancel mr-2 size-8 shrink-0 rounded-full transition-colors md:mr-2.5",
+-                answering
+-                  ? "bg-aomi-surface-2 text-aomi-fg hover:bg-aomi-hover"
+-                  : "bg-(--aomi-g4) text-(--aomi-paper) hover:bg-(--aomi-g4-hover)",
+-              )}
++              className="aui-composer-cancel bg-aomi-surface-2 text-aomi-fg hover:bg-aomi-fill-hover mr-2 size-8 shrink-0 rounded-full transition-colors md:mr-2.5"
+               aria-label={
+                 aomiRuntime?.isStopping
+                   ? "Stopping generation"
 diff --git a/packages/widget/src/thread/working-trace.tsx b/packages/widget/src/thread/working-trace.tsx
-index 8a6319d..c02699b 100644
+index 8a6319d..7bc7875 100644
 --- a/packages/widget/src/thread/working-trace.tsx
 +++ b/packages/widget/src/thread/working-trace.tsx
 @@ -12,6 +12,7 @@ import {
@@ -1011,7 +1603,7 @@ index 8a6319d..c02699b 100644
 -                  <span className="aui-working-shimmer font-medium">
 -                    Working
 +                  <span className="inline-flex items-center gap-1.5">
-+                    <Motif name="orbit" state="working" className="text-aomi-accent" />
++                    <Motif name="orbit" state="working" className="text-aomi-muted" />
 +                    <span className="aui-working-shimmer font-medium">
 +                      Working
 +                    </span>
@@ -1036,6 +1628,62 @@ index 8a6319d..c02699b 100644
                >
                  {stepCount} {stepCount === 1 ? "step" : "steps"}
                </span>
+diff --git a/packages/widget/src/ui/aomi/button.tsx b/packages/widget/src/ui/aomi/button.tsx
+index 0ac506a..1f57159 100644
+--- a/packages/widget/src/ui/aomi/button.tsx
++++ b/packages/widget/src/ui/aomi/button.tsx
+@@ -4,27 +4,31 @@ import { cva, type VariantProps } from "class-variance-authority";
+ 
+ /**
+  * The action colours, shared by buttons, links and slotted controls. Primary
+- * is near-black with white ink (inverted in dark); secondary is the tonal
+- * grey fill with ink text; on-band is white with black ink on a band; ghost
+- * has ink text and a grey hover; then the quiet destructive
+- * (pale pink, red text) and the committing destructive fill.
++ * is warm charcoal with paper ink (pearl in dark) and the only filled dark
++ * thing in view; secondary is the tonal grey fill with ink text; on-band is
++ * white with black ink on a band; ghost has ink text and a grey hover; then
++ * removing: solid wine, or wine text in a thin outline beside a primary.
+  * Built only from `aomi-*` tokens.
+  */
+ export const actionAppearance = {
+   primary:
+-    "bg-aomi-action-primary text-aomi-action-ink hover:bg-aomi-action-primary-hover",
++    "bg-aomi-action-primary text-aomi-action-ink hover:bg-aomi-action-primary-hover disabled:bg-aomi-surface disabled:text-aomi-muted",
+   secondary:
+-    "bg-aomi-action-tonal text-aomi-action-tonal-ink hover:bg-aomi-action-tonal-hover",
++    "disabled:opacity-50 bg-aomi-action-tonal text-aomi-action-tonal-ink hover:bg-aomi-action-tonal-hover active:bg-aomi-border",
+   "on-band":
+-    "bg-aomi-on-band text-aomi-on-band-ink hover:bg-[color-mix(in_srgb,var(--aomi-on-band)_88%,var(--aomi-on-band-ink))]",
++    "disabled:opacity-50 bg-aomi-on-band text-aomi-on-band-ink hover:bg-[color-mix(in_srgb,var(--aomi-on-band)_88%,var(--aomi-on-band-ink))]",
+   ghost:
+-    "text-aomi-action-tonal-ink hover:bg-aomi-action-ghost-hover active:bg-aomi-action-ghost-hover",
+-  /** Quiet destructive entry point (e.g. a row's "Remove", Reject). */
++    "disabled:opacity-50 text-aomi-action-tonal-ink hover:bg-aomi-action-ghost-hover active:bg-aomi-action-tonal-hover",
++  /** Removes or refuses, and is the only choice (a row's "Remove", a blocked
++   * request's "Reject request"). */
+   danger:
+-    "bg-aomi-action-danger-bg text-aomi-action-danger-fg hover:bg-aomi-action-danger-hover",
++    "bg-aomi-action-danger-bg text-aomi-action-danger-fg hover:bg-aomi-action-danger-hover disabled:bg-aomi-surface disabled:text-aomi-muted",
++  /** Refusing beside a primary button: never a second filled button. */
++  "danger-outline":
++    "border-aomi-action-danger-line text-aomi-action-danger-ink hover:bg-aomi-danger-tint disabled:border-aomi-border disabled:text-aomi-muted",
+   /** The committing destructive action, e.g. inside a confirm. */
+   "danger-fill":
+-    "aomi-action-fill [--action-bg:var(--aomi-danger-strong)] text-aomi-on-danger",
++    "aomi-action-fill [--action-bg:var(--aomi-danger-strong)] text-aomi-on-danger disabled:[--action-bg:var(--aomi-surface)] disabled:text-aomi-muted",
+ };
+ 
+ /**
+@@ -34,7 +38,7 @@ export const actionAppearance = {
+  * other than a `<button>`.
+  */
+ export const aomiButton = cva(
+-  "duration-fast inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap border border-transparent font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg:not([class*='size-'])]:size-3.5 [&_svg]:shrink-0",
++  "duration-fast inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap border border-transparent font-medium transition-colors disabled:pointer-events-none [&_svg:not([class*='size-'])]:size-3.5 [&_svg]:shrink-0",
+   {
+     variants: {
+       variant: actionAppearance,
 diff --git a/packages/widget/src/ui/aomi/confirm-dialog.tsx b/packages/widget/src/ui/aomi/confirm-dialog.tsx
 index cdb0ca2..1cb5ee5 100644
 --- a/packages/widget/src/ui/aomi/confirm-dialog.tsx
@@ -1071,6 +1719,28 @@ index cdb0ca2..1cb5ee5 100644
            className={cn(
              "border-aomi-border bg-aomi-raised text-aomi-fg z-modal overflow-y-auto p-5 focus:outline-none",
              card
+diff --git a/packages/widget/src/ui/aomi/data-table.ts b/packages/widget/src/ui/aomi/data-table.ts
+index 5d08994..72669ef 100644
+--- a/packages/widget/src/ui/aomi/data-table.ts
++++ b/packages/widget/src/ui/aomi/data-table.ts
+@@ -17,8 +17,8 @@ export const dataTable = {
+   frame:
+     "border-aomi-border bg-aomi-raised rounded-card overflow-x-auto border",
+   table: "w-full border-collapse text-left type-meta",
+-  /** The header band: plain grey, muted 12px labels. */
+-  head: "bg-aomi-surface text-aomi-muted type-meta font-medium",
++  /** The header band: plain grey, labels one step darker than muted. */
++  head: "bg-aomi-surface text-aomi-muted-strong type-meta font-medium",
+   /** A header cell (or a grid header row's horizontal padding). */
+   th: "h-9 whitespace-nowrap px-4 text-left align-middle font-medium",
+   /** A grid header row: `head` + this. */
+@@ -30,5 +30,5 @@ export const dataTable = {
+   rowInteractive: "hover:bg-aomi-hover cursor-pointer transition-colors",
+   td: "aomi-row-padding align-middle",
+   /** A day or group label between rows. */
+-  group: "bg-aomi-surface text-aomi-muted px-4 py-1.5 type-meta font-medium",
++  group: "bg-aomi-surface text-aomi-muted-strong px-4 py-1.5 type-meta font-medium",
+ } as const;
 diff --git b/packages/widget/src/ui/aomi/detail-level.ts b/packages/widget/src/ui/aomi/detail-level.ts
 new file mode 100644
 index 0000000..f3f743f
@@ -1239,17 +1909,18 @@ index 1b99412..05e06fe 100644
            wide ? "md:h-[700px] md:w-[1120px]" : "md:h-[620px] md:w-[1000px]",
 diff --git b/packages/widget/src/ui/aomi/motif.tsx b/packages/widget/src/ui/aomi/motif.tsx
 new file mode 100644
-index 0000000..13a5f16
+index 0000000..0289332
 --- /dev/null
 +++ b/packages/widget/src/ui/aomi/motif.tsx
-@@ -0,0 +1,122 @@
+@@ -0,0 +1,132 @@
 +import { cn } from "@/lib/cn";
-+import type { ReactNode } from "react";
++import type { CSSProperties, ReactNode } from "react";
 +
 +/**
 + * Aomi's six motifs as row-height glyphs. Each one means a single thing, and
 + * its state always sits beside a word that says the same: a motif never
-+ * carries information alone, and it is never decoration.
++ * carries information alone, and it is never decoration. A state that is
++ * still happening loops slowly; one that has ended plays once, then rests.
 + *
 + *   pearl    what you asked for, waiting to happen
 + *   thread   two things that are connected
@@ -1262,7 +1933,7 @@ index 0000000..13a5f16
 +  | { name: "pearl"; state?: "open" | "held" | "set" }
 +  | { name: "thread"; state?: "loose" | "joined" }
 +  | { name: "orbit"; state?: "still" | "working" }
-+  | { name: "veil"; layers?: 0 | 1 | 2 | 3 }
++  | { name: "veil"; layers?: 0 | 1 | 2 | 3; checking?: boolean }
 +  | { name: "ripple"; state?: "sending" | "landed" | "broken" }
 +  | { name: "horizon"; /** 1 is all the time left, 0 is none. */ left?: number };
 +
@@ -1278,9 +1949,10 @@ index 0000000..13a5f16
 +      const { state = "open" } = motif;
 +      return (
 +        <>
-+          <circle cx="8" cy="8" r="5.25" fill={state === "set" ? "currentColor" : "none"} />
-+          {state === "held" ? <path data-motion="breathe" d="M8 2.75a5.25 5.25 0 0 1 0 10.5Z" fill="currentColor" stroke="none" /> : null}
-+          {state === "open" ? <path d="M5.6 7.4A2.6 2.6 0 0 1 7.7 5.5" /> : null}
++          <circle cx="8" cy="8" r="5.25" />
++          {state === "open" ? <path data-motion="shine" d="M5.6 7.4A2.6 2.6 0 0 1 7.7 5.5" /> : (
++            <circle key={state} data-motion={state === "set" ? "fill" : "breathe"} cx="8" cy="8" r="5.25" fill="currentColor" stroke="none" />
++          )}
 +        </>
 +      );
 +    }
@@ -1289,7 +1961,7 @@ index 0000000..13a5f16
 +        <>
 +          <circle cx="2.75" cy="5" r="1.75" fill="currentColor" stroke="none" />
 +          <circle cx="13.25" cy="5" r="1.75" fill="currentColor" stroke="none" />
-+          <path d="M2.75 5C3.6 13.4 12.4 13.4 13.25 5" strokeDasharray={motif.state === "loose" ? "2.2 2.6" : undefined} />
++          <path key={motif.state} data-motion={motif.state === "loose" ? "drift" : "pull"} d="M2.75 5C3.6 13.4 12.4 13.4 13.25 5" strokeDasharray={motif.state === "loose" ? "2.2 2.6" : undefined} />
 +        </>
 +      );
 +    case "orbit":
@@ -1297,27 +1969,35 @@ index 0000000..13a5f16
 +        <>
 +          <circle cx="8" cy="8" r="1.9" fill="currentColor" stroke="none" />
 +          <ellipse cx="8" cy="8" rx="6.75" ry="3" transform="rotate(-28 8 8)" opacity=".55" />
-+          <circle data-motion={motif.state === "working" ? "orbit" : undefined} cx="13.6" cy="4.4" r="1.5" fill="currentColor" stroke="none" />
++          <circle key={motif.state} data-motion={motif.state === "working" ? "orbit" : "settle"} cx="13.6" cy="4.4" r="1.5" fill="currentColor" stroke="none" />
 +        </>
 +      );
 +    case "veil": {
-+      const { layers = 3 } = motif;
++      const { layers = 3, checking = false } = motif;
 +      return (
 +        <>
 +          <circle cx="8" cy="12" r="1.25" fill="currentColor" stroke="none" />
 +          {ARCS.map((arc, index) => (
-+            <path key={arc} d={arc} opacity={index < layers ? 1 : 0.28} strokeDasharray={index < layers ? undefined : "1 2"} />
++            <path
++              key={arc + checking}
++              d={arc}
++              data-motion={checking ? "check" : index < layers ? "close" : undefined}
++              style={{ "--motif-step": index } as CSSProperties}
++              opacity={checking || index < layers ? 1 : 0.28}
++              strokeDasharray={checking || index < layers ? undefined : "1 2"}
++            />
 +          ))}
 +        </>
 +      );
 +    }
 +    case "ripple": {
 +      const { state = "landed" } = motif;
++      const once = state === "broken" ? "break" : "land";
 +      return (
 +        <>
 +          <circle cx="8" cy="8" r="1.6" fill="currentColor" stroke="none" />
-+          <circle data-motion={state === "sending" ? "ripple" : undefined} cx="8" cy="8" r="4.1" strokeDasharray={state === "broken" ? "8 4.9" : undefined} />
-+          <circle data-motion={state === "sending" ? "ripple-late" : undefined} cx="8" cy="8" r="6.75" opacity=".5" strokeDasharray={state === "broken" ? "9 12.2" : undefined} />
++          <circle key={`near-${state}`} data-motion={state === "sending" ? "ripple" : once} cx="8" cy="8" r="4.1" strokeDasharray={state === "broken" ? "8 4.9" : undefined} />
++          <circle key={`far-${state}`} data-motion={state === "sending" ? "ripple-late" : once} cx="8" cy="8" r="6.75" opacity=".5" strokeDasharray={state === "broken" ? "9 12.2" : undefined} />
 +        </>
 +      );
 +    }
@@ -1331,7 +2011,7 @@ index 0000000..13a5f16
 +      return (
 +        <>
 +          <path d="M1 11h14" />
-+          <path d="M4 13.75h8" opacity=".45" />
++          <path key={left > 0 ? "open" : "expired"} data-motion={left > 0 ? "shimmer" : "still"} d="M4 13.75h8" opacity=".45" />
 +          {left > 0 ? (
 +            centre + r <= 11 ? <circle cx="8" cy={centre} r={r} fill="currentColor" stroke="none" /> : (
 +              <path d={`M${8 - half} 11A${r} ${r} 0 ${centre < 11 ? 1 : 0} 1 ${8 + half} 11Z`} fill="currentColor" stroke="none" />
@@ -1400,7 +2080,7 @@ index 0000000..f3f404d
 +  );
 +}
 diff --git a/packages/widget/src/ui/aomi/status-pill.tsx b/packages/widget/src/ui/aomi/status-pill.tsx
-index fce9eca..e832133 100644
+index fce9eca..b27dff3 100644
 --- a/packages/widget/src/ui/aomi/status-pill.tsx
 +++ b/packages/widget/src/ui/aomi/status-pill.tsx
 @@ -1,4 +1,5 @@
@@ -1409,6 +2089,15 @@ index fce9eca..e832133 100644
  import type { ComponentPropsWithoutRef, ReactNode } from "react";
  
  export type StatusTone =
+@@ -9,7 +10,7 @@ export type StatusTone =
+   | "danger";
+ 
+ const TONE: Record<StatusTone, string> = {
+-  neutral: "bg-aomi-surface-2 text-aomi-muted",
++  neutral: "bg-aomi-surface-2 text-aomi-muted-strong",
+   accent: "bg-aomi-accent-subtle text-aomi-accent-strong",
+   success: "bg-aomi-success-tint text-aomi-success",
+   // Amber text uses the warning ink: raw amber on its own tint is under AA.
 @@ -117,7 +118,7 @@ export function Tag({
  
  /**
@@ -1427,7 +2116,7 @@ index fce9eca..e832133 100644
 -        className,
 -      )}
 -    />
-+      className={cn("text-aomi-accent inline-flex shrink-0", className)}
++      className={cn("text-aomi-muted inline-flex shrink-0", className)}
 +    >
 +      <Motif name="pearl" state="held" className="size-3.5" />
 +    </span>

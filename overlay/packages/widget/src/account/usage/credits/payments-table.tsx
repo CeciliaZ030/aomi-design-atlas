@@ -29,7 +29,7 @@ const NETWORKS: Record<string, { name: string; explorer: string }> = {
 // Six columns from 560px; below that each row stacks into two lines:
 // description and amount, then date · method and status.
 const COLS =
-  "@[560px]:grid-cols-[64px_minmax(0,1fr)_minmax(0,140px)_80px_76px_28px] gap-x-3";
+  "@[560px]:grid-cols-[60px_minmax(0,1fr)_minmax(0,112px)_72px_92px_20px] gap-x-3";
 
 /** Top-ups, refunds and balance usage, newest first, in a scrolling table. */
 export function PaymentsTable({
@@ -61,7 +61,7 @@ export function PaymentsTable({
             >
               Amount
             </span>
-            <span role="columnheader" aria-colindex={5}>
+            <span role="columnheader" aria-colindex={5} className="@[560px]:pl-3">
               Status
             </span>
             <span role="columnheader" aria-colindex={6} aria-label="Link" />
@@ -149,7 +149,7 @@ function PaymentRow({ entry }: { entry: CreditLedgerEntry }) {
         </span>
       </span>
       <span className="@[560px]:contents flex items-center justify-end gap-1">
-        <span role="cell" aria-colindex={5} className="@[560px]:order-5">
+        <span role="cell" aria-colindex={5} className="@[560px]:order-5 @[560px]:pl-3">
           <StatusPill
             tone={entry.entry_kind === "purchase" ? "success" : "neutral"}
           >
@@ -162,7 +162,7 @@ function PaymentRow({ entry }: { entry: CreditLedgerEntry }) {
             target="_blank"
             rel="noreferrer"
             aria-label="View transaction"
-            className="text-aomi-muted hover:text-aomi-fg @[560px]:order-6 @[560px]:size-7 flex size-6 items-center justify-center rounded-chip transition-colors"
+            className="text-aomi-muted hover:text-aomi-fg @[560px]:order-6 @[560px]:size-5 flex size-6 items-center justify-center rounded-chip transition-colors"
           >
             <ArrowSquareOutIcon size={14} />
           </a>

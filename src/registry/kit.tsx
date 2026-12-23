@@ -19,7 +19,7 @@ export const Card = ({ children, className = "" }: { children: ReactNode; classN
 export const Pair = ({ children }: { children: ReactNode }) => <div className="grid items-start gap-5 sm:grid-cols-2">{children}</div>;
 export const Named = ({ name, children }: { name: string; children: ReactNode }) => <figure className="m-0 flex min-w-0 flex-col gap-2"><figcaption><Label>{name}</Label></figcaption>{children}</figure>;
 
-const Replay = ({ onClick }: { onClick: () => void }) => <AomiButton size="sm" className="r-replay" onClick={onClick}><ArrowsClockwiseIcon /> Replay</AomiButton>;
+export const Replay = ({ onClick }: { onClick: () => void }) => <AomiButton size="sm" className="r-replay" onClick={onClick}><ArrowsClockwiseIcon /> Replay</AomiButton>;
 const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** One turn of the chat: what was asked, what Aomi did, then the component. Replay runs it again. */

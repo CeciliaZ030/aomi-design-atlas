@@ -15,7 +15,7 @@ import { TokenTables, TOKEN_SECTIONS } from "./tokens";
 declare const __VARIANT__: "v2" | "production";
 declare const __TOKENS_CSS__: string;
 
-const KIND: Record<Kind, string> = { mirror: "Same as production", extended: "Changed in Atlas v2", proposed: "New in Atlas v2" };
+const KIND: Record<Kind, string> = { mirror: "Production’s component", extended: "Changed in Atlas v2", proposed: "New in Atlas v2" };
 type FileRow = (typeof inventory.files)[number];
 const files = new Map<string, FileRow>([...inventory.files, ...(inventory.added as unknown as FileRow[])].map((row) => [row.path, row]));
 const SHORT = inventory.commit.slice(0, 8);
@@ -80,7 +80,7 @@ function Specimen({ entry }: { entry: Entry }) {
         <div className="r-notes">
           <h4>Shows up when</h4><p>{entry.when}</p>
           <h4>Ideal shape</h4><ul>{entry.shape.map((line) => <li key={line}>{line}</li>)}</ul>
-          {entry.note && <><h4>What Atlas v2 changes</h4><p>{entry.note}</p></>}
+          {entry.note && <><h4>{entry.kind === "mirror" ? "What the new tokens change" : "What Atlas v2 changes"}</h4><p>{entry.note}</p></>}
           <div className="r-folds"><Facts entry={entry} /></div>
         </div>
       </div>
