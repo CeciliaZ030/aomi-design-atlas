@@ -13,26 +13,25 @@ if (!src) throw new Error("Set AOMI_SRC to a checkout of aomi-labs/aomi");
 const git = (...args) => execFileSync("git", ["-C", src, ...args], { encoding: "utf8" }).trim();
 if (git("status", "--porcelain")) throw new Error("The checkout has local changes; use a clean one");
 const commit = git("rev-parse", "HEAD");
-const packages = join(src, "packages");
 
 const reached = new Set();
 for (const page of ["registry", "chat"]) {
-  const out = await bundle({ entry: join(ROOT, `src/${page}/main.tsx`), roots: [SHIM, packages, OVERLAY] });
+  const out = await bundle({ entry: join(ROOT, `src/${page}/main.tsx`), roots: [SHIM, src, OVERLAY] });
   for (const input of Object.keys(out.metafile.inputs)) {
-    const rel = relative(packages, join(ROOT, input));
+    const rel = relative(src, join(ROOT, input));
     if (!rel.startsWith("..")) reached.add(rel);
   }
 }
-for (const extra of ["widget/design-tokens.css", "widget/src/themes/default.css", "widget/src/package.css"]) reached.add(extra);
+for (const extra of ["design-tokens.css", "src/themes/default.css", "src/package.css"].map((path) => `packages/widget/${path}`)) reached.add(extra);
 
 const out = join(ROOT, "vendor/aomi");
 rmSync(out, { recursive: true, force: true });
 const files = {};
 for (const rel of [...reached].sort()) {
-  const to = join(out, "packages", rel);
+  const to = join(out, rel);
   mkdirSync(dirname(to), { recursive: true });
-  cpSync(join(packages, rel), to);
-  files[`packages/${rel}`] = createHash("sha256").update(readFileSync(to)).digest("hex");
+  cpSync(join(src, rel), to);
+  files[rel] = createHash("sha256").update(readFileSync(to)).digest("hex");
 }
 for (const name of ["LICENSE", "packages/widget/LICENSE"])
   if (existsSync(join(src, name))) { cpSync(join(src, name), join(out, "LICENSE")); break; }

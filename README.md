@@ -14,9 +14,9 @@ Nothing here moves funds. The pages block every network request, and the payment
 
 The registry tags each component:
 
-- **Mirrors production.** The file is copied unchanged from `aomi-labs/aomi` at commit `b18a7dfb616974c87b92cff8eace179cde37f895`. A test compares every copied file with its recorded hash.
+- **Mirrors production.** The file is copied unchanged from `aomi-labs/aomi` at commit `88210e464078de521ac7bfff46dbecfd24bb5635`. A test compares every copied file with its recorded hash.
 - **Extended.** The production component with a change proposed here. The changed file is in `overlay/`.
-- **Proposed.** New in this Atlas: `Motif` and `QuoteExpiry`.
+- **Proposed.** New in this Atlas: `Motif`, `QuoteExpiry` and `IdentityMark`.
 
 Draft pull request #1092 on `aomi-labs/aomi` is open and unmerged. It appears only as a comparison column in the token table.
 
@@ -38,7 +38,7 @@ In the Atlas, use the index, the chapter strip or the left and right arrow keys.
 
 ## Use the design in production
 
-`proposals/aomi-b18a7df-atlas-v2.patch` holds the whole proposal: the token values and the changed components. It applies to `aomi-labs/aomi` at the pinned commit with `git apply`. No token is renamed. To try only the colors, replace `packages/widget/design-tokens.css` with `tokens/design-tokens.css`.
+`proposals/aomi-88210e4-atlas-v2.patch` holds the whole proposal: the token values and the changed components. It applies to `aomi-labs/aomi` at the pinned commit with `git apply`. No token is renamed. To try only the colors, replace `packages/widget/design-tokens.css` with `tokens/design-tokens.css`.
 
 ## Build
 
@@ -54,6 +54,7 @@ To move to a newer production commit, check it out and regenerate everything:
 
 ```sh
 export AOMI_SRC=/path/to/aomi
+AOMI_WORK=/path/to/aomi-branch sh scripts/overlay.sh  # copies a branch's change into overlay/
 node scripts/sync.mjs         # copies the production files the pages use
 node scripts/contrast.mjs     # measures every color pair
 node scripts/tokens.mjs       # token inventory

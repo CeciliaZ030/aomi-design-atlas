@@ -27,7 +27,7 @@ export function ChatPage() {
         {thread !== undefined && (
           <Synthetic kit={kit}>
             <Frame thread={thread || undefined} sidebar menu={menu}>
-              <WidgetShell onAccountMenuChange={setMenu} features={{ library: false }} showHeader showSidebar showNetwork={false} />
+              <WidgetShell onAccountMenuChange={setMenu} showHeader showSidebar showNetwork={false} />
               <AomiFrame.Composer withControl controlBarProps={{ hideApiKey: true }} />
             </Frame>
           </Synthetic>

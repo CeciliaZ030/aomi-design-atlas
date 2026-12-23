@@ -7,10 +7,10 @@ const json = (path) => JSON.parse(readFileSync(join(ROOT, path), "utf8"));
 const inventory = json("registry/inventory.json"), tokens = json("registry/tokens.json"), contrast = json("tokens/contrast.json");
 const cell = (text) => String(text ?? "").replaceAll("|", "\\|").replace(/\s+/g, " ").trim();
 const table = (head, rows) => [`| ${head.join(" | ")} |`, `|${head.map(() => " --- ").join("|")}|`, ...rows.map((row) => `| ${row.map(cell).join(" | ")} |`)].join("\n");
-const link = (path) => `[${path}](https://github.com/${inventory.repository}/blob/${inventory.commit}/${inventory.root}/${path})`;
+const link = (path) => `[${path}](https://github.com/${inventory.repository}/blob/${inventory.commit}/${path.startsWith("apps/") ? path : `${inventory.root}/${path}`})`;
 
 const KIND = { mirror: "Mirrors production", extended: "Extended", proposed: "Proposed" };
-const entries = readFileSync(join(ROOT, "src/registry/entries.tsx"), "utf8").split("\n").filter((line) => /^\s*\{ id: "/.test(line) && /source: "/.test(line)).map((line) => {
+const entries = ["surfaces", "entries"].map((name) => readFileSync(join(ROOT, `src/registry/${name}.tsx`), "utf8")).join("\n").split("\n").filter((line) => /^\s*\{ id: "/.test(line) && /source: "/.test(line)).map((line) => {
   const get = (key) => line.match(new RegExp(`\\b${key}: "([^"]*)"`))?.[1] ?? "";
   const also = [...(line.match(/also: \[([^\]]*)\]/)?.[1] ?? "").matchAll(/"([^"]+)"/g)].map((m) => m[1]);
   return { name: get("name"), sources: [get("source"), ...also], kind: get("kind"), motif: get("motif"), code: get("code"), who: get("who"), when: get("when"), note: get("note") };

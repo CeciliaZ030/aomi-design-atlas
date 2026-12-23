@@ -4,17 +4,25 @@ import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-export const VENDOR = join(ROOT, "vendor/aomi/packages");
-export const OVERLAY = join(ROOT, "overlay/packages");
+export const VENDOR = join(ROOT, "vendor/aomi");
+export const OVERLAY = join(ROOT, "overlay");
 /** Mock-only replacements (icon routes). Never part of the proposed patch. */
-export const SHIM = join(ROOT, "src/shim/packages");
+export const SHIM = join(ROOT, "src/shim");
 
 /** The workspace packages the production components import by name. */
 const PACKAGES = {
-  "@aomi-labs/client/trace": "client/src/trace/index.ts",
-  "@aomi-labs/client/viem": "client/src/viem.ts",
-  "@aomi-labs/client": "client/src/index.ts",
-  "@aomi-labs/react": "react/src/index.ts",
+  "@aomi-labs/client/trace": "packages/client/src/trace/index.ts",
+  "@aomi-labs/client/viem": "packages/client/src/viem.ts",
+  "@aomi-labs/client": "packages/client/src/index.ts",
+  "@aomi-labs/react": "packages/react/src/index.ts",
+  // What Build imports. The host entry is a short list, so no wallet SDK comes along.
+  "@aomi-labs/widget": "packages/widget/src/lib/cn.ts",
+  "@aomi-labs/widget/host-composition": "widget-host.ts",
+  "@aomi-labs/widget/controls": "packages/widget/src/ui/controls.ts",
+  "@aomi-labs/widget/icons": "packages/widget/src/icons/ui-icons.ts",
+  "@aomi-labs/internal/release-format": "packages/internal/src/release-format.ts",
+  "@aomi-labs/app-kit/url-search": "packages/app-kit/src/url-search.ts",
+  "@tanstack/react-router": "router.tsx",
 };
 const EXT = ["", ".tsx", ".ts", ".css", "/index.tsx", "/index.ts"];
 const file = (path) => existsSync(path) && statSync(path).isFile();
@@ -29,8 +37,8 @@ export const ExactEvmScheme=class{};export const ExactSvmScheme=class{};
 export const SOLANA_DEVNET_CAIP2="",SOLANA_MAINNET_CAIP2="",USDC_DEVNET_ADDRESS="",USDC_MAINNET_ADDRESS="";`;
 
 /**
- * Resolves Aomi's own modules inside one virtual `packages/` tree. A file in
- * `overlay/packages` replaces the vendored production file at the same path,
+ * Resolves Aomi's own modules inside one virtual repository. A file in
+ * `overlay` replaces the vendored production file at the same path,
  * so the overlay is exactly the change Atlas v2 proposes and nothing else.
  */
 export function aomiSource({ roots }) {
@@ -56,11 +64,13 @@ export function aomiSource({ roots }) {
       b.onLoad({ filter: /.*/, namespace: "inert" }, () => ({ contents: INERT }));
       // A shim wraps the file it replaces: `original:<path>` skips the shims.
       b.onResolve({ filter: /^original:/ }, (a) => ({ path: find(a.path.slice(9), roots.filter((root) => root !== SHIM)) }));
-      b.onResolve({ filter: /^@aomi-labs\// }, (a) =>
+      b.onResolve({ filter: /^@(aomi-labs\/|tanstack\/react-router$)/ }, (a) =>
         PACKAGES[a.path] ? { path: find(PACKAGES[a.path]) } : undefined,
       );
+      b.onResolve({ filter: /^@build\// }, (a) => ({ path: find(join("apps/build/src", a.path.slice(7))) }));
       b.onResolve({ filter: /^@\// }, (a) => {
-        const path = find(join("widget/src", a.path.slice(2)));
+        const app = logical(a.importer)?.startsWith("apps/build/") ? "apps/build/src" : "packages/widget/src";
+        const path = find(join(app, a.path.slice(2)));
         return path ? { path } : { errors: [{ text: `Not vendored: ${a.path}` }] };
       });
       b.onResolve({ filter: /^\.\.?(\/|$)/ }, (a) => {

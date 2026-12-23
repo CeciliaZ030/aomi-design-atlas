@@ -1,6 +1,6 @@
 {
  "repository": "aomi-labs/aomi",
- "commit": "b18a7dfb616974c87b92cff8eace179cde37f895",
+ "commit": "88210e464078de521ac7bfff46dbecfd24bb5635",
  "root": "packages/widget/src",
  "files": [
   {
@@ -3551,6 +3551,3233 @@
    ]
   },
   {
+   "path": "apps/build/src/components/brand/build-logo.tsx",
+   "roles": [
+    "bg-aomi-tag",
+    "rounded-chip",
+    "text-aomi-tag-ink"
+   ],
+   "type": [
+    "type-eyebrow"
+   ],
+   "states": [],
+   "sha256": "9746e8276e22a1b4",
+   "status": "bundled",
+   "changed": false,
+   "components": [
+    {
+     "name": "BuildLogo",
+     "doc": "The wordmark with the BUILD chip, as the Portal's product switcher draws it.",
+     "props": []
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/components/control-plane/color-theme-toggle.tsx",
+   "roles": [],
+   "type": [],
+   "states": [
+    "dark"
+   ],
+   "sha256": "e8d5798145f8597f",
+   "status": "bundled",
+   "changed": false,
+   "components": [
+    {
+     "name": "ColorThemeToggle",
+     "doc": "",
+     "props": [
+      {
+       "name": "className",
+       "type": "string",
+       "optional": true,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/components/control-plane/command-palette.tsx",
+   "roles": [
+    "bg-aomi-backdrop",
+    "bg-aomi-hover",
+    "bg-aomi-raised",
+    "border-aomi-border",
+    "rounded-card",
+    "rounded-control",
+    "shadow-modal",
+    "text-aomi-fg",
+    "text-aomi-muted",
+    "z-modal"
+   ],
+   "type": [
+    "type-control",
+    "type-label",
+    "type-meta",
+    "type-row"
+   ],
+   "states": [
+    "hover",
+    "aria-expanded"
+   ],
+   "sha256": "26b3c02240ba251c",
+   "status": "shown",
+   "changed": true,
+   "v2Roles": [
+    "bg-aomi-backdrop",
+    "bg-aomi-hover",
+    "bg-aomi-raised",
+    "border-aomi-border",
+    "rounded-card",
+    "rounded-control",
+    "shadow-modal",
+    "text-aomi-fg",
+    "text-aomi-muted",
+    "z-modal"
+   ],
+   "v2Type": [
+    "type-control",
+    "type-label",
+    "type-meta",
+    "type-row"
+   ],
+   "components": [
+    {
+     "name": "CommandPalette",
+     "doc": "",
+     "props": [
+      {
+       "name": "publisher",
+       "type": "Publisher",
+       "optional": true,
+       "note": ""
+      },
+      {
+       "name": "loading",
+       "type": "boolean",
+       "optional": true,
+       "note": ""
+      },
+      {
+       "name": "failed",
+       "type": "boolean",
+       "optional": true,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/components/control-plane/control-plane-link.tsx",
+   "roles": [],
+   "type": [],
+   "states": [],
+   "sha256": "1d1ad751961b4571",
+   "status": "bundled",
+   "changed": false,
+   "components": [
+    {
+     "name": "ControlPlaneLink",
+     "doc": "",
+     "props": [
+      {
+       "name": "…Omit<UrlLinkProps, \"preload\">",
+       "type": "inherited",
+       "optional": true,
+       "note": ""
+      },
+      {
+       "name": "warmOnIntent",
+       "type": "boolean",
+       "optional": true,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/components/control-plane/control-plane-shell.tsx",
+   "roles": [
+    "bg-aomi-backdrop",
+    "bg-aomi-bg",
+    "bg-aomi-border",
+    "bg-aomi-danger-tint",
+    "bg-aomi-hover",
+    "bg-aomi-surface-2",
+    "bg-aomi-warning-tint",
+    "bg-aomi-well",
+    "border-aomi-border",
+    "border-aomi-danger-line",
+    "border-aomi-warning-line",
+    "rounded-chip",
+    "rounded-control",
+    "text-aomi-accent-strong",
+    "text-aomi-danger",
+    "text-aomi-fg",
+    "text-aomi-muted",
+    "text-aomi-muted-soft",
+    "text-aomi-warning",
+    "z-modal",
+    "z-popover"
+   ],
+   "type": [
+    "type-label",
+    "type-meta",
+    "type-row"
+   ],
+   "states": [
+    "hover",
+    "disabled",
+    "aria-expanded"
+   ],
+   "sha256": "a06213ea86e852f9",
+   "status": "shown",
+   "changed": true,
+   "v2Roles": [
+    "bg-aomi-backdrop",
+    "bg-aomi-bg",
+    "bg-aomi-border",
+    "bg-aomi-danger-tint",
+    "bg-aomi-hover",
+    "bg-aomi-surface-2",
+    "bg-aomi-warning-tint",
+    "bg-aomi-well",
+    "border-aomi-border",
+    "border-aomi-danger-line",
+    "border-aomi-warning-line",
+    "rounded-chip",
+    "rounded-control",
+    "text-aomi-accent-strong",
+    "text-aomi-danger",
+    "text-aomi-fg",
+    "text-aomi-muted",
+    "text-aomi-muted-soft",
+    "text-aomi-warning",
+    "z-modal",
+    "z-popover"
+   ],
+   "v2Type": [
+    "type-label",
+    "type-meta",
+    "type-row"
+   ],
+   "components": [
+    {
+     "name": "ControlPlaneShell",
+     "doc": "",
+     "props": [
+      {
+       "name": "children",
+       "type": "React.ReactNode",
+       "optional": false,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/components/control-plane/github-session-context.tsx",
+   "roles": [],
+   "type": [],
+   "states": [],
+   "sha256": "5e0a54045cd5a969",
+   "status": "bundled",
+   "changed": false,
+   "components": [
+    {
+     "name": "GitHubSessionProvider",
+     "doc": "",
+     "props": [
+      {
+       "name": "children",
+       "type": "ReactNode",
+       "optional": false,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/components/control-plane/list-panel.tsx",
+   "roles": [
+    "divide-aomi-border",
+    "ring-aomi-ring",
+    "text-aomi-muted"
+   ],
+   "type": [
+    "type-meta"
+   ],
+   "states": [
+    "focus-visible"
+   ],
+   "sha256": "f6063a4c088e9a82",
+   "status": "bundled",
+   "changed": false,
+   "components": [
+    {
+     "name": "ListPanel",
+     "doc": "Any list in Build that can grow: a search field and an optional filter at the top, an optional column header, then the rows in a scroll area of fixed maximum height, so the page stays the same height however many rows there are. It sits inside a `Card` (a `ListGroup`), which draws the frame, the section title and the count. - `searchText` turns the search on; `searchFrom` keeps it hidden until the list has that many rows (for lists that are usually short). - `filters` show as a segmented control with counts, only when they split the list (some rows match the second choice, but not all). - `layout=\"table\"` keeps hairlines between rows (`Row`s with columns); `\"rows\"` spaces Library rows with rounded hover instead. - Rows that can take focus carry `data-list-row`: Up and Down move between them. When none can, the scroll area itself takes focus once it scrolls.",
+     "props": [
+      {
+       "name": "items",
+       "type": "T[]",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "itemKey",
+       "type": "(item: T) => string",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "renderItem",
+       "type": "(item: T) => ReactNode",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "noun",
+       "type": "string",
+       "optional": false,
+       "note": "Singular noun for counts and the placeholder: `package` → \"Search 12 packages\"."
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "optional": false,
+       "note": "The list's accessible name, e.g. \"Agent packages\"."
+      },
+      {
+       "name": "searchText",
+       "type": "(item: T) => (string | null | undefined)[]",
+       "optional": true,
+       "note": ""
+      },
+      {
+       "name": "searchFrom",
+       "type": "number",
+       "optional": true,
+       "note": ""
+      },
+      {
+       "name": "filters",
+       "type": "ListFilter<T>[]",
+       "optional": true,
+       "note": ""
+      },
+      {
+       "name": "header",
+       "type": "ReactNode",
+       "optional": true,
+       "note": ""
+      },
+      {
+       "name": "empty",
+       "type": "ReactNode",
+       "optional": false,
+       "note": "Shown in place of the list when there are no rows at all."
+      },
+      {
+       "name": "layout",
+       "type": "\"table\" | \"rows\"",
+       "optional": true,
+       "note": ""
+      },
+      {
+       "name": "height",
+       "type": "\"panel\" | \"page\"",
+       "optional": true,
+       "note": "`page` for a list that is the page's main content (taller scroll area)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/components/control-plane/page.tsx",
+   "roles": [
+    "text-aomi-fg",
+    "text-aomi-muted"
+   ],
+   "type": [
+    "type-row",
+    "type-title-page"
+   ],
+   "states": [],
+   "sha256": "90ea489607578112",
+   "status": "bundled",
+   "changed": false,
+   "components": [
+    {
+     "name": "PageHeader",
+     "doc": "The one header block on every Build page: an optional leading mark (a package tile, an agent mark, a back link), the title with optional pills, an optional muted description under it, and actions at the right.",
+     "props": [
+      {
+       "name": "title",
+       "type": "ReactNode",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "leading",
+       "type": "ReactNode",
+       "optional": true,
+       "note": ""
+      },
+      {
+       "name": "badges",
+       "type": "ReactNode",
+       "optional": true,
+       "note": ""
+      },
+      {
+       "name": "description",
+       "type": "ReactNode",
+       "optional": true,
+       "note": ""
+      },
+      {
+       "name": "actions",
+       "type": "ReactNode",
+       "optional": true,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/components/control-plane/sign-in-screen.tsx",
+   "roles": [
+    "bg-aomi-bg",
+    "bg-aomi-raised",
+    "border-aomi-border",
+    "rounded-shell",
+    "shadow-modal",
+    "text-aomi-danger",
+    "text-aomi-fg",
+    "text-aomi-muted"
+   ],
+   "type": [
+    "type-display",
+    "type-meta",
+    "type-row",
+    "type-title"
+   ],
+   "states": [
+    "hover"
+   ],
+   "sha256": "0316bf3f58e9e561",
+   "status": "bundled",
+   "changed": false,
+   "components": [
+    {
+     "name": "SignInScreen",
+     "doc": "What a signed-out visitor sees in place of the console.",
+     "props": []
+    },
+    {
+     "name": "GitHubSignInPanel",
+     "doc": "Sign-in inside a page that works signed out (Settings).",
+     "props": []
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/components/control-plane/state-panels.tsx",
+   "roles": [
+    "text-aomi-danger",
+    "text-aomi-muted"
+   ],
+   "type": [
+    "type-row"
+   ],
+   "states": [],
+   "sha256": "bd7dbbd6b735d9a5",
+   "status": "bundled",
+   "changed": false,
+   "components": [
+    {
+     "name": "LoadingPanel",
+     "doc": "",
+     "props": [
+      {
+       "name": "label",
+       "type": "string",
+       "optional": false,
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "ErrorPanel",
+     "doc": "",
+     "props": [
+      {
+       "name": "message",
+       "type": "string",
+       "optional": false,
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "EmptyPanel",
+     "doc": "A page with nothing to show: the shared empty state.",
+     "props": [
+      {
+       "name": "title",
+       "type": "ReactNode",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "description",
+       "type": "ReactNode",
+       "optional": true,
+       "note": ""
+      },
+      {
+       "name": "action",
+       "type": "ReactNode",
+       "optional": true,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/components/control-plane/toast.tsx",
+   "roles": [
+    "bg-aomi-danger-tint",
+    "bg-aomi-success-tint",
+    "bg-aomi-surface-2",
+    "border-aomi-border",
+    "border-aomi-danger-line",
+    "border-aomi-success-line",
+    "rounded-control",
+    "shadow-popover",
+    "text-aomi-danger",
+    "text-aomi-fg",
+    "text-aomi-success",
+    "z-toast"
+   ],
+   "type": [
+    "type-meta",
+    "type-row"
+   ],
+   "states": [],
+   "sha256": "7ba271b835ad497e",
+   "status": "bundled",
+   "changed": false,
+   "components": [
+    {
+     "name": "ToastProvider",
+     "doc": "",
+     "props": [
+      {
+       "name": "children",
+       "type": "ReactNode",
+       "optional": false,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/components/dev-sign-in.tsx",
+   "roles": [
+    "border-aomi-border",
+    "rounded-control",
+    "text-aomi-fg",
+    "text-aomi-muted"
+   ],
+   "type": [
+    "type-control"
+   ],
+   "states": [
+    "hover"
+   ],
+   "sha256": "17dd5caa280e6e1a",
+   "status": "bundled",
+   "changed": false,
+   "components": [
+    {
+     "name": "DevSignIn",
+     "doc": "Local development only: sign in as the Edge's configured test builder, without GitHub.",
+     "props": []
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/components/help-badge.tsx",
+   "roles": [
+    "bg-aomi-surface-2",
+    "border-aomi-border",
+    "border-aomi-muted",
+    "rounded-chip",
+    "text-aomi-fg",
+    "text-aomi-muted",
+    "z-popover"
+   ],
+   "type": [
+    "type-label",
+    "type-meta"
+   ],
+   "states": [
+    "hover"
+   ],
+   "sha256": "922e20a961894638",
+   "status": "listed",
+   "changed": false,
+   "components": [
+    {
+     "name": "HelpBadge",
+     "doc": "",
+     "props": [
+      {
+       "name": "label",
+       "type": "string",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "children",
+       "type": "React.ReactNode",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "side",
+       "type": "\"top\" | \"bottom\"",
+       "optional": true,
+       "note": ""
+      },
+      {
+       "name": "align",
+       "type": "\"start\" | \"center\" | \"end\"",
+       "optional": true,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/components/select.tsx",
+   "roles": [
+    "bg-aomi-raised",
+    "border-aomi-border",
+    "border-aomi-muted-soft",
+    "rounded-control",
+    "text-aomi-fg",
+    "text-aomi-muted"
+   ],
+   "type": [
+    "type-control",
+    "type-meta"
+   ],
+   "states": [
+    "hover",
+    "data-[state"
+   ],
+   "sha256": "accd130400213b09",
+   "status": "listed",
+   "changed": false,
+   "components": [
+    {
+     "name": "Select",
+     "doc": "The form select: a control-styled field (36px, hairline, 10px corner, the same as `INPUT`) that opens the shared menu panel with `aomi-menu-row` rows. Filters and pick-one toolbar menus use `PillDropdown` instead.",
+     "props": [
+      {
+       "name": "label",
+       "type": "string",
+       "optional": false,
+       "note": "Accessible name; also shown muted before the value."
+      },
+      {
+       "name": "value",
+       "type": "T",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "options",
+       "type": "readonly SelectOption<T>[]",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "onChange",
+       "type": "(value: T) => void",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "className",
+       "type": "string",
+       "optional": true,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/components/url-link.tsx",
+   "roles": [],
+   "type": [],
+   "states": [],
+   "sha256": "31c6c076c3d0135b",
+   "status": "bundled",
+   "changed": false,
+   "components": [
+    {
+     "name": "UrlLink",
+     "doc": "",
+     "props": [
+      {
+       "name": "…AnchorHTMLAttributes<HTMLAnchorElement>",
+       "type": "inherited",
+       "optional": true,
+       "note": ""
+      },
+      {
+       "name": "…Pick<LinkProps, \"preload\" | \"replace\" | \"resetScroll\">",
+       "type": "inherited",
+       "optional": true,
+       "note": ""
+      },
+      {
+       "name": "href",
+       "type": "string",
+       "optional": false,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/build/build-view.tsx",
+   "roles": [
+    "bg-aomi-backdrop",
+    "bg-aomi-bg",
+    "bg-aomi-hover",
+    "bg-aomi-surface",
+    "border-aomi-border",
+    "rounded-control",
+    "rounded-shell",
+    "shadow-modal",
+    "text-aomi-fg",
+    "text-aomi-muted",
+    "z-modal"
+   ],
+   "type": [
+    "type-address",
+    "type-label",
+    "type-meta"
+   ],
+   "states": [
+    "hover",
+    "disabled"
+   ],
+   "sha256": "94a844b3bf8eaa4a",
+   "status": "listed",
+   "changed": true,
+   "v2Roles": [
+    "bg-aomi-backdrop",
+    "bg-aomi-bg",
+    "bg-aomi-hover",
+    "bg-aomi-surface",
+    "border-aomi-border",
+    "rounded-control",
+    "rounded-shell",
+    "shadow-modal",
+    "text-aomi-fg",
+    "text-aomi-muted",
+    "z-modal"
+   ],
+   "v2Type": [
+    "type-address",
+    "type-label",
+    "type-meta"
+   ],
+   "components": [
+    {
+     "name": "BuildView",
+     "doc": "AI Builder Create surface. Nested in ControlPlaneShell — no BuildLayout.",
+     "props": []
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/build/components/build-stream-timeline.tsx",
+   "roles": [
+    "bg-aomi-raised",
+    "border-aomi-border",
+    "rounded-card",
+    "text-aomi-fg",
+    "text-aomi-muted",
+    "text-aomi-success",
+    "text-aomi-warning"
+   ],
+   "type": [
+    "type-label",
+    "type-meta"
+   ],
+   "states": [],
+   "sha256": "1a6cb53e99f0a1f1",
+   "status": "listed",
+   "changed": false,
+   "components": [
+    {
+     "name": "BuildStreamTimeline",
+     "doc": "",
+     "props": [
+      {
+       "name": "events",
+       "type": "BuildStreamEvent[]",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "compact",
+       "type": "boolean",
+       "optional": true,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/build/components/chat-message.tsx",
+   "roles": [
+    "bg-aomi-muted",
+    "bg-aomi-raised",
+    "bg-aomi-surface-2",
+    "border-aomi-border",
+    "rounded-control",
+    "rounded-shell",
+    "text-aomi-fg",
+    "text-aomi-muted"
+   ],
+   "type": [
+    "type-body",
+    "type-label",
+    "type-meta"
+   ],
+   "states": [
+    "hover"
+   ],
+   "sha256": "3fad38bbc122f87a",
+   "status": "listed",
+   "changed": false,
+   "components": [
+    {
+     "name": "ChatMessage",
+     "doc": "Thread rendering — product language only (You / Aomi). Dense stack: tight padding so messages don't float in voids.",
+     "props": [
+      {
+       "name": "role",
+       "type": "\"user\" | \"assistant\" | \"system\"",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "content",
+       "type": "string",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "isStreaming",
+       "type": "boolean",
+       "optional": true,
+       "note": ""
+      },
+      {
+       "name": "onStop",
+       "type": "() => void",
+       "optional": true,
+       "note": ""
+      },
+      {
+       "name": "timestamp",
+       "type": "string",
+       "optional": true,
+       "note": ""
+      },
+      {
+       "name": "model",
+       "type": "string",
+       "optional": true,
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "TypingIndicator",
+     "doc": "",
+     "props": []
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/build/components/compile-test-panel.tsx",
+   "roles": [
+    "bg-aomi-hover",
+    "bg-aomi-raised",
+    "border-aomi-border",
+    "border-aomi-success-line",
+    "rounded-card",
+    "rounded-control",
+    "text-aomi-fg",
+    "text-aomi-muted",
+    "text-aomi-success"
+   ],
+   "type": [
+    "type-control",
+    "type-meta"
+   ],
+   "states": [
+    "hover",
+    "disabled"
+   ],
+   "sha256": "1b528b12069d08b5",
+   "status": "listed",
+   "changed": false,
+   "components": [
+    {
+     "name": "CompileTestPanel",
+     "doc": "Explicit Compile + smoke test — builder language (no CLI codenames).",
+     "props": [
+      {
+       "name": "compileDone",
+       "type": "boolean",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "testDone",
+       "type": "boolean",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "busy",
+       "type": "\"compile\" | \"test\" | null",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "onCompile",
+       "type": "() => void",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "onTest",
+       "type": "() => void",
+       "optional": false,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/build/components/composer-model-picker.tsx",
+   "roles": [
+    "bg-aomi-raised",
+    "border-aomi-border",
+    "border-aomi-border-soft",
+    "duration-fast",
+    "rounded-card",
+    "rounded-control",
+    "shadow-popover",
+    "text-aomi-fg",
+    "text-aomi-muted",
+    "text-chip",
+    "z-popover"
+   ],
+   "type": [
+    "type-label",
+    "type-meta"
+   ],
+   "states": [
+    "disabled",
+    "aria-expanded"
+   ],
+   "sha256": "10f437566fdf7bab",
+   "status": "listed",
+   "changed": false,
+   "components": [
+    {
+     "name": "ComposerModelPicker",
+     "doc": "Cursor-like model control for Create. Selection stays on Aomi.",
+     "props": [
+      {
+       "name": "className",
+       "type": "string",
+       "optional": true,
+       "note": ""
+      },
+      {
+       "name": "disabled",
+       "type": "boolean",
+       "optional": true,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/build/components/file-tree-preview.tsx",
+   "roles": [
+    "bg-aomi-hover",
+    "rounded-chip",
+    "text-aomi-accent-strong",
+    "text-aomi-fg",
+    "text-aomi-muted",
+    "text-aomi-warning"
+   ],
+   "type": [
+    "type-eyebrow",
+    "type-meta"
+   ],
+   "states": [
+    "hover",
+    "disabled"
+   ],
+   "sha256": "10893d351a54aaa8",
+   "status": "listed",
+   "changed": false,
+   "components": [
+    {
+     "name": "FileTreePreview",
+     "doc": "",
+     "props": [
+      {
+       "name": "tree",
+       "type": "BuildFileNode[]",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "className",
+       "type": "string",
+       "optional": true,
+       "note": ""
+      },
+      {
+       "name": "onFileSelect",
+       "type": "(path: string) => void",
+       "optional": true,
+       "note": "When set, files become clickable (source viewer)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/build/components/intent-composer.tsx",
+   "roles": [
+    "bg-aomi-action-primary",
+    "bg-aomi-action-primary-hover",
+    "bg-aomi-fill-hover",
+    "bg-aomi-surface-2",
+    "border-aomi-border",
+    "duration-fast",
+    "text-aomi-action-ink",
+    "text-aomi-fg",
+    "text-aomi-muted",
+    "text-chip"
+   ],
+   "type": [
+    "type-control",
+    "type-label"
+   ],
+   "states": [
+    "hover",
+    "disabled"
+   ],
+   "sha256": "450d14b5d5e551a8",
+   "status": "listed",
+   "changed": false,
+   "components": [
+    {
+     "name": "IntentComposer",
+     "doc": "Intent composer — UI-only model picker + Preview honesty + send. Shell already brands Aomi; picker shows Aomi once as the current model.",
+     "props": []
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/build/components/markdown-content.tsx",
+   "roles": [],
+   "type": [],
+   "states": [],
+   "sha256": "862dd00c1631b645",
+   "status": "listed",
+   "changed": false,
+   "components": [
+    {
+     "name": "MarkdownContent",
+     "doc": "",
+     "props": [
+      {
+       "name": "content",
+       "type": "string",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "className",
+       "type": "string",
+       "optional": true,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/build/components/session-history.tsx",
+   "roles": [
+    "bg-aomi-accent-subtle",
+    "bg-aomi-danger-tint",
+    "bg-aomi-success-tint",
+    "bg-aomi-surface-2",
+    "bg-aomi-warning-tint",
+    "border-aomi-muted-soft",
+    "text-aomi-danger",
+    "text-aomi-fg",
+    "text-aomi-muted",
+    "text-aomi-success",
+    "text-aomi-warning"
+   ],
+   "type": [
+    "type-label",
+    "type-meta"
+   ],
+   "states": [
+    "hover"
+   ],
+   "sha256": "d6d831410abedd44",
+   "status": "listed",
+   "changed": false,
+   "components": [
+    {
+     "name": "SessionHistory",
+     "doc": "Thin in-page session list — product labels, not API enums.",
+     "props": [
+      {
+       "name": "sessions",
+       "type": "BuildSession[]",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "activeSessionId",
+       "type": "string | null",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "onSelect",
+       "type": "(id: string) => void",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "onNewSession",
+       "type": "() => void",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "className",
+       "type": "string",
+       "optional": true,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/build/components/ship-handoff-banner.tsx",
+   "roles": [
+    "bg-aomi-hover",
+    "bg-aomi-success-tint",
+    "border-aomi-border",
+    "border-aomi-success-line",
+    "rounded-card",
+    "rounded-control",
+    "text-aomi-fg",
+    "text-aomi-muted"
+   ],
+   "type": [
+    "type-control",
+    "type-meta"
+   ],
+   "states": [
+    "hover"
+   ],
+   "sha256": "f6eea138a10d420b",
+   "status": "listed",
+   "changed": false,
+   "components": [
+    {
+     "name": "ShipHandoffBanner",
+     "doc": "A preview offers a file list only.",
+     "props": [
+      {
+       "name": "archive",
+       "type": "boolean",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "onDownload",
+       "type": "() => void",
+       "optional": true,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/build/components/smithers-nodes.tsx",
+   "roles": [
+    "bg-aomi-bg",
+    "bg-aomi-raised",
+    "border-aomi-border",
+    "border-aomi-border-soft",
+    "rounded-card",
+    "rounded-control",
+    "text-aomi-fg",
+    "text-aomi-muted",
+    "text-aomi-success",
+    "text-aomi-warning"
+   ],
+   "type": [
+    "type-eyebrow",
+    "type-label",
+    "type-meta"
+   ],
+   "states": [],
+   "sha256": "27abe9d305c88c65",
+   "status": "listed",
+   "changed": false,
+   "components": [
+    {
+     "name": "SmithersNodes",
+     "doc": "Build plan steps — product labels only (no engine/codenames).",
+     "props": [
+      {
+       "name": "nodes",
+       "type": "SmithersNode[]",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "caption",
+       "type": "string",
+       "optional": true,
+       "note": "Pass empty string to hide (parent section already titles the block)."
+      },
+      {
+       "name": "compact",
+       "type": "boolean",
+       "optional": true,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/build/components/template-gallery.tsx",
+   "roles": [
+    "bg-aomi-backdrop",
+    "bg-aomi-bg",
+    "bg-aomi-hover",
+    "border-aomi-border",
+    "border-aomi-muted-soft",
+    "rounded-control",
+    "shadow-popover",
+    "text-aomi-fg",
+    "text-aomi-muted",
+    "z-modal"
+   ],
+   "type": [
+    "type-label",
+    "type-meta"
+   ],
+   "states": [
+    "hover"
+   ],
+   "sha256": "143715a3ec7601c4",
+   "status": "listed",
+   "changed": true,
+   "v2Roles": [
+    "bg-aomi-backdrop",
+    "bg-aomi-bg",
+    "bg-aomi-hover",
+    "border-aomi-border",
+    "border-aomi-muted-soft",
+    "rounded-control",
+    "shadow-popover",
+    "text-aomi-fg",
+    "text-aomi-muted",
+    "z-modal"
+   ],
+   "v2Type": [
+    "type-label",
+    "type-meta"
+   ],
+   "components": [
+    {
+     "name": "TemplateGallery",
+     "doc": "",
+     "props": [
+      {
+       "name": "templates",
+       "type": "BuildTemplate[]",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "onSelect",
+       "type": "(template: BuildTemplate) => void",
+       "optional": false,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/cli/auth-complete.tsx",
+   "roles": [
+    "bg-aomi-bg",
+    "bg-aomi-danger-tint",
+    "bg-aomi-raised",
+    "bg-aomi-success-tint",
+    "bg-aomi-surface-2",
+    "border-aomi-border",
+    "rounded-card",
+    "rounded-shell",
+    "shadow-popover",
+    "text-aomi-danger",
+    "text-aomi-fg",
+    "text-aomi-muted",
+    "text-aomi-success"
+   ],
+   "type": [
+    "type-eyebrow",
+    "type-meta",
+    "type-row",
+    "type-title-page"
+   ],
+   "states": [],
+   "sha256": "67612f78d85c6738",
+   "status": "listed",
+   "changed": false,
+   "components": [
+    {
+     "name": "CliAuthCompletePage",
+     "doc": "",
+     "props": [
+      {
+       "name": "searchParams",
+       "type": "{ status?: string | string[] }",
+       "optional": false,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/dev/harness-index.tsx",
+   "roles": [
+    "bg-aomi-bg",
+    "bg-aomi-raised",
+    "border-aomi-border",
+    "border-aomi-muted-soft",
+    "rounded-control",
+    "text-aomi-fg",
+    "text-aomi-muted"
+   ],
+   "type": [
+    "type-address",
+    "type-eyebrow",
+    "type-meta",
+    "type-row",
+    "type-title-page"
+   ],
+   "states": [
+    "hover"
+   ],
+   "sha256": "e6a1f393f08831cf",
+   "status": "listed",
+   "changed": false,
+   "components": [
+    {
+     "name": "DevIndexPage",
+     "doc": "",
+     "props": []
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/dev/integrations-preview.tsx",
+   "roles": [
+    "bg-aomi-bg",
+    "bg-aomi-segment",
+    "bg-aomi-surface-2",
+    "text-aomi-fg",
+    "text-aomi-muted",
+    "text-aomi-on-segment"
+   ],
+   "type": [],
+   "states": [
+    "hover"
+   ],
+   "sha256": "af11b9838357ca38",
+   "status": "listed",
+   "changed": false,
+   "components": [
+    {
+     "name": "IntegrationsPreview",
+     "doc": "",
+     "props": []
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/dev/operate-preview.tsx",
+   "roles": [
+    "bg-aomi-raised",
+    "border-aomi-border",
+    "rounded-control",
+    "text-aomi-fg",
+    "text-aomi-muted"
+   ],
+   "type": [
+    "type-control"
+   ],
+   "states": [],
+   "sha256": "30a3c3e2f129be62",
+   "status": "listed",
+   "changed": false,
+   "components": [
+    {
+     "name": "DevOperatePreview",
+     "doc": "",
+     "props": []
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/integrations/how-it-works.tsx",
+   "roles": [
+    "bg-aomi-accent-subtle",
+    "rounded-control",
+    "rounded-shell",
+    "text-aomi-accent",
+    "text-aomi-fg",
+    "text-aomi-muted"
+   ],
+   "type": [
+    "type-address",
+    "type-label",
+    "type-meta",
+    "type-section-page"
+   ],
+   "states": [
+    "hover"
+   ],
+   "sha256": "aae149a002240a7e",
+   "status": "listed",
+   "changed": true,
+   "v2Roles": [
+    "bg-aomi-surface-2",
+    "rounded-control",
+    "rounded-shell",
+    "text-aomi-fg",
+    "text-aomi-muted"
+   ],
+   "v2Type": [
+    "type-address",
+    "type-label",
+    "type-meta",
+    "type-section-page"
+   ],
+   "components": [
+    {
+     "name": "TelegramHowItWorks",
+     "doc": "",
+     "props": []
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/integrations/integrations-view.tsx",
+   "roles": [],
+   "type": [],
+   "states": [],
+   "sha256": "69b24c8d83208a4a",
+   "status": "listed",
+   "changed": false,
+   "components": [
+    {
+     "name": "IntegrationsView",
+     "doc": "",
+     "props": []
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/integrations/thread-mode-control.tsx",
+   "roles": [],
+   "type": [],
+   "states": [
+    "disabled"
+   ],
+   "sha256": "92527f3d7512c3c2",
+   "status": "listed",
+   "changed": false,
+   "components": [
+    {
+     "name": "ThreadModeToggle",
+     "doc": "The shared 2-option switch: the selected mode is the segment chip.",
+     "props": [
+      {
+       "name": "value",
+       "type": "string",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "onChange",
+       "type": "(next: string) => void",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "disabled",
+       "type": "boolean",
+       "optional": true,
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "ThreadModeControl",
+     "doc": "The toggle with the `?` on its right: the explanation lives in the tooltip.",
+     "props": [
+      {
+       "name": "value",
+       "type": "string",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "onChange",
+       "type": "(next: string) => void",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "disabled",
+       "type": "boolean",
+       "optional": true,
+       "note": ""
+      },
+      {
+       "name": "tooltip",
+       "type": "string",
+       "optional": true,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/keys/access-keys.tsx",
+   "roles": [
+    "divide-aomi-border",
+    "text-aomi-danger"
+   ],
+   "type": [
+    "type-address",
+    "type-meta"
+   ],
+   "states": [
+    "disabled"
+   ],
+   "sha256": "c4bb0ad426ab3968",
+   "status": "listed",
+   "changed": false,
+   "components": [
+    {
+     "name": "AccessKeys",
+     "doc": "Codes that open a private package: made here, given to people (who add the package with Activate package in the Aomi Chat Library) or to one agent.",
+     "props": []
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/keys/keys-view.tsx",
+   "roles": [
+    "text-aomi-danger",
+    "text-aomi-muted"
+   ],
+   "type": [
+    "type-address",
+    "type-meta"
+   ],
+   "states": [
+    "disabled"
+   ],
+   "sha256": "05d1541e77eba574",
+   "status": "listed",
+   "changed": false,
+   "components": [
+    {
+     "name": "KeysView",
+     "doc": "",
+     "props": []
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/operate/agent-detail-page.tsx",
+   "roles": [],
+   "type": [],
+   "states": [],
+   "sha256": "7ff59bbcbbfd531d",
+   "status": "listed",
+   "changed": false,
+   "components": [
+    {
+     "name": "AgentDetailPage",
+     "doc": "",
+     "props": [
+      {
+       "name": "agentId",
+       "type": "number",
+       "optional": false,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/operate/agent-health-view.tsx",
+   "roles": [
+    "bg-aomi-accent",
+    "bg-aomi-accent-strong",
+    "bg-aomi-raised",
+    "bg-aomi-success",
+    "bg-aomi-surface-2",
+    "border-aomi-border",
+    "fill-aomi-accent",
+    "fill-aomi-success",
+    "rounded-card",
+    "rounded-control",
+    "text-aomi-accent",
+    "text-aomi-danger",
+    "text-aomi-fg",
+    "text-aomi-muted",
+    "text-aomi-warning"
+   ],
+   "type": [
+    "type-address",
+    "type-label",
+    "type-meta",
+    "type-row",
+    "type-section-page",
+    "type-title-page"
+   ],
+   "states": [
+    "disabled"
+   ],
+   "sha256": "92b2d3cb6bd25289",
+   "status": "listed",
+   "changed": false,
+   "components": [
+    {
+     "name": "LatencyChart",
+     "doc": "",
+     "props": [
+      {
+       "name": "values",
+       "type": "Array<number | null>",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "window",
+       "type": "ObservabilityWindow",
+       "optional": true,
+       "note": ""
+      },
+      {
+       "name": "height",
+       "type": "number",
+       "optional": true,
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "AgentHealthView",
+     "doc": "",
+     "props": [
+      {
+       "name": "agent",
+       "type": "AgentFixture",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "displayName",
+       "type": "string",
+       "optional": true,
+       "note": ""
+      },
+      {
+       "name": "example",
+       "type": "boolean",
+       "optional": true,
+       "note": ""
+      },
+      {
+       "name": "dashboardHref",
+       "type": "string | null",
+       "optional": true,
+       "note": ""
+      },
+      {
+       "name": "window",
+       "type": "ObservabilityWindow",
+       "optional": true,
+       "note": ""
+      },
+      {
+       "name": "onWindowChange",
+       "type": "(window: ObservabilityWindow) => void",
+       "optional": true,
+       "note": ""
+      },
+      {
+       "name": "onBack",
+       "type": "() => void",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "onOpenTrace",
+       "type": "(tool: string) => void",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "onOpenTx",
+       "type": "(txId: string) => void",
+       "optional": false,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/operate/channels-view.tsx",
+   "roles": [
+    "bg-aomi-accent",
+    "bg-aomi-accent-subtle",
+    "bg-aomi-danger-tint",
+    "bg-aomi-hover",
+    "bg-aomi-raised",
+    "bg-aomi-surface",
+    "border-aomi-accent",
+    "border-aomi-accent-outline",
+    "border-aomi-border",
+    "border-aomi-danger-line",
+    "border-aomi-muted-soft",
+    "divide-aomi-border",
+    "rounded-card",
+    "rounded-control",
+    "text-aomi-accent",
+    "text-aomi-danger",
+    "text-aomi-fg",
+    "text-aomi-muted",
+    "text-aomi-warning"
+   ],
+   "type": [
+    "type-address",
+    "type-control",
+    "type-label",
+    "type-meta",
+    "type-row",
+    "type-section"
+   ],
+   "states": [
+    "hover",
+    "disabled"
+   ],
+   "sha256": "aa70fadf223cce97",
+   "status": "listed",
+   "changed": true,
+   "v2Roles": [
+    "bg-aomi-accent-subtle",
+    "bg-aomi-danger-tint",
+    "bg-aomi-fg",
+    "bg-aomi-hover",
+    "bg-aomi-raised",
+    "bg-aomi-surface",
+    "bg-aomi-surface-2",
+    "border-aomi-border",
+    "border-aomi-danger-line",
+    "border-aomi-fg",
+    "border-aomi-muted-soft",
+    "divide-aomi-border",
+    "rounded-card",
+    "rounded-control",
+    "text-aomi-danger",
+    "text-aomi-fg",
+    "text-aomi-muted",
+    "text-aomi-warning"
+   ],
+   "v2Type": [
+    "type-address",
+    "type-control",
+    "type-label",
+    "type-meta",
+    "type-row",
+    "type-section"
+   ],
+   "components": [
+    {
+     "name": "ChannelsView",
+     "doc": "",
+     "props": []
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/operate/log-rows.tsx",
+   "roles": [
+    "bg-aomi-danger",
+    "bg-aomi-hover",
+    "bg-aomi-raised",
+    "bg-aomi-success",
+    "bg-aomi-surface",
+    "bg-aomi-surface-2",
+    "border-aomi-border",
+    "divide-aomi-border",
+    "ring-aomi-ring",
+    "rounded-card",
+    "text-aomi-danger",
+    "text-aomi-fg",
+    "text-aomi-muted"
+   ],
+   "type": [
+    "type-address",
+    "type-eyebrow",
+    "type-meta"
+   ],
+   "states": [
+    "hover",
+    "focus-visible"
+   ],
+   "sha256": "ff2b32e2dc02065e",
+   "status": "listed",
+   "changed": false,
+   "components": [
+    {
+     "name": "LogRows",
+     "doc": "",
+     "props": [
+      {
+       "name": "rows",
+       "type": "LogRow[]",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "agents",
+       "type": "string[]",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "tools",
+       "type": "string[]",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "filter",
+       "type": "LogsPageFilter",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "onFilterChange",
+       "type": "(next: LogsPageFilter) => void",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "openId",
+       "type": "string | null",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "onToggle",
+       "type": "(id: string | null) => void",
+       "optional": false,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/operate/operate-view.tsx",
+   "roles": [
+    "bg-aomi-danger-tint",
+    "bg-aomi-hover",
+    "bg-aomi-raised",
+    "border-aomi-border",
+    "ring-aomi-ring",
+    "rounded-card",
+    "text-aomi-accent",
+    "text-aomi-danger",
+    "text-aomi-fg",
+    "text-aomi-muted",
+    "text-aomi-success",
+    "text-aomi-warning"
+   ],
+   "type": [
+    "type-meta",
+    "type-row",
+    "type-section"
+   ],
+   "states": [
+    "hover",
+    "focus-visible",
+    "disabled"
+   ],
+   "sha256": "1fb9b627ea367ed8",
+   "status": "listed",
+   "changed": false,
+   "components": [
+    {
+     "name": "OperateView",
+     "doc": "",
+     "props": [
+      {
+       "name": "kind",
+       "type": "ViewKind",
+       "optional": false,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/operate/partner-payments.tsx",
+   "roles": [
+    "bg-aomi-raised",
+    "border-aomi-border",
+    "rounded-card",
+    "text-aomi-fg",
+    "text-aomi-muted",
+    "text-aomi-success",
+    "text-aomi-warning"
+   ],
+   "type": [
+    "type-address",
+    "type-meta",
+    "type-row",
+    "type-section-page"
+   ],
+   "states": [
+    "hover"
+   ],
+   "sha256": "ee8f34b441a6a5e3",
+   "status": "listed",
+   "changed": false,
+   "components": [
+    {
+     "name": "PartnerPayments",
+     "doc": "",
+     "props": [
+      {
+       "name": "payments",
+       "type": "Row",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "period",
+       "type": "string",
+       "optional": true,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/operate/providers-view.tsx",
+   "roles": [
+    "bg-aomi-accent",
+    "bg-aomi-accent-subtle",
+    "bg-aomi-danger-tint",
+    "bg-aomi-hover",
+    "bg-aomi-muted",
+    "bg-aomi-raised",
+    "bg-aomi-success",
+    "bg-aomi-surface",
+    "border-aomi-accent-outline",
+    "border-aomi-border",
+    "border-aomi-danger-line",
+    "border-aomi-muted-soft",
+    "duration-fast",
+    "rounded-card",
+    "rounded-check",
+    "rounded-control",
+    "text-aomi-bg",
+    "text-aomi-danger",
+    "text-aomi-fg",
+    "text-aomi-muted"
+   ],
+   "type": [
+    "type-address",
+    "type-control",
+    "type-eyebrow",
+    "type-label",
+    "type-meta",
+    "type-row",
+    "type-section"
+   ],
+   "states": [
+    "hover",
+    "disabled",
+    "aria-expanded"
+   ],
+   "sha256": "6d87b081475cd644",
+   "status": "listed",
+   "changed": true,
+   "v2Roles": [
+    "bg-aomi-accent-subtle",
+    "bg-aomi-action-primary",
+    "bg-aomi-danger-tint",
+    "bg-aomi-hover",
+    "bg-aomi-muted",
+    "bg-aomi-raised",
+    "bg-aomi-success",
+    "bg-aomi-surface",
+    "border-aomi-accent-outline",
+    "border-aomi-border",
+    "border-aomi-danger-line",
+    "border-aomi-muted-soft",
+    "duration-fast",
+    "rounded-card",
+    "rounded-check",
+    "rounded-control",
+    "text-aomi-action-ink",
+    "text-aomi-danger",
+    "text-aomi-fg",
+    "text-aomi-muted"
+   ],
+   "v2Type": [
+    "type-address",
+    "type-control",
+    "type-eyebrow",
+    "type-label",
+    "type-meta",
+    "type-row",
+    "type-section"
+   ],
+   "components": [
+    {
+     "name": "ProvidersView",
+     "doc": "",
+     "props": []
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/operate/table.tsx",
+   "roles": [],
+   "type": [],
+   "states": [],
+   "sha256": "ea8737b4f5a261b4",
+   "status": "listed",
+   "changed": false,
+   "components": [
+    {
+     "name": "Card",
+     "doc": "",
+     "props": [
+      {
+       "name": "title",
+       "type": "string",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "right",
+       "type": "React.ReactNode",
+       "optional": true,
+       "note": ""
+      },
+      {
+       "name": "children",
+       "type": "React.ReactNode",
+       "optional": false,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/operate/tx-rows.tsx",
+   "roles": [
+    "bg-aomi-danger-tint",
+    "bg-aomi-raised",
+    "bg-aomi-surface",
+    "border-aomi-border",
+    "divide-aomi-border",
+    "ring-aomi-ring",
+    "rounded-card",
+    "rounded-control",
+    "text-aomi-danger",
+    "text-aomi-fg",
+    "text-aomi-muted"
+   ],
+   "type": [
+    "type-address",
+    "type-meta",
+    "type-row"
+   ],
+   "states": [
+    "hover",
+    "focus-visible"
+   ],
+   "sha256": "32a4f6c25df1b222",
+   "status": "listed",
+   "changed": true,
+   "v2Roles": [
+    "bg-aomi-danger-tint",
+    "bg-aomi-raised",
+    "bg-aomi-surface",
+    "border-aomi-border",
+    "divide-aomi-border",
+    "ring-aomi-ring",
+    "rounded-card",
+    "rounded-control",
+    "text-aomi-danger",
+    "text-aomi-fg",
+    "text-aomi-muted"
+   ],
+   "v2Type": [
+    "type-address",
+    "type-meta",
+    "type-row"
+   ],
+   "components": [
+    {
+     "name": "TransactionRows",
+     "doc": "",
+     "props": [
+      {
+       "name": "rows",
+       "type": "TxRow[]",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "agents",
+       "type": "string[]",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "agentFilter",
+       "type": "string | null",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "onAgentFilterChange",
+       "type": "(agent: string | null) => void",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "openId",
+       "type": "string | null",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "onToggle",
+       "type": "(id: string | null) => void",
+       "optional": false,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/packages/agent-detail-view.tsx",
+   "roles": [
+    "text-aomi-fg",
+    "text-aomi-muted"
+   ],
+   "type": [],
+   "states": [],
+   "sha256": "3e4934bf71c43518",
+   "status": "listed",
+   "changed": true,
+   "v2Roles": [
+    "text-aomi-fg",
+    "text-aomi-muted"
+   ],
+   "v2Type": [],
+   "components": [
+    {
+     "name": "AgentDetailView",
+     "doc": "",
+     "props": [
+      {
+       "name": "name",
+       "type": "string",
+       "optional": false,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/packages/agent-packages.tsx",
+   "roles": [
+    "bg-aomi-hover",
+    "ring-aomi-ring",
+    "rounded-control",
+    "text-aomi-danger",
+    "text-aomi-muted"
+   ],
+   "type": [
+    "type-meta"
+   ],
+   "states": [
+    "hover",
+    "focus-visible",
+    "motion-reduce"
+   ],
+   "sha256": "b589edc8bd6fefcb",
+   "status": "bundled",
+   "changed": false,
+   "components": [
+    {
+     "name": "PackageItem",
+     "doc": "A package as a Library row; a link to its Build page when it is the publisher's own.",
+     "props": [
+      {
+       "name": "row",
+       "type": "AgentPackageRow",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "trailing",
+       "type": "ReactNode",
+       "optional": true,
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "AgentPackages",
+     "doc": "The agent's packages as the Library lists them: a search, an always-on / optional filter, and a list that scrolls in place, so the page stays the same height however many packages the agent has.",
+     "props": [
+      {
+       "name": "rows",
+       "type": "AgentPackageRow[]",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "base",
+       "type": "string",
+       "optional": true,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/packages/browser-build.tsx",
+   "roles": [
+    "bg-aomi-raised",
+    "bg-aomi-surface-2",
+    "border-aomi-border",
+    "rounded-control",
+    "text-aomi-muted"
+   ],
+   "type": [
+    "type-control",
+    "type-meta",
+    "type-row"
+   ],
+   "states": [
+    "disabled"
+   ],
+   "sha256": "56a455899ffdaa82",
+   "status": "listed",
+   "changed": false,
+   "components": [
+    {
+     "name": "BrowserBuild",
+     "doc": "",
+     "props": [
+      {
+       "name": "publisher",
+       "type": "Publisher",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "agent",
+       "type": "boolean",
+       "optional": false,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/packages/chains.tsx",
+   "roles": [
+    "text-aomi-fg"
+   ],
+   "type": [
+    "type-meta"
+   ],
+   "states": [],
+   "sha256": "59a3c94e0889542e",
+   "status": "shown",
+   "changed": true,
+   "v2Roles": [
+    "text-aomi-fg"
+   ],
+   "v2Type": [
+    "type-meta"
+   ],
+   "components": [
+    {
+     "name": "Chains",
+     "doc": "Compact rows keep wildcard labels alongside their family icons.",
+     "props": [
+      {
+       "name": "chains",
+       "type": "string[]",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "compact",
+       "type": "boolean",
+       "optional": true,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/packages/icon-card.tsx",
+   "roles": [
+    "text-aomi-danger",
+    "text-aomi-muted"
+   ],
+   "type": [
+    "type-meta"
+   ],
+   "states": [],
+   "sha256": "dd6331b2ceb68d82",
+   "status": "listed",
+   "changed": true,
+   "v2Roles": [
+    "text-aomi-danger",
+    "text-aomi-muted"
+   ],
+   "v2Type": [
+    "type-meta"
+   ],
+   "components": [
+    {
+     "name": "IconCard",
+     "doc": "The package's icon as the Library draws it, and a check for a new one. The icon ships in the repo (`package.icon` in aomi.yaml); this runs the release check's icon rule before the builder commits it.",
+     "props": [
+      {
+       "name": "iconUrl",
+       "type": "string | null",
+       "optional": false,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/packages/inventory-view.tsx",
+   "roles": [
+    "bg-aomi-surface-2",
+    "rounded-control",
+    "text-aomi-fg",
+    "text-aomi-muted"
+   ],
+   "type": [
+    "type-meta"
+   ],
+   "states": [
+    "hover"
+   ],
+   "sha256": "fbeba94f84f3332d",
+   "status": "shown",
+   "changed": true,
+   "v2Roles": [
+    "bg-aomi-surface-2",
+    "rounded-control",
+    "text-aomi-fg",
+    "text-aomi-muted"
+   ],
+   "v2Type": [
+    "type-meta"
+   ],
+   "components": [
+    {
+     "name": "ChannelMark",
+     "doc": "A channel's mark: its kind's glyph on a grey tile, as a row's leading mark.",
+     "props": [
+      {
+       "name": "kind",
+       "type": "string",
+       "optional": false,
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "InventoryView",
+     "doc": "One of the publisher's two lists: its agents, or its packages.",
+     "props": [
+      {
+       "name": "only",
+       "type": "\"agents\" | \"packages\"",
+       "optional": false,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/packages/new-view.tsx",
+   "roles": [
+    "bg-aomi-surface-2",
+    "rounded-control",
+    "text-aomi-muted"
+   ],
+   "type": [
+    "type-control",
+    "type-meta",
+    "type-row",
+    "type-section-page"
+   ],
+   "states": [
+    "aria-expanded"
+   ],
+   "sha256": "11090156e8aa2fce",
+   "status": "listed",
+   "changed": true,
+   "v2Roles": [
+    "bg-aomi-surface-2",
+    "rounded-control",
+    "text-aomi-muted"
+   ],
+   "v2Type": [
+    "type-control",
+    "type-meta",
+    "type-row",
+    "type-section-page"
+   ],
+   "components": [
+    {
+     "name": "NewView",
+     "doc": "",
+     "props": []
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/packages/overview-view.tsx",
+   "roles": [
+    "bg-aomi-border",
+    "bg-aomi-hover",
+    "bg-aomi-raised",
+    "border-aomi-border",
+    "rounded-card",
+    "text-aomi-accent-strong",
+    "text-aomi-muted"
+   ],
+   "type": [
+    "type-control",
+    "type-meta",
+    "type-row",
+    "type-title-page"
+   ],
+   "states": [
+    "hover",
+    "focus-visible"
+   ],
+   "sha256": "d936b2f0dc5113c6",
+   "status": "shown",
+   "changed": true,
+   "v2Roles": [
+    "bg-aomi-border",
+    "bg-aomi-hover",
+    "bg-aomi-raised",
+    "border-aomi-border",
+    "rounded-card",
+    "text-aomi-accent-strong",
+    "text-aomi-muted"
+   ],
+   "v2Type": [
+    "type-control",
+    "type-meta",
+    "type-row",
+    "type-title-page"
+   ],
+   "components": [
+    {
+     "name": "OverviewView",
+     "doc": "Build's home: counts, the package and agent lists and the newest releases.",
+     "props": []
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/packages/package-detail-view.tsx",
+   "roles": [
+    "bg-aomi-raised",
+    "bg-aomi-surface",
+    "bg-aomi-surface-2",
+    "border-aomi-border",
+    "rounded-card",
+    "rounded-control",
+    "text-aomi-danger",
+    "text-aomi-fg",
+    "text-aomi-muted",
+    "text-aomi-muted-soft"
+   ],
+   "type": [
+    "type-eyebrow",
+    "type-meta"
+   ],
+   "states": [
+    "hover",
+    "disabled"
+   ],
+   "sha256": "ee87d16c76e972b7",
+   "status": "listed",
+   "changed": true,
+   "v2Roles": [
+    "bg-aomi-raised",
+    "bg-aomi-surface",
+    "bg-aomi-surface-2",
+    "border-aomi-border",
+    "rounded-card",
+    "rounded-control",
+    "text-aomi-danger",
+    "text-aomi-fg",
+    "text-aomi-muted",
+    "text-aomi-muted-soft"
+   ],
+   "v2Type": [
+    "type-eyebrow",
+    "type-meta"
+   ],
+   "components": [
+    {
+     "name": "PackageDetailView",
+     "doc": "",
+     "props": [
+      {
+       "name": "name",
+       "type": "string",
+       "optional": false,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/packages/release-history.tsx",
+   "roles": [
+    "text-aomi-danger"
+   ],
+   "type": [],
+   "states": [
+    "disabled"
+   ],
+   "sha256": "bc9dfdb607462697",
+   "status": "listed",
+   "changed": false,
+   "components": [
+    {
+     "name": "ReleaseHistory",
+     "doc": "A package's releases or an agent's configs, newest first. Promote makes a newer one live, Roll back an older one; both send the live number this list read, so a pointer moved elsewhere is refused and said so.",
+     "props": [
+      {
+       "name": "kind",
+       "type": "ReleaseKind",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "name",
+       "type": "string",
+       "optional": false,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/packages/releases-view.tsx",
+   "roles": [
+    "text-aomi-danger",
+    "text-aomi-muted"
+   ],
+   "type": [
+    "type-address",
+    "type-meta"
+   ],
+   "states": [
+    "hover",
+    "disabled"
+   ],
+   "sha256": "4988b42d9fd0dd0a",
+   "status": "listed",
+   "changed": true,
+   "v2Roles": [
+    "text-aomi-danger",
+    "text-aomi-muted"
+   ],
+   "v2Type": [
+    "type-address",
+    "type-meta"
+   ],
+   "components": [
+    {
+     "name": "ReleasesView",
+     "doc": "Every release and agent config the publisher owns, newest first.",
+     "props": []
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/packages/ui.tsx",
+   "roles": [
+    "bg-aomi-accent-subtle",
+    "bg-aomi-raised",
+    "bg-aomi-surface-2",
+    "border-aomi-border",
+    "rounded-control",
+    "text-aomi-accent-strong",
+    "text-aomi-fg",
+    "text-aomi-muted"
+   ],
+   "type": [
+    "type-address",
+    "type-control",
+    "type-label",
+    "type-meta",
+    "type-row"
+   ],
+   "states": [
+    "hover"
+   ],
+   "sha256": "e34b482638e1bee7",
+   "status": "shown",
+   "changed": true,
+   "v2Roles": [
+    "bg-aomi-raised",
+    "bg-aomi-surface-2",
+    "border-aomi-border",
+    "rounded-control",
+    "text-aomi-accent-strong",
+    "text-aomi-fg",
+    "text-aomi-muted"
+   ],
+   "v2Type": [
+    "type-address",
+    "type-control",
+    "type-label",
+    "type-meta",
+    "type-row"
+   ],
+   "components": [
+    {
+     "name": "Cell",
+     "doc": "A fixed-width trailing cell, so the cells of one list line up as columns. Text and pills sit at the start; `end` pushes an action to the right.",
+     "props": [
+      {
+       "name": "width",
+       "type": "number",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "end",
+       "type": "boolean",
+       "optional": true,
+       "note": ""
+      },
+      {
+       "name": "children",
+       "type": "ReactNode",
+       "optional": true,
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "HeaderNote",
+     "doc": "A section header's short note at the right. Hidden on a phone, where it would squeeze the title; the section reads without it.",
+     "props": [
+      {
+       "name": "children",
+       "type": "ReactNode",
+       "optional": false,
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "Mono",
+     "doc": "Mono text for ids, commits and hosts.",
+     "props": [
+      {
+       "name": "children",
+       "type": "ReactNode",
+       "optional": false,
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "Card",
+     "doc": "A section: header (title, count, a (?) with the longer explanation, and where its values come from or an action), a list group of rows, and an optional line under it for what needs to stay in view (an error).",
+     "props": [
+      {
+       "name": "title",
+       "type": "string",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "count",
+       "type": "number",
+       "optional": true,
+       "note": ""
+      },
+      {
+       "name": "origin",
+       "type": "\"repo\" | \"build\"",
+       "optional": true,
+       "note": ""
+      },
+      {
+       "name": "help",
+       "type": "string",
+       "optional": true,
+       "note": "The section's explanation, behind the header's (?) as in Chat."
+      },
+      {
+       "name": "action",
+       "type": "ReactNode",
+       "optional": true,
+       "note": ""
+      },
+      {
+       "name": "children",
+       "type": "ReactNode",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "footer",
+       "type": "ReactNode",
+       "optional": true,
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "Row",
+     "doc": "A list row with columns: Chat's `ListRow` (leading mark, title 14/500 over a 12px line, the shared row padding), then fixed-width trailing cells.",
+     "props": [
+      {
+       "name": "leading",
+       "type": "ReactNode",
+       "optional": true,
+       "note": ""
+      },
+      {
+       "name": "label",
+       "type": "ReactNode",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "hint",
+       "type": "ReactNode",
+       "optional": true,
+       "note": ""
+      },
+      {
+       "name": "children",
+       "type": "ReactNode",
+       "optional": true,
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "ListHeader",
+     "doc": "The header row over a list of `Row`s: the name column's title, then one title per trailing cell at the same widths. `marked` indents the title past a 32px row mark; `chevron` keeps room for a trailing row chevron.",
+     "props": [
+      {
+       "name": "title",
+       "type": "string",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "columns",
+       "type": "{ label?: string; width: number }[]",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "marked",
+       "type": "boolean",
+       "optional": true,
+       "note": ""
+      },
+      {
+       "name": "chevron",
+       "type": "boolean",
+       "optional": true,
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "NameChip",
+     "doc": "A name in a borderless pill (an agent, a channel, a place a package is used), the same shape as the package chips. States use `StatusPill`, plain labels `Tag`.",
+     "props": [
+      {
+       "name": "leading",
+       "type": "ReactNode",
+       "optional": true,
+       "note": ""
+      },
+      {
+       "name": "children",
+       "type": "ReactNode",
+       "optional": false,
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "VerifiedCheck",
+     "doc": "The verified check after a package's name.",
+     "props": []
+    },
+    {
+     "name": "EmptyRow",
+     "doc": "The one row of an empty list: the shared empty state, compact.",
+     "props": [
+      {
+       "name": "children",
+       "type": "ReactNode",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "description",
+       "type": "ReactNode",
+       "optional": true,
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "MessageRow",
+     "doc": "A one-line status inside a list (loading, or an error).",
+     "props": [
+      {
+       "name": "children",
+       "type": "ReactNode",
+       "optional": false,
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "Field",
+     "doc": "A label and its value, as Chat's Settings rows: the shared `DetailRow`, with the value 12/500 at the row end (wrapping there when long).",
+     "props": [
+      {
+       "name": "label",
+       "type": "ReactNode",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "hint",
+       "type": "ReactNode",
+       "optional": true,
+       "note": ""
+      },
+      {
+       "name": "children",
+       "type": "ReactNode",
+       "optional": false,
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "AgentMark",
+     "doc": "An agent's mark: the accent-subtle circle with the bot glyph (32, 48 or 16).",
+     "props": [
+      {
+       "name": "size",
+       "type": "16 | 32 | 48",
+       "optional": true,
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "SourceStrip",
+     "doc": "\"From aomi.yaml at <sha> · Edit in GitHub\": where the live release came from. A publish without provenance records no repo or commit; the strip then drops the sha, and without a repo says so in place of the link.",
+     "props": [
+      {
+       "name": "repo",
+       "type": "string | null",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "commit",
+       "type": "string | null",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "file",
+       "type": "string",
+       "optional": true,
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "Columns",
+     "doc": "Two columns: the main sections and a 320px side column that wraps under them.",
+     "props": [
+      {
+       "name": "main",
+       "type": "ReactNode",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "side",
+       "type": "ReactNode",
+       "optional": false,
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "Notice",
+     "doc": "The kit's info strip.",
+     "props": [
+      {
+       "name": "children",
+       "type": "ReactNode",
+       "optional": false,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/packages/usage-view.tsx",
+   "roles": [
+    "text-aomi-muted"
+   ],
+   "type": [
+    "type-meta",
+    "type-title-page"
+   ],
+   "states": [],
+   "sha256": "e3ebedfdc91184a8",
+   "status": "bundled",
+   "changed": true,
+   "v2Roles": [
+    "text-aomi-muted"
+   ],
+   "v2Type": [
+    "type-meta",
+    "type-title-page"
+   ],
+   "components": [
+    {
+     "name": "UsageView",
+     "doc": "Model cost per agent and where each package is used; the builder's credit balance.",
+     "props": []
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/settings/settings-billing-panel.tsx",
+   "roles": [
+    "bg-aomi-raised",
+    "border-aomi-border",
+    "divide-aomi-border",
+    "rounded-card",
+    "text-aomi-danger",
+    "text-aomi-muted"
+   ],
+   "type": [
+    "type-amount",
+    "type-meta",
+    "type-row",
+    "type-section",
+    "type-section-page"
+   ],
+   "states": [],
+   "sha256": "c1870bcf8f7d711e",
+   "status": "listed",
+   "changed": false,
+   "components": [
+    {
+     "name": "SettingsBillingPanel",
+     "doc": "",
+     "props": []
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/settings/settings-general-panel.tsx",
+   "roles": [],
+   "type": [],
+   "states": [],
+   "sha256": "af7c3b2adc7ff191",
+   "status": "listed",
+   "changed": false,
+   "components": [
+    {
+     "name": "SettingsGeneralPanel",
+     "doc": "",
+     "props": []
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/settings/settings-github-app-panel.tsx",
+   "roles": [
+    "bg-aomi-raised",
+    "border-aomi-border",
+    "divide-aomi-border",
+    "rounded-card",
+    "text-aomi-danger",
+    "text-aomi-fg",
+    "text-aomi-muted"
+   ],
+   "type": [
+    "type-meta",
+    "type-row",
+    "type-section-page"
+   ],
+   "states": [
+    "disabled"
+   ],
+   "sha256": "94750a46dcf77838",
+   "status": "listed",
+   "changed": false,
+   "components": [
+    {
+     "name": "SettingsGitHubAppPanel",
+     "doc": "",
+     "props": []
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/settings/settings-layout.tsx",
+   "roles": [],
+   "type": [],
+   "states": [],
+   "sha256": "d19bf72bf2104e82",
+   "status": "listed",
+   "changed": false,
+   "components": [
+    {
+     "name": "SettingsLayout",
+     "doc": "",
+     "props": [
+      {
+       "name": "children",
+       "type": "React.ReactNode",
+       "optional": false,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/settings/settings-nav.tsx",
+   "roles": [
+    "text-aomi-fg",
+    "text-aomi-muted"
+   ],
+   "type": [
+    "type-meta"
+   ],
+   "states": [
+    "hover"
+   ],
+   "sha256": "d687928baa3883a9",
+   "status": "listed",
+   "changed": false,
+   "components": [
+    {
+     "name": "SettingsNav",
+     "doc": "",
+     "props": []
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/settings/settings-secrets-panel.tsx",
+   "roles": [
+    "bg-aomi-raised",
+    "border-aomi-border",
+    "rounded-card",
+    "text-aomi-fg",
+    "text-aomi-muted"
+   ],
+   "type": [
+    "type-meta",
+    "type-row"
+   ],
+   "states": [],
+   "sha256": "fe5ed1cd61b6af77",
+   "status": "listed",
+   "changed": false,
+   "components": [
+    {
+     "name": "SettingsSecretsPanel",
+     "doc": "Secrets belong to a package: they are set on its page, under Secrets.",
+     "props": []
+    }
+   ]
+  },
+  {
+   "path": "apps/build/src/features/settings/settings-section.tsx",
+   "roles": [
+    "bg-aomi-bg",
+    "bg-aomi-fg",
+    "bg-aomi-hover",
+    "bg-aomi-surface",
+    "bg-aomi-well",
+    "border-aomi-border",
+    "rounded-card",
+    "rounded-control",
+    "text-aomi-muted"
+   ],
+   "type": [
+    "type-row"
+   ],
+   "states": [
+    "hover",
+    "focus-visible"
+   ],
+   "sha256": "7d4780e657123454",
+   "status": "listed",
+   "changed": false,
+   "components": [
+    {
+     "name": "SettingsSectionPage",
+     "doc": "",
+     "props": [
+      {
+       "name": "params",
+       "type": "{ section: string }",
+       "optional": false,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
    "path": "commit/approval.tsx",
    "roles": [
     "bg-aomi-raised",
@@ -4230,7 +7457,21 @@
    ],
    "sha256": "7e5b0892b593d751",
    "status": "shown",
-   "changed": false,
+   "changed": true,
+   "v2Roles": [
+    "bg-aomi-hover",
+    "border-aomi-border-soft",
+    "border-aomi-muted-soft",
+    "duration-base",
+    "duration-slow",
+    "ease-aomi",
+    "text-aomi-fg",
+    "text-aomi-muted"
+   ],
+   "v2Type": [
+    "type-label",
+    "type-meta"
+   ],
    "components": [
     {
      "name": "NetworkSelect",
@@ -4542,7 +7783,21 @@
    ],
    "sha256": "5909a8fa9248994f",
    "status": "bundled",
-   "changed": false,
+   "changed": true,
+   "v2Roles": [
+    "bg-aomi-border",
+    "bg-aomi-fg",
+    "bg-aomi-fill-hover",
+    "bg-aomi-hover",
+    "bg-aomi-surface-2",
+    "ring-aomi-bg",
+    "rounded-control",
+    "text-aomi-fg",
+    "text-aomi-muted"
+   ],
+   "v2Type": [
+    "type-meta"
+   ],
    "components": [
     {
      "name": "HeaderControls",
@@ -5073,8 +8328,12 @@
    "type": [],
    "states": [],
    "sha256": "1432647347742825",
-   "status": "bundled",
-   "changed": false,
+   "status": "shown",
+   "changed": true,
+   "v2Roles": [
+    "text-aomi-fg"
+   ],
+   "v2Type": [],
    "components": [
     {
      "name": "PackageMark",
@@ -5470,8 +8729,25 @@
     "motion-reduce"
    ],
    "sha256": "9eb73c66661b6d8c",
-   "status": "bundled",
-   "changed": false,
+   "status": "shown",
+   "changed": true,
+   "v2Roles": [
+    "bg-aomi-accent-subtle",
+    "bg-aomi-hover",
+    "bg-aomi-warning-tint",
+    "duration-slow",
+    "ease-aomi",
+    "ring-aomi-ring",
+    "rounded-control",
+    "text-aomi-accent-strong",
+    "text-aomi-fg",
+    "text-aomi-muted",
+    "text-aomi-warning-ink"
+   ],
+   "v2Type": [
+    "type-meta",
+    "type-row"
+   ],
    "components": [
     {
      "name": "VerificationMark",
@@ -5610,8 +8886,30 @@
     "disabled"
    ],
    "sha256": "b47b07a63ec7e3b1",
-   "status": "bundled",
-   "changed": false,
+   "status": "shown",
+   "changed": true,
+   "v2Roles": [
+    "bg-aomi-danger-tint",
+    "bg-aomi-raised",
+    "bg-aomi-success-tint",
+    "bg-aomi-surface",
+    "bg-aomi-surface-2",
+    "border-aomi-border",
+    "divide-aomi-border",
+    "from-aomi-raised",
+    "rounded-card",
+    "rounded-control",
+    "text-aomi-danger",
+    "text-aomi-fg",
+    "text-aomi-muted",
+    "text-aomi-success"
+   ],
+   "v2Type": [
+    "type-address",
+    "type-control",
+    "type-meta",
+    "type-title"
+   ],
    "components": [
     {
      "name": "ChainsSection",
@@ -5799,7 +9097,21 @@
    ],
    "sha256": "b6175d4bfa9b09b5",
    "status": "bundled",
-   "changed": false,
+   "changed": true,
+   "v2Roles": [
+    "bg-aomi-surface",
+    "bg-aomi-surface-2",
+    "border-aomi-border",
+    "ring-aomi-field-ring",
+    "rounded-control",
+    "text-aomi-fg",
+    "text-aomi-muted",
+    "text-base"
+   ],
+   "v2Type": [
+    "type-control",
+    "type-meta"
+   ],
    "components": [
     {
      "name": "AddWithCodeSheet",
@@ -5867,7 +9179,7 @@
     "aria-expanded"
    ],
    "sha256": "d47531e7390683c5",
-   "status": "bundled",
+   "status": "shown",
    "changed": false,
    "components": [
     {
@@ -6426,8 +9738,34 @@
     "aria-expanded"
    ],
    "sha256": "0530d2ba8fa158be",
-   "status": "bundled",
-   "changed": false,
+   "status": "shown",
+   "changed": true,
+   "v2Roles": [
+    "bg-aomi-danger-tint",
+    "bg-aomi-hover",
+    "bg-aomi-raised",
+    "bg-aomi-success-tint",
+    "bg-aomi-surface-2",
+    "border-aomi-border",
+    "border-aomi-border-soft",
+    "border-aomi-muted-soft",
+    "ring-aomi-ring",
+    "rounded-card",
+    "rounded-control",
+    "text-aomi-danger",
+    "text-aomi-fg",
+    "text-aomi-muted",
+    "text-aomi-success",
+    "text-aomi-warning-ink"
+   ],
+   "v2Type": [
+    "type-address",
+    "type-label",
+    "type-meta",
+    "type-row",
+    "type-section",
+    "type-section-page"
+   ],
    "components": [
     {
      "name": "KindIcon",
@@ -6893,7 +10231,7 @@
     "motion-reduce"
    ],
    "sha256": "28e10441ec54b4a9",
-   "status": "bundled",
+   "status": "shown",
    "changed": false,
    "components": [
     {
@@ -7012,8 +10350,28 @@
    ],
    "states": [],
    "sha256": "24e815a2e823a346",
-   "status": "bundled",
-   "changed": false,
+   "status": "shown",
+   "changed": true,
+   "v2Roles": [
+    "bg-aomi-danger",
+    "bg-aomi-danger-tint",
+    "bg-aomi-success-tint",
+    "bg-aomi-surface-2",
+    "bg-aomi-warning-tint",
+    "border-aomi-border",
+    "border-aomi-border-soft",
+    "divide-aomi-border",
+    "divide-aomi-border-soft",
+    "ring-aomi-raised",
+    "text-aomi-muted"
+   ],
+   "v2Type": [
+    "type-address",
+    "type-label",
+    "type-meta",
+    "type-row",
+    "type-section-page"
+   ],
    "components": [
     {
      "name": "MarketSheet",
@@ -7209,6 +10567,58 @@
    ]
   },
   {
+   "path": "scheduled/attention.tsx",
+   "roles": [
+    "bg-aomi-hover",
+    "ring-aomi-ring",
+    "text-aomi-fg",
+    "text-aomi-muted"
+   ],
+   "type": [
+    "type-meta",
+    "type-row"
+   ],
+   "states": [
+    "hover",
+    "focus-visible"
+   ],
+   "sha256": "cd0b3e3386a47a2b",
+   "status": "bundled",
+   "changed": false,
+   "components": [
+    {
+     "name": "Attention",
+     "doc": "Runs that stopped for the person, above whatever tab they came for.",
+     "props": [
+      {
+       "name": "runs",
+       "type": "WorkflowRun[]",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "workflow",
+       "type": "(id?: string | null) => Workflow | undefined",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "open",
+       "type": "(run: WorkflowRun) => void",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "all",
+       "type": "() => void",
+       "optional": false,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
    "path": "scheduled/cards.tsx",
    "roles": [],
    "type": [
@@ -7216,7 +10626,7 @@
    ],
    "states": [],
    "sha256": "550e23e87c6cbfb0",
-   "status": "bundled",
+   "status": "shown",
    "changed": false,
    "components": [
     {
@@ -7259,7 +10669,7 @@
    "states": [
     "hover"
    ],
-   "sha256": "28f07c00620155ec",
+   "sha256": "67bca7465dbc32a9",
    "status": "bundled",
    "changed": false,
    "components": [
@@ -7304,6 +10714,12 @@
        "note": ""
       },
       {
+       "name": "runs",
+       "type": "WorkflowRun[]",
+       "optional": false,
+       "note": "This workflow's recent runs, newest first."
+      },
+      {
        "name": "activeRun",
        "type": "WorkflowRun",
        "optional": true,
@@ -7344,6 +10760,7 @@
     "border-aomi-border",
     "divide-aomi-border",
     "divide-aomi-border-soft",
+    "rounded-card",
     "rounded-control",
     "text-aomi-muted"
    ],
@@ -7354,7 +10771,7 @@
     "type-title"
    ],
    "states": [],
-   "sha256": "407c7771034ca6c6",
+   "sha256": "e342086e577c9bf3",
    "status": "bundled",
    "changed": false,
    "components": [
@@ -7390,6 +10807,42 @@
        "name": "detail",
        "type": "ReactNode",
        "optional": true,
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "Plan",
+     "doc": "What starts it, then what it does: the item's substance on one surface.",
+     "props": [
+      {
+       "name": "children",
+       "type": "ReactNode",
+       "optional": false,
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "PlanStep",
+     "doc": "",
+     "props": [
+      {
+       "name": "icon",
+       "type": "ReactNode",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "children",
+       "type": "ReactNode",
+       "optional": false,
        "note": ""
       }
      ]
@@ -7599,7 +11052,7 @@
    "roles": [],
    "type": [],
    "states": [],
-   "sha256": "95a7fc1cec808050",
+   "sha256": "dc1413e2dc5852b4",
    "status": "bundled",
    "changed": false,
    "components": [
@@ -7632,7 +11085,6 @@
   {
    "path": "scheduled/hub.tsx",
    "roles": [
-    "border-aomi-border",
     "text-aomi-danger",
     "text-aomi-muted"
    ],
@@ -7641,7 +11093,7 @@
     "type-title-page"
    ],
    "states": [],
-   "sha256": "2b389fdb9937b903",
+   "sha256": "a0cc0b67a1309a53",
    "status": "bundled",
    "changed": false,
    "components": [
@@ -7854,7 +11306,7 @@
    "states": [
     "disabled"
    ],
-   "sha256": "00e150ecf6c6c67c",
+   "sha256": "f12405a9a006b85d",
    "status": "bundled",
    "changed": false,
    "components": [
@@ -7917,16 +11369,19 @@
   {
    "path": "scheduled/ledger.tsx",
    "roles": [
-    "text-aomi-fg"
+    "border-aomi-border-soft",
+    "text-aomi-fg",
+    "text-aomi-muted"
    ],
    "type": [
     "type-meta",
     "type-row"
    ],
    "states": [
-    "hover"
+    "hover",
+    "motion-reduce"
    ],
-   "sha256": "809261fcbf6be3c4",
+   "sha256": "920ff41d77104400",
    "status": "bundled",
    "changed": false,
    "components": [
@@ -8013,6 +11468,12 @@
        "note": ""
       },
       {
+       "name": "action",
+       "type": "{ label: string; icon: ReactNode; run: () => void }",
+       "optional": true,
+       "note": "A shortcut that takes the caret's place under a mouse. Touch opens the row."
+      },
+      {
        "name": "open",
        "type": "() => void",
        "optional": false,
@@ -8054,10 +11515,13 @@
   },
   {
    "path": "scheduled/load-state.tsx",
-   "roles": [],
+   "roles": [
+    "border-aomi-border-soft",
+    "rounded-control"
+   ],
    "type": [],
    "states": [],
-   "sha256": "5bd8aeafef0205e7",
+   "sha256": "090d63f897530f5f",
    "status": "bundled",
    "changed": false,
    "components": [
@@ -8070,6 +11534,12 @@
        "type": "string",
        "optional": false,
        "note": ""
+      },
+      {
+       "name": "list",
+       "type": "boolean",
+       "optional": true,
+       "note": "The page's own list: rows hold its place, not a spinner."
       },
       {
        "name": "failed",
@@ -8156,6 +11626,29 @@
        "name": "kind",
        "type": "ScheduledThreadView[\"action_kind\"]",
        "optional": true,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "scheduled/notifications.tsx",
+   "roles": [],
+   "type": [],
+   "states": [],
+   "sha256": "c5cc531546b2e36f",
+   "status": "bundled",
+   "changed": false,
+   "components": [
+    {
+     "name": "NotificationToggle",
+     "doc": "",
+     "props": [
+      {
+       "name": "viewer",
+       "type": "string",
+       "optional": false,
        "note": ""
       }
      ]
@@ -8366,7 +11859,7 @@
     "hover",
     "disabled"
    ],
-   "sha256": "ee62b3c304482efe",
+   "sha256": "6393ae8beeef6bcd",
    "status": "bundled",
    "changed": false,
    "components": [
@@ -8377,6 +11870,18 @@
       {
        "name": "run",
        "type": "Pick<ScheduledRun, \"summary\"> & Partial<Pick<WorkflowRun, \"steps\">>",
+       "optional": false,
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "ReviewCaption",
+     "doc": "",
+     "props": [
+      {
+       "name": "run",
+       "type": "WorkflowRun",
        "optional": false,
        "note": ""
       }
@@ -8686,11 +12191,14 @@
     "bg-aomi-accent-subtle",
     "bg-aomi-action-primary",
     "bg-aomi-action-primary-hover",
-    "bg-aomi-fill-hover",
+    "bg-aomi-raised",
     "border-aomi-border",
+    "border-aomi-muted-soft",
+    "ring-aomi-ring",
     "rounded-card",
     "text-aomi-accent-strong",
     "text-aomi-action-ink",
+    "text-aomi-fg",
     "text-aomi-muted"
    ],
    "type": [
@@ -8699,9 +12207,10 @@
    ],
    "states": [
     "hover",
+    "focus-visible",
     "data-[state"
    ],
-   "sha256": "f182e651824e0e4e",
+   "sha256": "729a481718af7401",
    "status": "bundled",
    "changed": false,
    "components": [
@@ -8740,7 +12249,19 @@
        "note": ""
       },
       {
+       "name": "runs",
+       "type": "WorkflowRun[]",
+       "optional": false,
+       "note": "Recent runs, newest first. A workflow's last run may be older."
+      },
+      {
        "name": "view",
+       "type": "(item: Workflow) => void",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "launch",
        "type": "(item: Workflow) => void",
        "optional": false,
        "note": ""
@@ -8769,7 +12290,7 @@
     "hover",
     "disabled"
    ],
-   "sha256": "4d4522e4ece74539",
+   "sha256": "dd93064364bdea8f",
    "status": "bundled",
    "changed": false,
    "components": [
@@ -8857,7 +12378,7 @@
     "type-row"
    ],
    "states": [],
-   "sha256": "c2bf79ec9660af21",
+   "sha256": "0e327b053c21d4d4",
    "status": "bundled",
    "changed": false,
    "components": [
@@ -8929,15 +12450,13 @@
   {
    "path": "scheduled/view.tsx",
    "roles": [
-    "text-aomi-fg",
-    "text-aomi-muted"
+    "text-aomi-fg"
    ],
    "type": [
-    "type-row",
     "type-title-page"
    ],
    "states": [],
-   "sha256": "e011479ce6f08b52",
+   "sha256": "bac69d54ac0354ef",
    "status": "bundled",
    "changed": false,
    "components": [
@@ -9176,7 +12695,17 @@
    ],
    "sha256": "594a761b53202bcf",
    "status": "shown",
-   "changed": false,
+   "changed": true,
+   "v2Roles": [
+    "duration-base",
+    "ease-aomi",
+    "rounded-control",
+    "text-aomi-danger",
+    "text-aomi-muted"
+   ],
+   "v2Type": [
+    "type-meta"
+   ],
    "components": [
     {
      "name": "SubagentRow",
@@ -9677,7 +13206,7 @@
    ],
    "states": [],
    "sha256": "9d3559fe5f81bd85",
-   "status": "bundled",
+   "status": "shown",
    "changed": false,
    "components": [
     {
@@ -9709,7 +13238,7 @@
    "type": [],
    "states": [],
    "sha256": "4342cc68d04cb4a0",
-   "status": "bundled",
+   "status": "shown",
    "changed": false,
    "components": [
     {
@@ -9792,12 +13321,12 @@
     "motion-reduce"
    ],
    "sha256": "2ee2521b0bc05829",
-   "status": "bundled",
+   "status": "shown",
    "changed": true,
    "v2Roles": [
-    "bg-aomi-accent",
     "bg-aomi-bg",
     "bg-aomi-border",
+    "bg-aomi-fg",
     "border-aomi-border",
     "duration-base",
     "from-aomi-well",
@@ -9806,7 +13335,8 @@
     "text-aomi-accent-strong",
     "text-aomi-danger",
     "text-aomi-fg",
-    "text-aomi-muted"
+    "text-aomi-muted",
+    "text-aomi-muted-soft"
    ],
    "v2Type": [
     "type-body",
@@ -12314,7 +15844,7 @@
    "states": [
     "motion-reduce"
    ],
-   "sha256": "76fef63347c36922",
+   "sha256": "994087f7ea4891c6",
    "status": "shown",
    "changed": false,
    "components": [
@@ -12342,6 +15872,24 @@
      "props": [
       {
        "name": "className",
+       "type": "string",
+       "optional": true,
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "SkeletonRow",
+     "doc": "A list row before its data: a mark, two lines and an end value.",
+     "props": [
+      {
+       "name": "className",
+       "type": "string",
+       "optional": true,
+       "note": ""
+      },
+      {
+       "name": "mark",
        "type": "string",
        "optional": true,
        "note": ""
@@ -12634,6 +16182,38 @@
        "name": "active",
        "type": "boolean",
        "optional": false,
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "ui/aomi/page-layout.tsx",
+   "roles": [
+    "bg-aomi-bg",
+    "border-aomi-border"
+   ],
+   "type": [],
+   "states": [],
+   "sha256": "18d4f650c7a15df5",
+   "status": "bundled",
+   "changed": false,
+   "components": [
+    {
+     "name": "PageBar",
+     "doc": "The page's tabs and tools. They stay in reach while a long list scrolls; the bleed covers the rows' hover fill, which hangs outside the column.",
+     "props": [
+      {
+       "name": "children",
+       "type": "ReactNode",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "className",
+       "type": "string",
+       "optional": true,
        "note": ""
       }
      ]
@@ -16172,6 +19752,50 @@
  ],
  "added": [
   {
+   "path": "icons/identity-mark.tsx",
+   "components": [
+    {
+     "name": "IdentityMark",
+     "doc": "The mark of something a builder named: round lace for an agent, a square of weave for a package. It is drawn from the id, so it never changes and a list of them is not a column of one glyph. It says which one, never how it is doing: state stays in the status pill. It is one color, the text's own.",
+     "props": [
+      {
+       "name": "id",
+       "type": "string",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "kind",
+       "type": "\"agent\" | \"package\"",
+       "optional": false,
+       "note": ""
+      },
+      {
+       "name": "size",
+       "type": "keyof typeof SIZES",
+       "optional": true,
+       "note": ""
+      },
+      {
+       "name": "className",
+       "type": "string",
+       "optional": true,
+       "note": ""
+      }
+     ]
+    }
+   ],
+   "roles": [
+    "bg-aomi-surface-2",
+    "rounded-check",
+    "rounded-control",
+    "text-aomi-fg"
+   ],
+   "type": [],
+   "states": [],
+   "sha256": "d276ad2da0b0e7d3"
+  },
+  {
    "path": "ui/aomi/detail-level.ts",
    "components": [],
    "roles": [],
@@ -16214,7 +19838,7 @@
        "name": "left",
        "type": "number",
        "optional": true,
-       "note": ""
+       "note": "1 is all the time left, 0 is none."
       },
       {
        "name": "className",
@@ -16264,7 +19888,7 @@
    "roles": [],
    "type": [],
    "states": [],
-   "sha256": "dd7aee5dbdbb3593"
+   "sha256": "1d59c71b96bed302"
   },
   {
    "path": "ui/aomi/quote-expiry.tsx",
@@ -16277,7 +19901,7 @@
        "name": "expiresAt",
        "type": "number",
        "optional": false,
-       "note": ""
+       "note": "Unix seconds."
       },
       {
        "name": "className",
@@ -16298,7 +19922,7 @@
     "type-meta"
    ],
    "states": [],
-   "sha256": "b935ce99ad07e43a"
+   "sha256": "e288b4024cbbf970"
   }
  ]
 }

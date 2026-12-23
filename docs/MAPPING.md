@@ -115,7 +115,7 @@ These are defects at the pinned commit. The patch fixes all of them except the m
 
 ## Checked against production
 
-In a scratch copy at the pinned commit, with the patch applied, `pnpm typecheck` passes and so do 1,997 widget unit tests. The six package tests were not checked because they need a built package. Two tests changed. One names the class that colors an unsigned step. The other names the height and widths of the review buttons. The tooltip keeps production's grey because a test records that choice. The browser and end to end suites were not run.
+In a checkout at the pinned commit, with the patch applied, the type checks for the widget, Portal, Build and Landing pass, and so does lint. The whole unit suite passes: 2,681 tests, with 82 skipped. Two contract tests need more than their five seconds on a busy machine and pass with a longer limit. Five test files changed because they name a class, a glyph or a column width. The browser and end to end suites were not run.
 
 ## With After Sleep
 
@@ -123,4 +123,4 @@ The game's scenes and these forms share a vocabulary. Rings around a body are Or
 
 ## Left out
 
-There is no mock Build page. Chat and the registry came first, and a Build page would need its own production components to be worth looking at.
+There is no separate mock of Build. The registry's Build group runs Build's own pages from `apps/build` with sample answers: the frame, the Agents page, a table row, name chips and the command palette.

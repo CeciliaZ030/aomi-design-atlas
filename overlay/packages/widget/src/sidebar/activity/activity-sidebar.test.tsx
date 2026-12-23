@@ -7,7 +7,7 @@ import {
   within,
 } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { FlowArrowIcon, RobotIcon } from "@/icons/ui-icons";
+import { FlowArrowIcon, PlanetIcon } from "@/icons/ui-icons";
 import { testIds } from "@/test-ids";
 import type { CommitView, Event } from "@aomi-labs/client";
 import { action, runtime, simulation } from "./test-fixtures";
@@ -762,11 +762,11 @@ describe("active transaction presentation", () => {
     rerender(<ActivitySidebar />);
     const agents = within(screen.getByRole("region", { name: "Subagents" }));
     expect(agents.queryByText("Brief")).toBeNull();
-    const robot = render(<RobotIcon />).container.querySelector("svg")!;
+    const planet = render(<PlanetIcon />).container.querySelector("svg")!;
     expect(
       agents.getByRole("button", { name: /Research/ }).querySelector("svg")
         ?.innerHTML,
-    ).toBe(robot.innerHTML);
+    ).toBe(planet.innerHTML);
     fireEvent.click(screen.getByRole("button", { name: "Workflows" }));
     expect(workflows.getByText("1 working")).toBeInTheDocument();
     expect(agents.getByRole("status", { name: "Working" })).toBeInTheDocument();

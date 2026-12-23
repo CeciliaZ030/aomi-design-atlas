@@ -45,7 +45,7 @@ html{scroll-padding-top:20px}
 .r-used{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 14px}.r-used code{font:12px/1.5 "Geist Mono",monospace;background:var(--aomi-g1);border-radius:6px;padding:1px 7px}.r-paths{margin:0;display:grid;gap:4px;font:12.5px/1.5 "Geist Mono",monospace;overflow-wrap:anywhere}.r-paths a{color:var(--aomi-ink);text-decoration:underline;text-underline-offset:3px}
 .r-turn{display:grid;gap:14px;min-width:0;max-width:640px}.r-ask{justify-self:end;margin:0;max-width:85%;padding:11px 15px}.r-answer{display:grid;gap:12px;min-width:0;margin-top:-8px}.r-controls{margin-top:4px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .r-frame{position:relative;overflow:hidden;border-width:1px}.r-panel{max-width:26rem;min-width:0}
-.r-reduced *{animation:none!important}.r-reduced{position:relative;overflow:hidden;border-width:1px;min-width:0}.r-reduced>div{position:absolute;inset:0 auto auto 0;transform-origin:0 0}
+.r-reduced *{animation:none!important}.r-still *{transition:none!important}.r-reduced{position:relative;overflow:hidden;border-width:1px;min-width:0}.r-reduced>div{position:absolute;inset:0 auto auto 0;transform-origin:0 0}
 .is-narrow .r-demo{max-width:390px}
 .r-tokens h3{font-size:20px;font-weight:600;letter-spacing:-.015em;margin:56px 0 10px;border-top:1px solid var(--aomi-line);padding-top:28px;scroll-margin-top:0}.r-tokens h3:first-child{margin-top:0}
 @media(min-width:1180px){.r-body{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px 44px}}

@@ -323,7 +323,7 @@ export async function seed(backend: SyntheticBackend): Promise<Session> {
   const eth = backend.session("saved-eth-price");
   eth.title = "ETH price";
   await play(eth, "Show me the ETH price trend");
-  eth.updatedAt = Date.now() - 86_400_000;
+  eth.updatedAt = Date.now() - 86_400_000; eth.origin = "mcp";
   vault.updatedAt = Date.now() - 7_200_000;
   main.updatedAt = Date.now();
   backend.pace = pace;

@@ -16,8 +16,11 @@ if (!SRC) throw new Error("Set AOMI_SRC to an aomi-labs/aomi checkout.");
 const base = join(SRC, "packages/widget/src");
 const commit = execFileSync("git", ["-C", SRC, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]));
-const files = walk(base).filter((f) => f.endsWith(".tsx") && !/\.(test|spec|stories)\.tsx$|\/test\//.test(f));
-const shown = [...readFileSync(join(ROOT, "src/registry/entries.tsx"), "utf8").matchAll(/source: "([^"]+)"|also: \[([^\]]+)\]/g)].flatMap((m) => m[1] ?? [...m[2].matchAll(/"([^"]+)"/g)].map((a) => a[1]));
+/** Widget files are named from the widget's own source folder, everything else from the repository. */
+const repoPath = (at) => (at.startsWith("apps/") ? at : `packages/widget/src/${at}`);
+const name = (from, path) => relative(from, path).replace(/^packages\/widget\/src\//, "");
+const files = [...walk(base), ...walk(join(SRC, "apps/build/src"))].filter((f) => f.endsWith(".tsx") && !/\.(test|spec|stories)\.tsx$|\/test\//.test(f));
+const shown = [...["surfaces", "entries"].map((name) => readFileSync(join(ROOT, `src/registry/${name}.tsx`), "utf8")).join("\n").matchAll(/source: "([^"]+)"|also: \[([^\]]+)\]/g)].flatMap((m) => m[1] ?? [...m[2].matchAll(/"([^"]+)"/g)].map((a) => a[1]));
 const text = (node, file) => node.getText(file).replace(/\s+/g, " ");
 const doc = (node, file) => {
   const ranges = ts.getLeadingCommentRanges(file.text, node.getFullStart()) ?? [];
@@ -55,12 +58,12 @@ export function read(path) {
   return { components: out, roles, type, states, sha256: createHash("sha256").update(source).digest("hex").slice(0, 16) };
 }
 const rows = files.flatMap((path) => {
-  const at = relative(base, path), { components, ...facts } = read(path);
+  const at = name(SRC, path), { components, ...facts } = read(path);
   if (!components.length) return [];
-  const overlay = join(OVERLAY, "widget/src", at), changed = existsSync(overlay) ? read(overlay) : null;
-  return [{ path: at, ...facts, status: shown.includes(at) ? "shown" : existsSync(join(VENDOR, "widget/src", at)) ? "bundled" : "listed", changed: !!changed, ...(changed ? { v2Roles: changed.roles, v2Type: changed.type } : {}), components }];
+  const overlay = join(OVERLAY, repoPath(at)), changed = existsSync(overlay) ? read(overlay) : null;
+  return [{ path: at, ...facts, status: shown.includes(at) ? "shown" : existsSync(join(VENDOR, repoPath(at))) ? "bundled" : "listed", changed: !!changed, ...(changed ? { v2Roles: changed.roles, v2Type: changed.type } : {}), components }];
 }).sort((a, b) => a.path.localeCompare(b.path));
-const added = walk(join(OVERLAY, "widget/src")).map((f) => relative(join(OVERLAY, "widget/src"), f)).filter((f) => !existsSync(join(base, f))).sort().map((path) => ({ path, ...read(join(OVERLAY, "widget/src", path)) }));
+const added = walk(OVERLAY).filter((f) => /(?<!\.test)\.tsx?$/.test(f)).map((f) => name(OVERLAY, f)).filter((f) => !existsSync(join(SRC, repoPath(f)))).sort().map((path) => ({ path, ...read(join(OVERLAY, repoPath(path))) }));
 mkdirSync(join(ROOT, "registry"), { recursive: true });
 const missing = shown.filter((s) => !rows.some((r) => r.path === s) && !added.some((r) => r.path === s));
 if (missing.length) { console.error("Entries name files with no component:", missing); process.exitCode = 1; }

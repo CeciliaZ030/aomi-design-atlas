@@ -59,7 +59,7 @@ export function Frame({ children, thread, sidebar = false, menu }: { children: R
   return (
     <AomiFrame.Root
       backendUrl={ORIGIN} accountSessionAvailable clientOptions={clientOptions} initialThreadId={thread} persistThread={false}
-      width="100%" height="100%" walletPosition="footer" walletFamilies={["evm"]} walletConnectLabel="Sign in" walletAccountMenu={menu}
+      width="100%" height="100%" portfolio="api" walletPosition="footer" walletFamilies={["evm"]} walletConnectLabel="Sign in" walletAccountMenu={menu}
       showSidebar={sidebar} className="rounded-none shadow-none" products={null}
     >{children}</AomiFrame.Root>
   );

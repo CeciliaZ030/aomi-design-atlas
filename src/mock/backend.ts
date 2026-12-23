@@ -18,6 +18,8 @@ export type Session = {
   title: string | null;
   updatedAt: number;
   archived: boolean;
+  /** Where it was started, for the mark in the sidebar. */
+  origin?: string;
   events: Event[];
   commits: Map<string, CommitView>;
   /** What each transaction of a commit group does once it lands. */
@@ -134,7 +136,7 @@ export class SyntheticBackend {
       return reply({
         sessions: [...this.sessions.values()].filter((s) => s.events.length && !s.archived)
           .sort((a, b) => b.updatedAt - a.updatedAt)
-          .map(({ id, title, updatedAt, archived }) => ({ id, title, updatedAt, archived, origin: "portal" })),
+          .map(({ id, title, updatedAt, archived, origin = "portal" }) => ({ id, title, updatedAt, archived: archived || id.startsWith("registry-"), origin })), // the registry's own demos stay out of the chat list
         nextCursor: null,
       });
     if (path.startsWith("/v1/agent/sessions/")) {

@@ -11,9 +11,9 @@ const vars = (text) => Object.fromEntries([...text.matchAll(/--aomi-([\w-]+):\s*
 const sets = (raw) => { const css = strip(raw); const light = vars(css.slice(css.indexOf(":root,")).split("}")[0]); const dark = vars((css.split(".dark {")[1] ?? "").split("}")[0]); return { light, dark: { ...light, ...dark } }; };
 const roles = (raw) => { const css = strip(raw); return vars(css.slice(css.search(/\.light,\s*\.dark \{/)).split("}")[0]); };
 const git = (path) => execFileSync("git", ["-C", SRC, "show", `${DRAFT}:packages/widget/${path}`], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
-const themeCss = readFileSync(join(VENDOR, "widget/src/themes/default.css"), "utf8");
+const themeCss = readFileSync(join(VENDOR, "packages/widget/src/themes/default.css"), "utf8");
 const sources = {
-  production: [sets(readFileSync(join(VENDOR, "widget/design-tokens.css"), "utf8")), roles(themeCss)],
+  production: [sets(readFileSync(join(VENDOR, "packages/widget/design-tokens.css"), "utf8")), roles(themeCss)],
   draft: [sets(git("design-tokens.css")), roles(git("src/themes/default.css"))],
   v2: [sets(readFileSync(join(ROOT, "tokens/design-tokens.css"), "utf8")), roles(readFileSync(join(ROOT, "overlay/packages/widget/src/themes/default.css"), "utf8"))],
 };

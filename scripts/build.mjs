@@ -15,18 +15,18 @@ const font = (name) => `data:font/woff2;base64,${readFileSync(join(ROOT, name)).
 
 /** Tailwind over the same sources the bundle uses, so no class goes missing. */
 function css(page, variant) {
-  const theme = variant === "production" ? join(VENDOR, "widget/src/themes/default.css") : join(cache, "v2-theme.css");
+  const theme = variant === "production" ? join(VENDOR, "packages/widget/src/themes/default.css") : join(cache, "v2-theme.css");
   if (variant !== "production") {
-    const overlay = join(OVERLAY, "widget/src/themes/default.css");
-    const source = existsSync(overlay) ? overlay : join(VENDOR, "widget/src/themes/default.css");
+    const overlay = join(OVERLAY, "packages/widget/src/themes/default.css");
+    const source = existsSync(overlay) ? overlay : join(VENDOR, "packages/widget/src/themes/default.css");
     writeFileSync(theme, readFileSync(source, "utf8").replace('@import "../../design-tokens.css";', `@import "${join(ROOT, "tokens/design-tokens.css")}";`));
   }
   const input = join(cache, `${page}-${variant}.css`), output = join(cache, `${page}-${variant}.out.css`);
   writeFileSync(input, `@import "tailwindcss" source(none);
 @import "tw-animate-css";
 @import "${theme}";
-@source "${VENDOR}/widget/src/**/*.{ts,tsx}";
-@source "${OVERLAY}/widget/src/**/*.{ts,tsx}";
+@source "${VENDOR}/{packages/widget,apps/build}/src/**/*.{ts,tsx}";
+@source "${OVERLAY}/{packages/widget,apps/build}/src/**/*.{ts,tsx}";
 @source "${ROOT}/src/**/*.{ts,tsx}";
 @import "${ROOT}/src/page.css";
 `);

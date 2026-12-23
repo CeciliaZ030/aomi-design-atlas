@@ -110,7 +110,8 @@ export const Window = ({ title, text, children, footer }: { title: string; text?
 );
 
 /** A whole window drawn smaller, so it can be seen without opening it. */
-export function Reduced({ width, height, children }: { width: number; height: number; children: ReactNode }) {
+export function Reduced({ width, height, still = false, children }: { width: number; height: number; /** An open window: keep its picture and drop its listeners, or it takes Escape and "/" from the page. */ still?: boolean; children: ReactNode }) {
+  const [picture, setPicture] = useState("");
   const ref = useRef<HTMLDivElement>(null);
   const [space, setSpace] = useState(0);
   useEffect(() => {
@@ -118,7 +119,16 @@ export function Reduced({ width, height, children }: { width: number; height: nu
     if (ref.current) watch.observe(ref.current);
     return () => watch.disconnect();
   }, []);
+  useEffect(() => {
+    if (!still || !space || picture) return;
+    const timer = setTimeout(() => {
+      const copy = ref.current!.firstElementChild!.cloneNode(true) as HTMLElement;
+      for (const part of copy.querySelectorAll("[role=dialog],[aria-modal]")) { part.removeAttribute("role"); part.removeAttribute("aria-modal"); }
+      setPicture(copy.innerHTML);
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, [still, space, picture]);
   // Below 768 px production draws the phone page, which already fits.
   const own = matchMedia("(max-width: 767px)").matches ? space : width, scale = space / own || 1;
-  return <div ref={ref} inert className="r-reduced border-aomi-border rounded-card" style={{ height: height * scale }}>{space > 0 && <div style={{ width: own, height, transform: `scale(${scale})` }}>{children}</div>}</div>;
+  return <div ref={ref} inert className="r-reduced border-aomi-border rounded-card" style={{ height: height * scale }}>{space > 0 && (picture ? <div key="picture" className="r-still" style={{ width: own, height, transform: `scale(${scale})` }} dangerouslySetInnerHTML={{ __html: picture }} /> : <div key="live" style={{ width: own, height, transform: `scale(${scale})` }}>{children}</div>)}</div>;
 }

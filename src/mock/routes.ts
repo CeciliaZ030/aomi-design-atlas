@@ -1,6 +1,10 @@
 /** Read-only account, catalog and settings answers for the synthetic user. */
 import { USER_ID, WALLET } from "./backend";
 import { mark } from "./marks";
+import { holdings } from "@/test/holdings";
+import { packageRow } from "@/test/package-fixtures";
+import type { AomiPackage } from "@aomi-labs/client";
+import build from "./build.json";
 type Json = Record<string, unknown>;
 const at = Math.floor(Date.now() / 1000);
 const credits = {
@@ -35,10 +39,23 @@ const connections = [
   { key: "portal", kind: "portal", name: "Aomi", detail: null, telegram: null, agent: null, ask_only: true, wallets: [], last_used_at: at, connected_at: at - 9e6, removable: false },
   { key: "oauth:synthetic", kind: "ai", name: "Desktop assistant", detail: "Aomi MCP", telegram: null, agent: null, ask_only: false, wallets: [], last_used_at: at - 7200, connected_at: at - 6e5, removable: true },
 ];
+/** Sample packages. None has an icon of its own, so each shows the mark drawn from its id. */
+const pack = (package_id: number, name: string, description: string, extra: Partial<AomiPackage> = {}) => packageRow({ package_id, id: `aomi/${name.toLowerCase()}`, display_name: name, description, chains: ["ethereum", "base"], prepares: ["evm"], tags: [], skills: [{ id: name.toLowerCase(), description }], ...extra });
+export const PACKAGES: AomiPackage[] = [
+  pack(1, "Aave", "Lend, borrow and repay on Aave.", { agent_listed: true, reason: "agent_listed" }),
+  pack(2, "Uniswap", "Quote and swap tokens on Uniswap."),
+  pack(3, "Morpho", "Deposit into lending vaults."),
+  pack(4, "Bridge", "Move tokens between networks."),
+  pack(5, "Calendar", "Vote dates, unlocks and other deadlines.", { prepares: [], chains: [], enabled: false, reason: "off_by_default" }),
+  pack(6, "Vault notes", "Explains a vault’s risk before you deposit.", { id: "sample/vault-notes", verified: false, enabled: false, reason: "off_by_default", prepares: [] }),
+  pack(7, "Odds", "Prices and positions in prediction markets.", { id: "sample/odds", chains: ["polygon"], prepares: [], slots: [{ name: "ODDS_KEY", owner: "person", description: "Your own key", required: true, status: "missing" }] }),
+];
+/** Production's own test holdings, answered for the synthetic wallet. */
+const HOLDINGS = { wallets: [{ ...holdings.wallets[0]!, wallet: WALLET, updated_at: at }] };
 export const MODELS = ["claude-opus-4-6", "claude-sonnet-4-6", "gpt-5.4"];
 export function routes(method: string, path: string, _body: Json, query: URLSearchParams): unknown {
   if (path === "/api/public/catalog/models" || path === "/api/thread/models") return MODELS;
-  if (path === "/api/public/catalog/packages") return { packages: [] };
+  if (path === "/api/public/catalog/packages") return { packages: PACKAGES };
   if (path === "/api/public/catalog/agents") return { agents: [] };
   if (path === "/api/thread/catalog") return [];
   if (path === "/api/thread/model") return { success: true, rig: "auto", baml: "synthetic", created: false };
@@ -49,7 +66,12 @@ export function routes(method: string, path: string, _body: Json, query: URLSear
   if (path === "/v1/account/statement") return { entries: Number(query.get("from")) <= at && at < Number(query.get("to")) ? charges : [], next_cursor: null };
   if (path === "/v1/account/connections") return { connections };
   if (path === "/v1/account/agent-wallets") return { pause_all: false, wallets: [] };
-  if (path === "/api/account/packages") return { packages: [], agents: [] };
+  if (path === "/api/account/packages") return { agent: { id: "aomi/main", display_name: "Aomi" }, packages: PACKAGES };
+  const choice = /^\/api\/account\/packages\/(\d+)\/choice$/.exec(path), chosen = choice && PACKAGES.find((row) => row.package_id === Number(choice[1]));
+  if (chosen) return Object.assign(chosen, { enabled: _body.enabled ?? true, choice: _body.enabled ?? null, reason: _body.enabled ? "chosen_on" : "chosen_off" });
+  if (path === "/v1/portfolio") return query.get("revision") ? { unchanged: true, revision: query.get("revision") } : HOLDINGS;
+  if (path === "/v1/portfolio/tokens") return { rows: [], total: 0 };
+  if (path.startsWith("/api/build/")) return (build as Json)[path];
   if (path === "/api/tokens/search") return { results: tokens(query) };
   if (path === "/v1/account/wallets") return { wallets };
   if (path === "/api/account/scheduled-intents") return { scheduled_threads: [] };

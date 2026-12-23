@@ -1,0 +1,660 @@
+import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
+import {
+  createBrowserHistory,
+  type RouterHistory,
+} from "@tanstack/react-router";
+import {
+  fireEvent,
+  render as rtlRender,
+  screen,
+  waitFor,
+} from "@testing-library/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import type { ReactElement } from "react";
+import { truncateAddress } from "./format";
+import { OperateView } from "./operate-view";
+
+const operateFetch = vi.fn();
+const operatePaymentsFetch = vi.fn();
+const searchParams = { current: new URLSearchParams("") };
+let history: RouterHistory;
+
+beforeEach(() => {
+  history = createBrowserHistory();
+});
+afterEach(() => history.destroy());
+
+vi.mock("@tanstack/react-router", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@tanstack/react-router")>()),
+  Link: (await import("@/test/navigation-link")).TestNavigationLink,
+  useLocation: (options: {
+    select: (location: { pathname: string; searchStr: string }) => unknown;
+  }) =>
+    options.select({
+      pathname: "/agents",
+      searchStr: searchParams.current.toString(),
+    }),
+  useRouter: () => ({ preloadRoute: vi.fn(), history }),
+}));
+
+vi.mock("@/components/control-plane/github-session-context", () => ({
+  useGitHubSession: () => ({
+    account: {
+      loading: false,
+      signedIn: true,
+      githubLogin: "gordian",
+      githubAvatarUrl: null,
+      installationId: null,
+    },
+  }),
+}));
+
+vi.mock("./client", () => ({
+  operateFetch: (...args: unknown[]) => operateFetch(...args),
+  operatePaymentsFetch: (...args: unknown[]) => operatePaymentsFetch(...args),
+}));
+
+function render(ui: ReactElement) {
+  const client = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  });
+  return rtlRender(
+    <QueryClientProvider client={client}>{ui}</QueryClientProvider>,
+  );
+}
+
+describe("truncateAddress", () => {
+  it("shortens long hex addresses and leaves short values alone", () => {
+    expect(truncateAddress("0x1234567890abcdef1234567890abcdef12345678")).toBe(
+      "0x1234…5678",
+    );
+    expect(truncateAddress("0xabc")).toBe("0xabc");
+    expect(truncateAddress("")).toBe("");
+    expect(truncateAddress(null)).toBe("");
+  });
+});
+
+describe("OperateView transactions", () => {
+  beforeEach(() => {
+    operateFetch.mockReset();
+    operatePaymentsFetch.mockReset();
+    operatePaymentsFetch.mockResolvedValue({ payments: null });
+    searchParams.current = new URLSearchParams("");
+  });
+
+  it("renders denser columns from wire fields and truncates addresses", async () => {
+    operateFetch.mockResolvedValue({
+      projects: [],
+      transactions: [
+        {
+          id: "1",
+          agent: "demo",
+          status: "confirmed",
+          chainId: 8453,
+          fromAddress: "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          toAddress: "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          value: "1000000000000000000",
+          description: "Swap USDC",
+          txHash:
+            "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          createdAt: 1_700_000_000,
+        },
+      ],
+      nextCursor: null,
+    });
+
+    render(<OperateView kind="transactions" />);
+
+    await waitFor(() => {
+      expect(screen.getAllByText("demo").length).toBeGreaterThan(0);
+    });
+
+    expect(screen.getByText("From")).toBeInTheDocument();
+    expect(screen.getByText("Value")).toBeInTheDocument();
+    expect(screen.getByText("Description")).toBeInTheDocument();
+    expect(screen.getByText("0xaaaa…aaaa")).toBeInTheDocument();
+    expect(screen.getByText("0xbbbb…bbbb")).toBeInTheDocument();
+    expect(screen.getByText("0xcccc…cccc")).toBeInTheDocument();
+    expect(screen.getByText("1000000000000000000")).toBeInTheDocument();
+    expect(screen.getByText("Swap USDC")).toBeInTheDocument();
+  });
+
+  it("shows a clearer empty state when there are no transactions", async () => {
+    operateFetch.mockResolvedValue({
+      projects: [],
+      transactions: [],
+      nextCursor: null,
+    });
+
+    render(<OperateView kind="transactions" />);
+
+    await waitFor(() => {
+      expect(screen.getByText(/no transactions yet/i)).toBeInTheDocument();
+    });
+    expect(screen.getByRole("link", { name: /open agents/i })).toHaveAttribute(
+      "href",
+      "/agents",
+    );
+  });
+
+  it("renders 24h trend tiles and error split when the manager emits them", async () => {
+    operatePaymentsFetch.mockResolvedValue({
+      payments: {
+        available: true,
+        summary: {
+          pricedCalls: 1,
+          accruedUsd: 1,
+          settledUsd: 0,
+          outstandingUsd: 1,
+        },
+        resources: [],
+      },
+    });
+    operateFetch.mockResolvedValue({
+      projects: [],
+      monitoring: { status: "ok", windowSeconds: 900 },
+      agents: [
+        {
+          agentId: 77,
+          agent: "goal-digger",
+          status: "healthy",
+          releaseTag: "agents-1-r0123abcdef-goal-digger-bbbbbbbbbbbb",
+          sdkVersion: "3.0.2",
+          metrics: {
+            available: true,
+            chats24h: 47,
+            toolCalls24h: 130,
+            transactions24h: 12,
+            chatsHourly: [0, 3, 5],
+            errorRate: 0.025,
+            toolErrorRate: 0.12,
+            txErrorRate: 0,
+            p95LatencyMs: 1234,
+            inflightRequests: 3,
+            coldStartMs: 1250,
+          },
+        },
+      ],
+      dashboardLinks: [],
+      payments: {
+        available: true,
+        summary: {
+          pricedCalls: 1,
+          accruedUsd: 1,
+          settledUsd: 0,
+          outstandingUsd: 1,
+        },
+        resources: [],
+      },
+    });
+
+    render(<OperateView kind="observability" />);
+
+    await waitFor(() => {
+      expect(screen.getByText("goal-digger")).toBeInTheDocument();
+    });
+
+    // Counts lead; the requests/min tile is replaced by the trend row.
+    expect(screen.getByText("Chats 24h")).toBeInTheDocument();
+    expect(screen.getByText("47")).toBeInTheDocument();
+    expect(screen.getByText("130")).toBeInTheDocument();
+    expect(screen.getByText("Tx 24h")).toBeInTheDocument();
+    expect(screen.queryByText("Requests/min")).not.toBeInTheDocument();
+    // Three failure domains, separately.
+    expect(screen.getByText("Chat errors")).toBeInTheDocument();
+    expect(screen.getByText("2.5%")).toBeInTheDocument();
+    expect(screen.getByText("Tool errors")).toBeInTheDocument();
+    expect(screen.getByText("12.0%")).toBeInTheDocument();
+    expect(screen.getByText("Tx failures")).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Payment health" })).toBeInTheDocument();
+    expect(screen.getByText("24h activity")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "About Payment health" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Outstanding").nextElementSibling).toHaveClass(
+      "text-aomi-warning",
+    );
+    // Lifecycle footer.
+    expect(
+      screen.getByText(/SDK 3\.0\.2 · cold start 1250 ms/),
+    ).toBeInTheDocument();
+  });
+
+  it("links an owned agent card to its live detail by stable ids", async () => {
+    operateFetch.mockResolvedValue({
+      projects: [],
+      monitoring: { status: "unconfigured", windowSeconds: 300 },
+      agents: [
+        {
+          agentId: 2_937_099,
+          agent: "playground-example",
+          slug: "alice/playground-example",
+          projectId: null,
+          status: "healthy",
+          metrics: { chats24h: 47 },
+        },
+      ],
+      dashboardLinks: [],
+    });
+
+    render(<OperateView kind="observability" />);
+
+    expect(
+      await screen.findByRole("link", {
+        name: "Open playground-example observability details",
+      }),
+    ).toHaveAttribute("href", "/operate/observability/2937099");
+    // A builder without projects gets no project picker.
+    expect(screen.queryByText("Repository")).not.toBeInTheDocument();
+  });
+
+  it("falls back to the legacy live tiles when trend data is absent", async () => {
+    operateFetch.mockResolvedValue({
+      projects: [],
+      monitoring: { status: "ok", windowSeconds: 300 },
+      agents: [
+        {
+          agentId: 78,
+          agent: "playground-example",
+          status: "healthy",
+          metrics: {
+            available: true,
+            requestsPerMinute: 42,
+            errorRate: 0.025,
+            p95LatencyMs: 1234,
+            inflightRequests: 3,
+          },
+        },
+      ],
+      dashboardLinks: [],
+    });
+
+    render(<OperateView kind="observability" />);
+
+    await waitFor(() => {
+      expect(screen.getByText("playground-example")).toBeInTheDocument();
+    });
+    expect(screen.getByText("Requests/min")).toBeInTheDocument();
+    expect(screen.getByText("Error rate")).toBeInTheDocument();
+    expect(screen.queryByText("Chats 24h")).not.toBeInTheDocument();
+    expect(screen.queryByText("Tool errors")).not.toBeInTheDocument();
+  });
+
+  it("expands a tx row into the receipt detail with SVM vocabulary", async () => {
+    operateFetch.mockResolvedValue({
+      projects: [],
+      transactions: [
+        {
+          id: "tx-svm",
+          agent: "goal-digger",
+          status: "failed",
+          family: "svm",
+          chainName: "Solana",
+          chainId: 0,
+          fromAddress: "7fUAJdStEuGbc3sM84cKRL6yYaaSstyLSU4ve5oovLS7",
+          toAddress: "675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8",
+          toLabel: "Raydium AMM v4",
+          value: "4.0 SOL",
+          description: "Swap 4 SOL to BONK",
+          txHash: "4kNwPz2eXcRv9qLtB1sJdYgFmA7oHiU3TnKehM6ybWaGr8CQ",
+          slot: "289,432,881",
+          txFee: "0.000012 SOL",
+          computeUnits: "41,022",
+          computeLimit: "200,000",
+          revertReason:
+            "custom program error 0x1771 — SlippageToleranceExceeded",
+          createdAt: 1_700_000_000,
+        },
+      ],
+      nextCursor: null,
+    });
+
+    render(<OperateView kind="transactions" />);
+    await waitFor(() => {
+      expect(screen.getByText("Solana")).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByText("Swap 4 SOL to BONK"));
+    expect(screen.getByText("Signature")).toBeInTheDocument();
+    expect(screen.getByText("Slot")).toBeInTheDocument();
+    expect(screen.getByText("Program")).toBeInTheDocument();
+    expect(screen.getByText(/SlippageToleranceExceeded/)).toBeInTheDocument();
+    expect(screen.getByText(/41,022 CU of 200,000/)).toBeInTheDocument();
+    // Privacy ruling: intents never render.
+    expect(screen.getByText("hidden · user privacy")).toBeInTheDocument();
+  });
+
+  it("renders invocation log records dense and expands args/result", async () => {
+    operateFetch.mockResolvedValue({
+      projects: [],
+      logs: [
+        {
+          id: "log-1",
+          occurredAt: 1_700_000_000,
+          eventType: "tool_invocation",
+          agent: "goal-digger",
+          summary: "SOL → USDC 2.5 · out 412.34",
+          kind: "invocation",
+          status: "ok",
+          tool: "swap_quote",
+          durationMs: 1840,
+          threadId: "thread_af92c1",
+          args: '{ "token_in": "SOL" }',
+          result: '{ "amount_out": "412.34" }',
+        },
+        {
+          id: "log-2",
+          occurredAt: 1_699_990_000,
+          eventType: "deployment",
+          agent: "goal-digger",
+          summary: "Activated release r1dac12ad71",
+        },
+      ],
+      nextCursor: null,
+    });
+
+    render(<OperateView kind="logs" />);
+    await waitFor(() => {
+      // Appears in both the tool filter and the record line.
+      expect(screen.getAllByText("swap_quote").length).toBeGreaterThan(0);
+    });
+    expect(screen.getByText("1840ms")).toBeInTheDocument();
+    expect(
+      screen.getByText("Activated release r1dac12ad71"),
+    ).toBeInTheDocument();
+    // Expand the invocation record.
+    fireEvent.click(screen.getByText("SOL → USDC 2.5 · out 412.34"));
+    expect(screen.getByText(/token_in/)).toBeInTheDocument();
+    expect(screen.getByText(/amount_out/)).toBeInTheDocument();
+  });
+
+  it("searches log records and scrolls them inside the frame", async () => {
+    operateFetch.mockResolvedValue({
+      projects: [],
+      logs: [
+        { id: "a", occurredAt: 1_700_000_000, eventType: "tool_invocation", agent: "goal-digger", summary: "quote ok", kind: "invocation", status: "ok", tool: "swap_quote" },
+        { id: "b", occurredAt: 1_699_999_000, eventType: "usage", agent: "goal-digger", summary: "Usage openai/gpt-5-nano" },
+      ],
+      nextCursor: null,
+    });
+    render(<OperateView kind="logs" />);
+    const records = await screen.findByRole("region", { name: "Log records" });
+    expect(records.className).toMatch(/max-h-\[min\(44rem,70dvh\)\]/);
+    expect(records.className).toMatch(/overflow-y-auto/);
+    fireEvent.change(screen.getByRole("textbox", { name: "Search logs" }), {
+      target: { value: "gpt-5" },
+    });
+    expect(screen.getByText("Usage openai/gpt-5-nano")).toBeInTheDocument();
+    expect(screen.queryByText("quote ok")).not.toBeInTheDocument();
+    fireEvent.change(screen.getByRole("textbox", { name: "Search logs" }), {
+      target: { value: "nothing" },
+    });
+    expect(screen.getByText("No loaded records match these filters.")).toBeInTheDocument();
+    expect(screen.getByText("User messages and intents are never shown.")).toBeInTheDocument();
+  });
+
+  it("leaves out transaction columns that no row fills, and reads dates as en-GB", async () => {
+    operateFetch.mockResolvedValue({
+      projects: [],
+      transactions: [
+        { id: "1", agent: "demo", status: "confirmed", chainId: 8453, fromAddress: "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", toAddress: null, value: null, description: null, txHash: "0xcc", createdAt: 1_700_000_000 },
+      ],
+      nextCursor: null,
+    });
+    render(<OperateView kind="transactions" />);
+    await screen.findByText("Confirmed");
+    const headers = screen.getAllByRole("columnheader").map((th) => th.textContent);
+    expect(headers).toEqual(["", "Time", "Agent", "Status", "Chain", "From", "Hash"]);
+    expect(screen.getByText(/14 Nov 2023, \d\d:\d\d:\d\d/)).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Transactions list" }).className).toMatch(/overflow-y-auto/);
+  });
+
+  it("shows the builder model key on funded usage logs", async () => {
+    operateFetch.mockResolvedValue({
+      projects: [],
+      logs: [
+        {
+          id: "usage-1",
+          occurredAt: 1_700_000_000,
+          eventType: "usage",
+          agent: "goal-digger",
+          summary: "Usage openai/gpt-5-nano",
+          modelKey: {
+            id: 7,
+            label: "test-1",
+            prefix: "sk-proj",
+          },
+        },
+      ],
+      nextCursor: null,
+    });
+
+    render(<OperateView kind="logs" />);
+
+    expect(await screen.findByText("test-1 · sk-proj…")).toBeInTheDocument();
+    expect(screen.getByText("Usage openai/gpt-5-nano")).toBeInTheDocument();
+  });
+
+
+  it("renders partner settlement receipts as transaction records", async () => {
+    operateFetch.mockResolvedValue({
+      projects: [],
+      transactions: [
+        {
+          id: "partner-payout:settle:proof",
+          kind: "partner_payout",
+          agent: "somm-agent",
+          status: "confirmed",
+          family: "evm",
+          chainName: "Base Sepolia",
+          chainId: 84532,
+          fromAddress: "",
+          toAddress: "0x5D907BEa404e6F821d467314a9cA07663CF64c9B",
+          value: "1 USDC",
+          valueUsd: "$1.00",
+          description: "Partner settlement via Coinbase",
+          method: "Coinbase x402",
+          transfers: [],
+          txHash:
+            "0x55e510bb72adb05979adc8afad8c70fa7ca3d0c2cb5dca9432bf82e46ff1df74",
+          createdAt: 1_700_000_001,
+          payment: {
+            credits: 100,
+            recipient: "0x5D907BEa404e6F821d467314a9cA07663CF64c9B",
+            scope: "recipient_bucket",
+          },
+        },
+      ],
+      nextCursor: null,
+    });
+
+    render(<OperateView kind="transactions" />);
+
+    expect(await screen.findByLabelText("Partner payout")).toHaveTextContent(
+      "Payout",
+    );
+    expect(
+      screen.queryByRole("columnheader", { name: "Kind" }),
+    ).not.toBeInTheDocument();
+    expect(screen.getByRole("table")).toHaveClass(
+      "w-full",
+      "min-w-[1180px]",
+      "table-fixed",
+    );
+    fireEvent.click(screen.getByText("Partner settlement via Coinbase"));
+    expect(screen.getByText("Partner payment context")).toBeInTheDocument();
+    expect(screen.getByText("Payer")).toBeInTheDocument();
+    expect(screen.getByText("not recorded")).toBeInTheDocument();
+    expect(screen.getByText("Settlement amount")).toBeInTheDocument();
+    expect(screen.getByText("Coinbase x402")).toBeInTheDocument();
+    expect(screen.queryByText("ERC-20 transfers")).not.toBeInTheDocument();
+    expect(screen.getByText(/recipient bucket/i)).toBeInTheDocument();
+  });
+
+  it("filters and expands partner payment ledger records in logs", async () => {
+    operateFetch.mockResolvedValue({
+      projects: [],
+      logs: [
+        {
+          id: "usage:fee",
+          occurredAt: 1_700_000_000,
+          eventType: "usage",
+          agent: "somm-agent",
+          summary: "Partner fee accrued · 100.00 credits",
+          details: {
+            source: "partner_fee",
+            credits_used: 100,
+            recipient: "0x5D907BEa404e6F821d467314a9cA07663CF64c9B",
+            billing: {
+              items: [
+                {
+                  tool: "get_idle_assets",
+                  credits: 100,
+                  beneficiary: "banana_evm",
+                  beneficiary_address:
+                    "0x5D907BEa404e6F821d467314a9cA07663CF64c9B",
+                },
+              ],
+            },
+          },
+        },
+        {
+          id: "ordinary",
+          occurredAt: 1_699_999_999,
+          eventType: "deployment",
+          agent: "somm-agent",
+          summary: "Deployment activated",
+          details: {},
+        },
+      ],
+      nextCursor: null,
+    });
+
+    render(<OperateView kind="logs" />);
+    expect(
+      await screen.findByRole("button", { name: "Errors only" }),
+    ).toBeInTheDocument();
+    fireEvent.click(
+      screen.getByRole("button", { name: "Partner payments only" }),
+    );
+
+    expect(
+      screen.getByText("Partner fee accrued · 100.00 credits"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Clear filters" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("Deployment activated")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByText("Partner fee accrued · 100.00 credits"));
+    expect(
+      screen.getByText(/awaiting recipient-bucket settlement/i),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Priced calls")).toBeInTheDocument();
+    expect(screen.getByText("get_idle_assets")).toBeInTheDocument();
+    expect(
+      screen.getByText("100.00 credits", { selector: "span" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/beneficiary_address/)).not.toBeInTheDocument();
+    expect(screen.queryByText("banana_evm")).not.toBeInTheDocument();
+  });
+
+
+  it("honors ?project= when loading operate data", async () => {
+    searchParams.current = new URLSearchParams("project=42");
+    operateFetch.mockResolvedValue({
+      projects: [
+        { project: { id: 42, repositoryLink: "a/b" } },
+      ],
+      logs: [],
+    });
+
+    render(<OperateView kind="logs" />);
+
+    await waitFor(() => {
+      expect(operateFetch).toHaveBeenCalledWith("logs", {
+        projectId: 42,
+      });
+    });
+    expect(await screen.findByText("Repository")).toBeInTheDocument();
+    expect(screen.getByText("a/b")).toBeInTheDocument();
+  });
+
+  it("shows a project-less agent's logs and transactions beside project rows", async () => {
+    operateFetch.mockResolvedValue({
+      projects: [
+        { project: { id: 42, repositoryLink: "a/b" } },
+      ],
+      logs: [
+        {
+          occurredAt: 1_784_500_000,
+          eventType: "usage",
+          id: "log-solo",
+          agent: "solo",
+          agentId: 78,
+          summary: "Usage openai/gpt-5-nano",
+          details: {},
+          projectId: null,
+        },
+      ],
+    });
+
+    render(<OperateView kind="logs" />);
+
+    expect(await screen.findByText("Usage openai/gpt-5-nano")).toBeInTheDocument();
+  });
+
+  it("reuses fresh operate data when returning to a tab", async () => {
+    operateFetch.mockResolvedValue({
+      projects: [],
+      transactions: [],
+      nextCursor: null,
+    });
+    const client = new QueryClient({
+      defaultOptions: { queries: { retry: false } },
+    });
+    const first = rtlRender(
+      <QueryClientProvider client={client}>
+        <OperateView kind="transactions" />
+      </QueryClientProvider>,
+    );
+
+    await screen.findByText(/no transactions yet/i);
+    first.unmount();
+    rtlRender(
+      <QueryClientProvider client={client}>
+        <OperateView kind="transactions" />
+      </QueryClientProvider>,
+    );
+
+    await screen.findByText(/no transactions yet/i);
+    expect(operateFetch).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("OperateView failure and empty states", () => {
+  beforeEach(() => {
+    operateFetch.mockReset();
+    searchParams.current = new URLSearchParams("");
+  });
+
+  it("shows the normal empty state when the account has no transactions", async () => {
+    operateFetch.mockResolvedValue({ projects: [], transactions: [] });
+
+    render(<OperateView kind="transactions" />);
+
+    expect(await screen.findByText(/No transactions yet/)).toBeTruthy();
+  });
+
+  // A total backend outage now surfaces as a BFF error, not an empty page
+  // with a warning banner (and never as example data).
+  it("shows the error state when the Build server reports the reads unavailable", async () => {
+    operateFetch.mockRejectedValue(
+      new Error("Operate reads are temporarily unavailable — retry shortly."),
+    );
+
+    render(<OperateView kind="transactions" />);
+
+    expect(await screen.findByText(/temporarily unavailable/)).toBeTruthy();
+    expect(screen.queryByText(/No transactions yet/)).toBeNull();
+  });
+});

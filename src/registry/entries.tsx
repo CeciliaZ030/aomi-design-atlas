@@ -66,6 +66,7 @@ import { backend, Runtime } from "../mock/product";
 import { review, stage, USDC, type Finding } from "../mock/story";
 import { MODELS } from "../mock/routes";
 import { useSyntheticWallet } from "../mock/wallet";
+import { around, builder, icons } from "./surfaces";
 import { Ask, Card, Label, Named, OpenMenu, Pair, Reduced, Replay, Row, Stack, Turn, Window } from "./kit";
 
 /** mirror: production as it is. extended: a production component Atlas v2 changes. proposed: new. */
@@ -506,12 +507,15 @@ const signals: Entry[] = [
 ];
 
 export const GROUPS: Group[] = [
+  { id: "icons", title: "Icons and marks", intro: "Icons name a place or an action, and mean the same thing everywhere. Marks name someone’s agent or package, and no two in a list look alike.", entries: icons },
   { id: "ask", title: "Ask you", intro: "Aomi stops and asks when it can’t continue without a choice. The question takes the place of the message box, and the answer stays in the chat. One component covers every shape below: it picks the control from the field.", entries: ask },
   { id: "sign", title: "Review and sign", intro: "The runtime draws these from the transaction itself. The model can’t write, skip or restyle them, so what you read is what you sign.", entries: signing },
   { id: "answers", title: "Answers", intro: "What Aomi can put inside a reply. It names the data and these components draw it, so a figure in a chart is always the figure the tool returned.", entries: answers },
   { id: "menus", title: "Menus", intro: "Everything that opens over the page. They share one panel: a single outline, inset rows, a check on the choice and gray only under the pointer.", entries: menus },
   { id: "controls", title: "Buttons and controls", intro: "The parts you press and type into. The more often you touch something, the less color it gets.", entries: controls },
   { id: "cards", title: "Rows and cards", intro: "One card recipe: a single outline, 16 px corners, a hairline between rows. The most important thing is the largest, and color is only for state.", entries: cards },
+  { id: "around", title: "Around the chat", intro: "What sits beside the conversation: your chats, what you own and what Aomi can use.", entries: around },
+  { id: "build", title: "Build", intro: "Where people make agents and packages. It runs on the same tokens and rows as Chat. These are Build’s own pages with sample data, not drawings of them.", entries: builder },
   { id: "windows", title: "Windows", intro: "What takes over the page for a moment. Each one gives focus back to whatever opened it.", entries: windows },
   { id: "signals", title: "Signals", intro: "The brand’s six forms, reduced to small marks for state.", entries: signals },
 ];

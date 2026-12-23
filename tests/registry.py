@@ -2,10 +2,14 @@
 import json
 from common import ROOT, axe, expect, fits, opened, painted, run, shot
 
+ASKS = ("option-list", "checklist", "amount", "split", "written-answer", "steps")
+
 def warm(page):
-    """Bring every live chat near the screen and wait until its question has mounted."""
-    for demo in page.locator(".r-demo.is-tall").all():
-        demo.scroll_into_view_if_needed(); expect(demo.locator(".r-frame").get_by_role("button", name="Skip", exact=False).first).to_be_visible(timeout=20000)
+    """Bring every live demo near the screen and wait until it, and every question, has mounted."""
+    for demo in page.locator("article:has(.r-demo.is-tall)").all():
+        demo.scroll_into_view_if_needed()
+        part = demo.locator(".r-frame").get_by_role("button", name="Skip", exact=False) if demo.get_attribute("id") in ASKS else demo.locator(".r-demo button:visible, .r-demo p:visible")
+        expect(part.first).to_be_visible(timeout=20000)
     page.wait_for_timeout(1200); page.evaluate("scrollTo(0,0)")
 
 def every_entry():
@@ -13,10 +17,10 @@ def every_entry():
         with opened("registry.html", query) as page:
             warm(page)
             assert not page.get_by_text("This demo stopped").count(), query
-            bare = page.evaluate("[...document.querySelectorAll('article')].filter(a => a.querySelector('.r-demo').innerText.trim().length < 4 && !a.querySelector('.r-demo svg, .r-demo input, .r-demo button') || a.querySelectorAll('.r-notes > ul > li').length < 2).map(a => a.id)")
+            bare = page.evaluate("[...document.querySelectorAll('article.r-entry')].filter(a => a.querySelector('.r-demo').innerText.trim().length < 4 && !a.querySelector('.r-demo svg, .r-demo input, .r-demo button') || a.querySelectorAll('.r-notes > ul > li').length < 2).map(a => a.id)")
             assert not bare, bare
             names = page.locator(".r-list a").all_inner_texts()
-            assert len(names) == page.locator("article").count() + 4, len(names)
+            assert len(names) == page.locator("article.r-entry").count() + 4, len(names)
             assert page.evaluate("[...document.querySelectorAll('.r-list a')].every(a => document.querySelector(a.getAttribute('href')))")
 
 def variables_exist():
@@ -76,7 +80,7 @@ def menus_open():
 def controls():
     with opened("registry.html", "?theme=light", accept_downloads=True) as page:
         find = page.get_by_label("Find a component", exact=True).last
-        find.fill("veil"); page.wait_for_timeout(300); assert 1 <= page.locator("article").count() <= 5
+        find.fill("veil"); page.wait_for_timeout(300); assert 1 <= page.locator("article.r-entry").count() <= 5
         find.fill("nothing like this"); expect(page.get_by_text("Nothing here matches")).to_be_visible(); find.fill("")
         page.locator(".r-list").get_by_role("link", name="Table", exact=True).click(); page.wait_for_timeout(600)
         expect(page.locator(".r-list [aria-current]")).to_have_text("Table")
@@ -122,10 +126,39 @@ def marks_move():
             moving = page.evaluate(count)
             assert len(moving) == 6 and (not any(moving) if reduced else all(moving)), (reduced, moving)
 
+def marks_differ():
+    """No two sample agents or packages draw the same mark, at either size, and a mark never changes."""
+    drawn = []
+    for _ in range(2):
+        with opened("registry.html", "?theme=light") as page:
+            page.locator("#marks").scroll_into_view_if_needed()
+            drawn.append(page.evaluate("[...document.querySelectorAll('#marks [data-identity]')].map((e) => [e.dataset.identity + e.offsetWidth, e.innerHTML])"))
+    assert drawn[0] == drawn[1] and len(drawn[0]) >= 16, len(drawn[0])
+    big = [svg for size, svg in drawn[0] if not size.endswith("16")]
+    assert len(set(big)) >= 16, f"{len(set(big))} different marks of {len(big)}"
+
+def surfaces_open():
+    """The position sheet and Build's palette open from their buttons, close on Escape and give focus back."""
+    with opened("registry.html", "?theme=light") as page:
+        page.wait_for_timeout(2500)
+        shown = page.get_by_role("dialog").count()  # the settings window is always open in its preview
+        for area in ("#position-sheet", "#palette"):
+            opener = page.locator(area).locator(".r-demo button").first; opener.scroll_into_view_if_needed(); opener.click()
+            expect(page.get_by_role("dialog")).to_have_count(shown + 1); page.wait_for_timeout(500)
+            page.keyboard.press("Escape"); expect(page.get_by_role("dialog")).to_have_count(shown); page.wait_for_timeout(500)
+            assert opener.evaluate("el => el === document.activeElement"), f"focus lost after {area}"
+
+def pages_filled():
+    """The Portfolio, Library and Build demos show their sample data, not an empty or failed page."""
+    with opened("registry.html", "?theme=light") as page:
+        warm(page)
+        for area, text in (("#portfolio", "Net worth"), ("#portfolio", "Positions"), ("#library", "Library"), ("#build-frame", "Releases"), ("#build-agents", "Agents")):
+            expect(page.locator(f"{area} .r-demo").get_by_text(text).first).to_be_visible()
+
 def axe_in(theme, production=False):
     with opened("registry.html", f"?theme={theme}", reduced_motion="reduce") as page:
         warm(page); found = axe(page, skip=("aria-allowed-attr",)); assert not found, found
 def accessibility_light(): axe_in("light")
 def accessibility_dark(): axe_in("dark")
 
-run([every_entry, variables_exist, entries_match_source, dialogs_return_focus, review_works, questions_answer, menus_open, controls, widths, theme_wins, labels_whole, marks_move, accessibility_light, accessibility_dark])
+run([every_entry, variables_exist, entries_match_source, dialogs_return_focus, review_works, questions_answer, menus_open, controls, widths, theme_wins, labels_whole, marks_move, marks_differ, surfaces_open, pages_filled, accessibility_light, accessibility_dark])

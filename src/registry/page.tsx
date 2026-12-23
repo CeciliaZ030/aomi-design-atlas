@@ -19,7 +19,7 @@ const KIND: Record<Kind, string> = { mirror: "Production’s component", extende
 type FileRow = (typeof inventory.files)[number];
 const files = new Map<string, FileRow>([...inventory.files, ...(inventory.added as unknown as FileRow[])].map((row) => [row.path, row]));
 const SHORT = inventory.commit.slice(0, 8);
-const sourceUrl = (path: string) => `https://github.com/${inventory.repository}/blob/${inventory.commit}/${inventory.root}/${path}`;
+const sourceUrl = (path: string) => `https://github.com/${inventory.repository}/blob/${inventory.commit}/${path.startsWith("apps/") ? path : `${inventory.root}/${path}`}`;
 
 class Guard extends Component<{ children: ReactNode }, { error?: string }> {
   state: { error?: string } = {};
@@ -35,7 +35,7 @@ function Lazy({ height, children }: { height: number; children: ReactNode }) {
     if (ref.current) watch.observe(ref.current);
     return () => watch.disconnect();
   }, []);
-  return <div ref={ref} style={{ height }}>{near ? children : null}</div>;
+  return <div ref={ref} style={{ minHeight: height }}>{near ? children : null}</div>;
 }
 
 
