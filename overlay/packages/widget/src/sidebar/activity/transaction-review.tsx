@@ -261,8 +261,9 @@ export function TransactionReview({
       data-testid={testIds.txReview}
       data-action-id={review.id}
       aria-label="Wallet impact"
-      className="@container/review text-aomi-fg animate-in fade-in-0 slide-in-from-top-2 duration-slow mt-3 min-w-0 motion-reduce:animate-none"
+      className="@container/review text-aomi-fg border-aomi-border bg-aomi-raised rounded-card animate-in fade-in-0 slide-in-from-top-2 duration-slow mt-3 min-w-0 overflow-hidden border motion-reduce:animate-none"
     >
+      <div className="px-3.5 pb-3.5 pt-3">
       {warnings.length > 0 && (
         <div className="border-aomi-warning-line bg-aomi-warning-tint text-aomi-warning-ink rounded-card type-meta mb-3 border p-3">
           {warnings.map((warning, index) => (
@@ -359,10 +360,13 @@ export function TransactionReview({
           </pre>
         </details>
       )}
+      </div>
+      {/* The action bar: what is true now, then the one decision. */}
+      <div className="border-aomi-border bg-aomi-well border-t p-3.5">
       {status && (
         <p
           role={statusIsError ? "alert" : "status"}
-          className="type-meta text-aomi-muted mt-3"
+          className="type-meta text-aomi-fg mb-3"
         >
           {status}
           {statusAction ? (
@@ -391,15 +395,15 @@ export function TransactionReview({
         </p>
       )}
       {note && !failed ? (
-        <p className="type-meta text-aomi-muted mt-3">{note}</p>
+        <p className="type-meta text-aomi-muted mb-3">{note}</p>
       ) : null}
       <footer
         className={
           failed || approveHidden
-            ? "mt-3"
+            ? undefined
             : split
-              ? "mt-3 grid grid-cols-[auto_minmax(0,1fr)] gap-2"
-              : "mt-3 grid grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] gap-2"
+              ? "grid grid-cols-[auto_minmax(0,1fr)] gap-2"
+              : "grid grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] gap-2"
         }
       >
         <AomiButton
@@ -491,6 +495,7 @@ export function TransactionReview({
             </AomiButton>
           ))}
       </footer>
+      </div>
     </section>
   );
 }

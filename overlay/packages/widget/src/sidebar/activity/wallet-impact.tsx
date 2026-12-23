@@ -432,7 +432,9 @@ function ChangeRow({
       </div>
       <p
         className={cn(
-          "type-control type-figure max-w-[60%] truncate text-right font-medium whitespace-nowrap",
+          "type-figure max-w-[60%] truncate text-right font-medium whitespace-nowrap",
+          // What leaves and arrives is the largest thing on the card.
+          "type-section-page",
           TONE[tone],
         )}
         aria-label={valueLabel}
@@ -647,7 +649,7 @@ function MessageEffect({
         data-kind={row.kind}
         className="flex min-w-0 items-center gap-3 py-3"
       >
-        <AssetMark />
+        <AssetMark symbol={tokenOf(tokens, row.token)?.symbol} />
         <div className="min-w-0 flex-1">
           <p className="type-meta text-aomi-muted truncate">
             {incoming
@@ -659,7 +661,7 @@ function MessageEffect({
         </div>
         <p
           className={cn(
-            "type-control type-figure max-w-[60%] truncate text-right font-medium whitespace-nowrap",
+            "type-section-page type-figure max-w-[65%] truncate text-right font-medium whitespace-nowrap",
             incoming ? "text-aomi-success" : "text-aomi-danger",
           )}
           title={groupedExact(exact)}

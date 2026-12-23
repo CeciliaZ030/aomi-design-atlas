@@ -183,7 +183,7 @@
     "disabled"
    ],
    "sha256": "90addd3db8af46b7",
-   "status": "bundled",
+   "status": "shown",
    "changed": false,
    "components": [
     {
@@ -3126,8 +3126,18 @@
     "hover"
    ],
    "sha256": "f7be5ad7de5fca47",
-   "status": "bundled",
-   "changed": false,
+   "status": "shown",
+   "changed": true,
+   "v2Roles": [
+    "border-aomi-border",
+    "divide-aomi-border",
+    "rounded-chip",
+    "text-aomi-fg",
+    "text-aomi-muted"
+   ],
+   "v2Type": [
+    "type-meta"
+   ],
    "components": [
     {
      "name": "PaymentsTable",
@@ -3921,7 +3931,7 @@
     "motion-reduce"
    ],
    "sha256": "3b63f358f4346b0d",
-   "status": "bundled",
+   "status": "shown",
    "changed": false,
    "components": [
     {
@@ -9093,7 +9103,7 @@
     "motion-reduce"
    ],
    "sha256": "594a761b53202bcf",
-   "status": "bundled",
+   "status": "shown",
    "changed": false,
    "components": [
     {
@@ -9492,7 +9502,8 @@
     "type-eyebrow",
     "type-figure",
     "type-label",
-    "type-meta"
+    "type-meta",
+    "type-section-page"
    ],
    "components": [
     {
@@ -11820,7 +11831,18 @@
    ],
    "sha256": "0da60e62d9edf0b9",
    "status": "shown",
-   "changed": false,
+   "changed": true,
+   "v2Roles": [
+    "bg-aomi-fill-hover",
+    "bg-aomi-surface-2",
+    "border-aomi-border",
+    "text-aomi-fg",
+    "text-aomi-muted"
+   ],
+   "v2Type": [
+    "type-label",
+    "type-meta"
+   ],
    "components": [
     {
      "name": "EntityOptions",
@@ -12620,7 +12642,7 @@
     "disabled"
    ],
    "sha256": "a51b9c0ed3d64d90",
-   "status": "bundled",
+   "status": "shown",
    "changed": false,
    "components": [
     {
@@ -12903,19 +12925,7 @@
    ],
    "sha256": "139e92916cc3b9f5",
    "status": "shown",
-   "changed": true,
-   "v2Roles": [
-    "bg-aomi-fill-hover",
-    "bg-aomi-segment",
-    "bg-aomi-surface-2",
-    "rounded-pill",
-    "text-aomi-fg",
-    "text-aomi-muted",
-    "text-aomi-on-segment"
-   ],
-   "v2Type": [
-    "type-control"
-   ],
+   "changed": false,
    "components": [
     {
      "name": "Segmented",
@@ -13867,6 +13877,7 @@
    "status": "shown",
    "changed": true,
    "v2Roles": [
+    "border-aomi-danger",
     "ring-aomi-ring",
     "rounded-control",
     "shadow-lift",

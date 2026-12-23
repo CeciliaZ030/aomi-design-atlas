@@ -1,5 +1,5 @@
 diff --git a/packages/widget/design-tokens.css b/packages/widget/design-tokens.css
-index d533879..20d4907 100644
+index d533879..0411723 100644
 --- a/packages/widget/design-tokens.css
 +++ b/packages/widget/design-tokens.css
 @@ -1,4 +1,10 @@
@@ -134,7 +134,7 @@ index d533879..20d4907 100644
 +  --aomi-ink: #f6eadf;
 +  --aomi-g0: #211b23;
 +  --aomi-g1: #2e2731;
-+  --aomi-g1-soft: #28212b;
++  --aomi-g1-soft: #322a35;
 +  --aomi-g2: #3a323d;
 +  --aomi-line: #463d49;
 +  --aomi-g3: #bfb0ae;
@@ -255,6 +255,90 @@ index adb56c3..673cc04 100644
      canBeDefault: false,
      danger: true,
    },
+diff --git a/packages/widget/src/account/usage/credits/payments-table.tsx b/packages/widget/src/account/usage/credits/payments-table.tsx
+index 5f88454..88e356e 100644
+--- a/packages/widget/src/account/usage/credits/payments-table.tsx
++++ b/packages/widget/src/account/usage/credits/payments-table.tsx
+@@ -51,14 +51,20 @@ export function PaymentsTable({
+               COLS,
+             )}
+           >
+-            <span role="columnheader">Date</span>
+-            <span role="columnheader">Description</span>
+-            <span role="columnheader">Method</span>
+-            <span role="columnheader" className="text-right">
++            <span role="columnheader" aria-colindex={1}>Date</span>
++            <span role="columnheader" aria-colindex={2}>Description</span>
++            <span role="columnheader" aria-colindex={3}>Method</span>
++            <span
++              role="columnheader"
++              aria-colindex={4}
++              className="text-right"
++            >
+               Amount
+             </span>
+-            <span role="columnheader">Status</span>
+-            <span role="columnheader" aria-label="Link" />
++            <span role="columnheader" aria-colindex={5}>
++              Status
++            </span>
++            <span role="columnheader" aria-colindex={6} aria-label="Link" />
+           </div>
+           <div className="divide-aomi-border divide-y">
+             {entries.map((entry) => (
+@@ -90,10 +96,16 @@ function PaymentRow({ entry }: { entry: CreditLedgerEntry }) {
+         COLS,
+       )}
+     >
+-      <span className="@[560px]:order-2 truncate">
++      <span
++        role="cell"
++        aria-colindex={2}
++        className="@[560px]:order-2 truncate"
++      >
+         {description(entry.entry_kind)}
+       </span>
+       <span
++        role="cell"
++        aria-colindex={4}
+         className={cn(
+           "@[560px]:order-4 text-right font-medium tabular-nums",
+           refunded && "text-aomi-muted",
+@@ -103,7 +115,11 @@ function PaymentRow({ entry }: { entry: CreditLedgerEntry }) {
+         {formatDollars(Math.abs(entry.amount_microusd) / 1_000_000)}
+       </span>
+       <span className="text-aomi-muted type-meta @[560px]:contents @[560px]:type-meta flex min-w-0 items-center gap-1.5">
+-        <span className="@[560px]:order-1 shrink-0 tabular-nums">
++        <span
++          role="cell"
++          aria-colindex={1}
++          className="@[560px]:order-1 shrink-0 tabular-nums"
++        >
+           {new Date(entry.created_at * 1000).toLocaleDateString("en-US", {
+             month: "short",
+             day: "numeric",
+@@ -113,7 +129,11 @@ function PaymentRow({ entry }: { entry: CreditLedgerEntry }) {
+         <span aria-hidden className="@[560px]:hidden">
+           ·
+         </span>
+-        <span className="@[560px]:order-3 flex min-w-0 items-center gap-1.5">
++        <span
++          role="cell"
++          aria-colindex={3}
++          className="@[560px]:order-3 flex min-w-0 items-center gap-1.5"
++        >
+           <Icon
+             size={14}
+             className="@[560px]:block hidden shrink-0"
+@@ -129,7 +149,7 @@ function PaymentRow({ entry }: { entry: CreditLedgerEntry }) {
+         </span>
+       </span>
+       <span className="@[560px]:contents flex items-center justify-end gap-1">
+-        <span className="@[560px]:order-5">
++        <span role="cell" aria-colindex={5} className="@[560px]:order-5">
+           <StatusPill
+             tone={entry.entry_kind === "purchase" ? "success" : "neutral"}
+           >
 diff --git a/packages/widget/src/sidebar/activity/activity-sidebar.test.tsx b/packages/widget/src/sidebar/activity/activity-sidebar.test.tsx
 index 42ca81f..d7acb57 100644
 --- a/packages/widget/src/sidebar/activity/activity-sidebar.test.tsx
@@ -269,7 +353,7 @@ index 42ca81f..d7acb57 100644
      runtime.pendingActions = [];
      runtime.events = [
 diff --git a/packages/widget/src/sidebar/activity/transaction-review.tsx b/packages/widget/src/sidebar/activity/transaction-review.tsx
-index 9d75f90..2ff36b3 100644
+index 9d75f90..e1876c5 100644
 --- a/packages/widget/src/sidebar/activity/transaction-review.tsx
 +++ b/packages/widget/src/sidebar/activity/transaction-review.tsx
 @@ -23,12 +23,13 @@ import {
@@ -307,16 +391,21 @@ index 9d75f90..2ff36b3 100644
    useEffect(() => {
      const review = reviewRef.current;
      if (!review) return;
-@@ -252,7 +264,7 @@ export function TransactionReview({
-       className="@container/review text-aomi-fg animate-in fade-in-0 slide-in-from-top-2 duration-slow mt-3 min-w-0 motion-reduce:animate-none"
+@@ -249,10 +261,11 @@ export function TransactionReview({
+       data-testid={testIds.txReview}
+       data-action-id={review.id}
+       aria-label="Wallet impact"
+-      className="@container/review text-aomi-fg animate-in fade-in-0 slide-in-from-top-2 duration-slow mt-3 min-w-0 motion-reduce:animate-none"
++      className="@container/review text-aomi-fg border-aomi-border bg-aomi-raised rounded-card animate-in fade-in-0 slide-in-from-top-2 duration-slow mt-3 min-w-0 overflow-hidden border motion-reduce:animate-none"
      >
++      <div className="px-3.5 pb-3.5 pt-3">
        {warnings.length > 0 && (
 -        <div className="border-aomi-warning-line bg-aomi-warning-tint text-aomi-warning rounded-card type-meta mb-3 border p-3">
 +        <div className="border-aomi-warning-line bg-aomi-warning-tint text-aomi-warning-ink rounded-card type-meta mb-3 border p-3">
            {warnings.map((warning, index) => (
              <p key={index} className="break-words">
                {warning}
-@@ -313,6 +325,12 @@ export function TransactionReview({
+@@ -313,6 +326,12 @@ export function TransactionReview({
            }
          />
        </div>
@@ -329,7 +418,42 @@ index 9d75f90..2ff36b3 100644
        {/* The exact signed payload, always: rows summarize it, they never
            replace it (a long message's text row is cut short). */}
        {request.type === "sign" && (
-@@ -416,7 +434,7 @@ export function TransactionReview({
+@@ -341,10 +360,13 @@ export function TransactionReview({
+           </pre>
+         </details>
+       )}
++      </div>
++      {/* The action bar: what is true now, then the one decision. */}
++      <div className="border-aomi-border bg-aomi-well border-t p-3.5">
+       {status && (
+         <p
+           role={statusIsError ? "alert" : "status"}
+-          className="type-meta text-aomi-muted mt-3"
++          className="type-meta text-aomi-fg mb-3"
+         >
+           {status}
+           {statusAction ? (
+@@ -373,15 +395,15 @@ export function TransactionReview({
+         </p>
+       )}
+       {note && !failed ? (
+-        <p className="type-meta text-aomi-muted mt-3">{note}</p>
++        <p className="type-meta text-aomi-muted mb-3">{note}</p>
+       ) : null}
+       <footer
+         className={
+           failed || approveHidden
+-            ? "mt-3"
++            ? undefined
+             : split
+-              ? "mt-3 grid grid-cols-[auto_minmax(0,1fr)] gap-2"
+-              : "mt-3 grid grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] gap-2"
++              ? "grid grid-cols-[auto_minmax(0,1fr)] gap-2"
++              : "grid grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] gap-2"
+         }
+       >
+         <AomiButton
+@@ -416,7 +438,7 @@ export function TransactionReview({
                <button
                  type="button"
                  onClick={onApprove}
@@ -338,7 +462,7 @@ index 9d75f90..2ff36b3 100644
                  aria-label={label[0]}
                  title={label[0]}
                  className={`${splitSegment} min-w-0 flex-1`}
-@@ -430,7 +448,7 @@ export function TransactionReview({
+@@ -430,7 +452,7 @@ export function TransactionReview({
                <button
                  type="button"
                  onClick={onApproveAll}
@@ -347,7 +471,7 @@ index 9d75f90..2ff36b3 100644
                  className={splitSegment}
                >
                  Send all
-@@ -456,11 +474,15 @@ export function TransactionReview({
+@@ -456,11 +478,15 @@ export function TransactionReview({
                variant="primary"
                className={reviewButtonClass}
                onClick={onApprove}
@@ -365,10 +489,14 @@ index 9d75f90..2ff36b3 100644
                {sending ? (
                  <Fit full={busyLabel} />
                ) : (
-@@ -472,6 +494,29 @@ export function TransactionReview({
-     </section>
-   );
- }
+@@ -469,6 +495,30 @@ export function TransactionReview({
+             </AomiButton>
+           ))}
+       </footer>
++      </div>
++    </section>
++  );
++}
 +/** Pro only: every contract call, in the order the wallet will ask. */
 +function CallList({
 +  transactions,
@@ -389,13 +517,10 @@ index 9d75f90..2ff36b3 100644
 +          </li>
 +        ))}
 +      </ol>
-+    </section>
-+  );
-+}
- function SigningRequestMetadata({
-   request,
- }: {
-@@ -567,7 +612,7 @@ function Signer({ address, brand }: { address: string; brand?: string }) {
+     </section>
+   );
+ }
+@@ -567,7 +617,7 @@ function Signer({ address, brand }: { address: string; brand?: string }) {
          ref={shown}
          aria-label={`Signing wallet ${address}`}
          className={cn(
@@ -404,7 +529,7 @@ index 9d75f90..2ff36b3 100644
            label ? "text-aomi-muted shrink-0" : "min-w-0 truncate",
          )}
        >
-@@ -611,7 +656,9 @@ function ReviewFacts({
+@@ -611,7 +661,9 @@ function ReviewFacts({
    /** The simulated fee exactly; `gas` rounds it. */
    fee?: string;
  }) {
@@ -415,7 +540,7 @@ index 9d75f90..2ff36b3 100644
    const reasons = coverage?.split(" · ").filter(Boolean) ?? [];
    const shownGuard = coverage ? "limited" : guard;
    const detailsId = useId();
-@@ -661,7 +708,7 @@ function ReviewFacts({
+@@ -661,7 +713,7 @@ function ReviewFacts({
            {networkFee ? (
              <span
                title={`Network fee ≈ ${networkFee}${networkFeeUsd ? ` (${networkFeeUsd})` : ""}`}
@@ -424,7 +549,7 @@ index 9d75f90..2ff36b3 100644
              >
                <GasPumpIcon aria-hidden="true" className="size-3.5 shrink-0" />
                <span className="sr-only">Network fee</span>
-@@ -689,11 +736,10 @@ function ReviewFacts({
+@@ -689,11 +741,10 @@ function ReviewFacts({
                check === "unavailable" ? "text-aomi-muted" : "text-aomi-success",
              )}
            >
@@ -440,7 +565,7 @@ index 9d75f90..2ff36b3 100644
              <Fit full={checkLabel[0]} short={checkLabel[1]} />
            </span>
          ) : null}
-@@ -707,14 +753,14 @@ function ReviewFacts({
+@@ -707,14 +758,14 @@ function ReviewFacts({
              className={cn(
                "inline-flex min-w-0 items-center gap-1.5",
                shownGuard === "limited"
@@ -457,7 +582,7 @@ index 9d75f90..2ff36b3 100644
              ) : null}
              <Fit full={guardLabel[0]} short={guardLabel[1]} />
            </span>
-@@ -759,7 +805,7 @@ function ReviewFacts({
+@@ -759,7 +810,7 @@ function ReviewFacts({
          <p className="flex items-center gap-1.5">
            <GasPumpIcon className="size-3.5 shrink-0" />
            {gas}
@@ -618,7 +743,7 @@ index 639b251..c2ecb34 100644
      </m.div>
    );
 diff --git a/packages/widget/src/sidebar/activity/wallet-impact.tsx b/packages/widget/src/sidebar/activity/wallet-impact.tsx
-index b01b994..309de48 100644
+index b01b994..5547f39 100644
 --- a/packages/widget/src/sidebar/activity/wallet-impact.tsx
 +++ b/packages/widget/src/sidebar/activity/wallet-impact.tsx
 @@ -184,7 +184,9 @@ export function ImpactPanel({
@@ -641,26 +766,37 @@ index b01b994..309de48 100644
              TONE[tone],
            )}
          >
-@@ -430,7 +432,7 @@ function ChangeRow({
+@@ -430,7 +432,9 @@ function ChangeRow({
        </div>
        <p
          className={cn(
 -          "type-meta max-w-[60%] truncate text-right font-medium whitespace-nowrap tabular-nums",
-+          "type-control type-figure max-w-[60%] truncate text-right font-medium whitespace-nowrap",
++          "type-figure max-w-[60%] truncate text-right font-medium whitespace-nowrap",
++          // What leaves and arrives is the largest thing on the card.
++          "type-section-page",
            TONE[tone],
          )}
          aria-label={valueLabel}
-@@ -657,7 +659,7 @@ function MessageEffect({
+@@ -645,7 +649,7 @@ function MessageEffect({
+         data-kind={row.kind}
+         className="flex min-w-0 items-center gap-3 py-3"
+       >
+-        <AssetMark />
++        <AssetMark symbol={tokenOf(tokens, row.token)?.symbol} />
+         <div className="min-w-0 flex-1">
+           <p className="type-meta text-aomi-muted truncate">
+             {incoming
+@@ -657,7 +661,7 @@ function MessageEffect({
          </div>
          <p
            className={cn(
 -            "type-meta max-w-[60%] truncate text-right font-medium whitespace-nowrap tabular-nums",
-+            "type-control type-figure max-w-[60%] truncate text-right font-medium whitespace-nowrap",
++            "type-section-page type-figure max-w-[65%] truncate text-right font-medium whitespace-nowrap",
              incoming ? "text-aomi-success" : "text-aomi-danger",
            )}
            title={groupedExact(exact)}
 diff --git a/packages/widget/src/themes/default.css b/packages/widget/src/themes/default.css
-index ccbe6cc..e8252de 100644
+index ccbe6cc..4f927bf 100644
 --- a/packages/widget/src/themes/default.css
 +++ b/packages/widget/src/themes/default.css
 @@ -319,26 +319,37 @@
@@ -707,17 +843,6 @@ index ccbe6cc..e8252de 100644
  }
  
  @utility type-section-page {
-@@ -567,8 +578,8 @@
-   /* controls */
-   --aomi-tag: var(--aomi-g1); /* borderless tags */
-   --aomi-tag-ink: var(--aomi-g3);
--  --aomi-segment: var(--aomi-segment-fill); /* the selected segment on its track */
--  --aomi-on-segment: var(--aomi-fg);
-+  --aomi-segment: var(--aomi-g4); /* the selected segment: an ink pill */
-+  --aomi-on-segment: var(--aomi-paper);
-   --aomi-on-band: var(--aomi-white); /* white on a blue band */
-   --aomi-on-band-ink: var(--aomi-black);
-   --aomi-tooltip: var(--aomi-tip); /* neutral grey, never blue */
 @@ -828,6 +839,66 @@
    transform-origin: center;
  }
@@ -997,6 +1122,50 @@ index 0000000..f3f743f
 +    read,
 +    () => "essential",
 +  );
+diff --git a/packages/widget/src/ui/aomi/entity-picker.tsx b/packages/widget/src/ui/aomi/entity-picker.tsx
+index 53363d4..60ac3af 100644
+--- a/packages/widget/src/ui/aomi/entity-picker.tsx
++++ b/packages/widget/src/ui/aomi/entity-picker.tsx
+@@ -16,6 +16,8 @@ export type EntityOption = {
+   trailing?: ReactNode;
+   action?: ReactNode;
+   branches?: readonly EntityOption[];
++  /** Why it can't be chosen now. The row stays, disabled, and says this. */
++  unavailable?: string;
+ };
+ 
+ type ListProps = {
+@@ -60,7 +62,8 @@ export function EntityOptions({
+             aria-expanded={branch ? open : undefined}
+             aria-pressed={branch ? undefined : value === o.id}
+             title={o.keywords}
+-            className="aomi-menu-row type-meta text-aomi-fg aria-expanded:bg-aomi-surface-2 flex min-h-10 min-w-0 flex-1 items-center gap-2.5 px-2 py-1.5 text-left"
++            disabled={Boolean(o.unavailable)}
++            className="aomi-menu-row type-meta text-aomi-fg aria-expanded:bg-aomi-surface-2 disabled:text-aomi-muted flex min-h-10 min-w-0 flex-1 items-center gap-2.5 px-2 py-1.5 text-left disabled:cursor-not-allowed disabled:bg-transparent"
+             onClick={() =>
+               branch ? setExpanded(open ? undefined : o.id) : onChange(o.id)
+             }
+@@ -72,9 +75,9 @@ export function EntityOptions({
+             )}
+             <span className="min-w-0 flex-1">
+               <span className="block truncate font-medium">{o.label}</span>
+-              {o.detail && (
++              {(o.unavailable ?? o.detail) && (
+                 <span className="type-label text-aomi-muted block truncate font-normal">
+-                  {o.detail}
++                  {o.unavailable ?? o.detail}
+                 </span>
+               )}
+             </span>
+@@ -106,7 +109,7 @@ export function EntityOptions({
+           return;
+         const buttons = Array.from(
+           e.currentTarget.querySelectorAll<HTMLButtonElement>(
+-            "button[data-choice]",
++            "button[data-choice]:enabled",
+           ),
+         );
+         if (e.key === "Enter") {
 diff --git a/packages/widget/src/ui/aomi/modal-shell.tsx b/packages/widget/src/ui/aomi/modal-shell.tsx
 index 1b99412..05e06fe 100644
 --- a/packages/widget/src/ui/aomi/modal-shell.tsx
@@ -1232,28 +1401,6 @@ index 0000000..f3f404d
 +    </p>
 +  );
 +}
-diff --git a/packages/widget/src/ui/aomi/segmented.tsx b/packages/widget/src/ui/aomi/segmented.tsx
-index 14f7338..ccc0492 100644
---- a/packages/widget/src/ui/aomi/segmented.tsx
-+++ b/packages/widget/src/ui/aomi/segmented.tsx
-@@ -85,7 +85,7 @@ export function Segmented<T extends string>({
-       aria-label={label}
-       aria-disabled={disabled || undefined}
-       className={cn(
--        "rounded-control bg-aomi-surface-2 gap-0.5 p-[3px]",
-+        "rounded-pill bg-aomi-surface-2 gap-0.5 p-[3px]",
-         fullWidth ? "flex w-full" : "inline-flex",
-         className,
-       )}
-@@ -107,7 +107,7 @@ export function Segmented<T extends string>({
-             onClick={() => select(index)}
-             onKeyDown={(event) => onKeyDown(event, index)}
-             className={cn(
--              "flex items-center justify-center whitespace-nowrap rounded-segment type-control px-[11px] font-medium leading-none transition-colors disabled:cursor-not-allowed disabled:opacity-40",
-+              "flex items-center justify-center whitespace-nowrap rounded-pill type-control px-[11px] font-medium leading-none transition-colors disabled:cursor-not-allowed disabled:opacity-40",
-               size === "sm" ? "h-[22px]" : "h-[26px]",
-               fullWidth && "flex-1",
-               checked
 diff --git a/packages/widget/src/ui/aomi/status-pill.tsx b/packages/widget/src/ui/aomi/status-pill.tsx
 index fce9eca..e832133 100644
 --- a/packages/widget/src/ui/aomi/status-pill.tsx
@@ -1289,15 +1436,18 @@ index fce9eca..e832133 100644
    );
  }
 diff --git a/packages/widget/src/ui/input.tsx b/packages/widget/src/ui/input.tsx
-index c38cfda..f5cac63 100644
+index c38cfda..8e873ba 100644
 --- a/packages/widget/src/ui/input.tsx
 +++ b/packages/widget/src/ui/input.tsx
-@@ -8,7 +8,7 @@ function Input({ className, type, ...props }: React.ComponentProps<"input">) {
+@@ -8,9 +8,9 @@ function Input({ className, type, ...props }: React.ComponentProps<"input">) {
        data-slot="input"
        // text-base (16px) below md: iOS zooms into smaller fields (allowed literal).
        className={cn(
 -        "border-sm border-input shadow-lift selection:bg-primary selection:text-primary-foreground file:text-foreground placeholder:text-muted-foreground dark:bg-input/30 flex h-9 w-full min-w-0 rounded-control bg-transparent px-3 py-1 text-base outline-none transition-[color,box-shadow] file:inline-flex file:h-7 file:border-0 file:bg-transparent file:type-control file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:type-control",
 +        "border border-input shadow-lift selection:bg-primary selection:text-primary-foreground file:text-foreground placeholder:text-muted-foreground dark:bg-input/30 flex h-9 w-full min-w-0 rounded-control bg-transparent px-3 py-1 text-base outline-none transition-[color,box-shadow] file:inline-flex file:h-7 file:border-0 file:bg-transparent file:type-control file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:type-control",
          "focus-visible:ring-aomi-ring focus-visible:ring-2",
-         "aria-invalid:border-destructive",
+-        "aria-invalid:border-destructive",
++        "aria-invalid:border-aomi-danger",
          className,
+       )}
+       {...props}

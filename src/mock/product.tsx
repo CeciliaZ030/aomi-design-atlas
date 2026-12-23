@@ -1,8 +1,16 @@
 /** The one synthetic Aomi both pages run: backend, wallet, providers, frame. */
 import { useMemo, type ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { ExtUserProvider } from "@aomi-labs/react";
+import { AomiRuntimeProvider, ExtUserProvider } from "@aomi-labs/react";
 import { AomiFrame } from "@/frame/aomi-frame";
+import { useRuntimeAccount } from "@/frame/runtime-account";
+import { WidgetStorageProvider } from "@/lib/widget-storage";
+import { ScheduledProvider } from "@/scheduled/frame";
+import { ActivityPanelProvider } from "@/sidebar/activity/activity-panel-context";
+import { WidgetScope } from "@/ui/widget-scope";
+import { WalletPicker } from "@/wallet/picker/wallet-picker";
+import { WalletPickerProvider } from "@/wallet/picker/wallet-picker-context";
+import { useActionCapabilities, useCommitCapabilities } from "@/wallet/use-action-capabilities";
 import { ShellTransportProvider } from "@/account/transport";
 import { AomiWalletKitContextProvider } from "@/wallet/context";
 import type { AomiWalletKit } from "@/wallet/types";
@@ -27,6 +35,20 @@ export function Synthetic({ kit, children }: { kit: AomiWalletKit; children: Rea
     <QueryClientProvider client={queries}><ExtUserProvider><AomiWalletKitContextProvider value={kit}>
       <ShellTransportProvider baseUrl={ORIGIN}>{children}</ShellTransportProvider>
     </AomiWalletKitContextProvider></ExtUserProvider></QueryClientProvider>
+  );
+}
+
+const quiet = { debug: () => undefined };
+/** Production's runtime with no shell, so one chat part can stand on its own. */
+export function Runtime({ thread, children }: { thread: string; children: ReactNode }) {
+  const clientOptions = useMemo(() => ({ fetch: backend.fetch as typeof fetch, guest: false as const, logger: quiet }), []);
+  const account = useRuntimeAccount(), actions = useActionCapabilities(), commits = useCommitCapabilities();
+  return (
+    <WidgetStorageProvider scope={{ backendUrl: ORIGIN, agentScope: undefined, principal: "registry" }}>
+      <AomiRuntimeProvider backendUrl={ORIGIN} accountSessionAvailable initialThreadId={thread} persistThread={false} {...{ account, actions, commits, clientOptions }}>
+        <WidgetScope><WalletPickerProvider><ActivityPanelProvider><ScheduledProvider viewer={undefined} restoring={false}>{children}</ScheduledProvider></ActivityPanelProvider><WalletPicker /></WalletPickerProvider></WidgetScope>
+      </AomiRuntimeProvider>
+    </WidgetStorageProvider>
   );
 }
 

@@ -9,14 +9,15 @@ SHOTS = Path(os.environ.get("ATLAS_SHOTS", ROOT / ".cache/shots"))
 SHOTS.mkdir(parents=True, exist_ok=True)
 CHROME = os.environ.get("CHROME") or next(filter(None, map(shutil.which, ("chromium", "google-chrome", "chrome"))), None)
 AXE = (ROOT / "node_modules/axe-core/axe.min.js").read_text()
-expect.set_options(timeout=9000)
+PATIENCE = int(os.environ.get("ATLAS_TIMEOUT", 9000))  # raise it when the machine is busy
+expect.set_options(timeout=PATIENCE)
 
 @contextmanager
 def opened(file, query="", width=1440, height=900, **context):
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=CHROME)
         page = browser.new_context(viewport={"width": width, "height": height}, **context).new_page()
-        page.set_default_timeout(9000)
+        page.set_default_timeout(PATIENCE)
         page.problems, page.remote = [], []
         page.on("pageerror", lambda e: page.problems.append(str(e)[:300]))
         page.on("console", lambda m: page.problems.append(m.text[:300]) if m.type == "error" else None)

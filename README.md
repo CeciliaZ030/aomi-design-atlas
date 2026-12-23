@@ -5,7 +5,7 @@ Three self-contained pages. Open any of them in a browser. They need no network,
 | Page | What it is |
 | --- | --- |
 | `atlas.html` | The brand atlas. Eight chapters, from Philosophy to Applications, with working specimens and downloads. |
-| `registry.html` | The token and component registry. Aomi's own components, running live, in production's tokens or in Atlas v2. |
+| `registry.html` | The component registry. 55 entries, each with the component running live, when it shows up and its ideal shape, in production's design or in Atlas v2. Tokens are at the end. |
 | `chat.html` | A mock Chat built from those same components. All data is synthetic. |
 
 Nothing here moves funds. The pages block every network request, and the payment and chain SDKs are replaced by stubs.
@@ -77,7 +77,7 @@ python3 tests/registry.py
 python3 tests/chat.py
 ```
 
-Add check names to run only those. Each check opens the built file, and fails on a console error or any request that leaves the page. Screenshots go to `.cache/shots`, or to `ATLAS_SHOTS`.
+Add check names to run only those. Each check opens the built file, and fails on a console error or any request that leaves the page. Screenshots go to `.cache/shots`, or to `ATLAS_SHOTS`. On a busy machine, set `ATLAS_TIMEOUT` to a longer wait in milliseconds.
 
 ## Files
 

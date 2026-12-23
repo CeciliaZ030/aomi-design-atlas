@@ -35,7 +35,7 @@ const connections = [
   { key: "portal", kind: "portal", name: "Aomi", detail: null, telegram: null, agent: null, ask_only: true, wallets: [], last_used_at: at, connected_at: at - 9e6, removable: false },
   { key: "oauth:synthetic", kind: "ai", name: "Desktop assistant", detail: "Aomi MCP", telegram: null, agent: null, ask_only: false, wallets: [], last_used_at: at - 7200, connected_at: at - 6e5, removable: true },
 ];
-const MODELS = ["claude-opus-4-6", "claude-sonnet-4-6", "gpt-5.4"];
+export const MODELS = ["claude-opus-4-6", "claude-sonnet-4-6", "gpt-5.4"];
 export function routes(method: string, path: string, _body: Json, query: URLSearchParams): unknown {
   if (path === "/api/public/catalog/models" || path === "/api/thread/models") return MODELS;
   if (path === "/api/public/catalog/packages") return { packages: [] };

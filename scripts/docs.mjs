@@ -13,7 +13,7 @@ const KIND = { mirror: "Mirrors production", extended: "Extended", proposed: "Pr
 const entries = readFileSync(join(ROOT, "src/registry/entries.tsx"), "utf8").split("\n").filter((line) => /^\s*\{ id: "/.test(line) && /source: "/.test(line)).map((line) => {
   const get = (key) => line.match(new RegExp(`\\b${key}: "([^"]*)"`))?.[1] ?? "";
   const also = [...(line.match(/also: \[([^\]]*)\]/)?.[1] ?? "").matchAll(/"([^"]+)"/g)].map((m) => m[1]);
-  return { name: get("name"), sources: [get("source"), ...also], kind: get("kind"), motif: get("motif"), use: get("use"), note: get("note") };
+  return { name: get("name"), sources: [get("source"), ...also], kind: get("kind"), motif: get("motif"), code: get("code"), who: get("who"), when: get("when"), note: get("note") };
 });
 const facts = new Map(inventory.files.map((file) => [file.path, file]));
 const count = (status) => inventory.files.filter((file) => file.status === status).length;
@@ -27,7 +27,7 @@ ${inventory.files.length} files export ${inventory.files.reduce((sum, file) => s
 
 ## In the registry
 
-${table(["Component", "Kind", "Motif", "Source", "Use", "What Atlas v2 changes"], entries.map((e) => [e.name, KIND[e.kind], e.motif, e.sources.map(where).join("<br>"), e.use, e.note]))}
+${table(["Entry", "Code", "Where it sits", "Shows up when", "Kind", "Form", "Source", "Note"], entries.map((e) => [e.name, `\`${e.code}\``, e.who, e.when, KIND[e.kind], e.motif, e.sources.map(where).join("<br>"), e.note]))}
 
 ## Every component file
 

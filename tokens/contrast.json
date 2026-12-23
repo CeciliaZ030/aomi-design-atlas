@@ -446,7 +446,7 @@
   "base": null,
   "label": "Selected segment",
   "min": 4.5,
-  "ratio": 16.37,
+  "ratio": 17.37,
   "production": 17.58
  },
  {
@@ -936,7 +936,7 @@
   "base": null,
   "label": "Selected segment",
   "min": 4.5,
-  "ratio": 14.15,
+  "ratio": 8.32,
   "production": 8.77
  },
  {
@@ -966,7 +966,7 @@
   "base": null,
   "label": "Hovered row",
   "min": 4.5,
-  "ratio": 13.22,
+  "ratio": 11.69,
   "production": 13.13
  },
  {
@@ -976,7 +976,7 @@
   "base": null,
   "label": "Hovered row, secondary",
   "min": 4.5,
-  "ratio": 7.47,
+  "ratio": 6.61,
   "production": 6.15
  }
 ]

@@ -51,7 +51,7 @@ def links():
         page.get_by_role("link", name="Chat", exact=True).first.click()
         expect(page.get_by_text("Synthetic data.")).to_be_visible(timeout=15000)
         page.get_by_role("link", name="Registry", exact=True).first.click()
-        expect(page.get_by_role("heading", name="Component registry")).to_be_visible(timeout=15000)
+        expect(page.get_by_role("heading", name="Every component in Aomi, and when it shows up")).to_be_visible(timeout=15000)
         page.get_by_role("link", name="Atlas", exact=True).first.click()
         expect(page.get_by_role("heading", name="Philosophy")).to_be_visible(timeout=15000)
 

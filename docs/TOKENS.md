@@ -25,7 +25,7 @@ Contrast pairs that pass (4.5 to 1 for text, 3 to 1 for marks): light 49 of 49 i
 | `--aomi-accent-subtle` | #e5edf4 | #e6e9ea | #28354a | #2a3a55 |
 | `--aomi-accent-tint` | #eef3f9* | #e8e8e7* | #262a2f* | #26272f* |
 | `--aomi-accent-outline` | #bec8d7 | #b0afae | #4b5461 | #5d5e6d |
-| `--aomi-hover` | #f7f7f7 | #f6f0e5 | #242424 | #28212b |
+| `--aomi-hover` | #f7f7f7 | #f6f0e5 | #242424 | #322a35 |
 | `--aomi-fill-hover` | #e5e5e5 | #e7dccb | #353535 | #3a323d |
 | `--aomi-ring` | #416cac | #233d69 | #92b8ec | #a5c8dd |
 | `--aomi-field-ring` | #6587b9 | #4c5e7d | #7e9bc4 | #90a9bc |
@@ -44,14 +44,14 @@ Contrast pairs that pass (4.5 to 1 for text, 3 to 1 for marks): light 49 of 49 i
 | `--aomi-action-tonal` | #f3f3f3 | #f1eade | #2a2a2a | #2e2731 |
 | `--aomi-action-tonal-hover` | #e5e5e5 | #e7dccb | #353535 | #3a323d |
 | `--aomi-action-tonal-ink` | #191919 | #1c171d | #ececec | #f6eadf |
-| `--aomi-action-ghost-hover` | #f7f7f7 | #f6f0e5 | #242424 | #28212b |
+| `--aomi-action-ghost-hover` | #f7f7f7 | #f6f0e5 | #242424 | #322a35 |
 | `--aomi-action-danger-bg` | #fae5e7 | #f9e3de | #49262c | #45252e |
 | `--aomi-action-danger-fg` | #b8394a | #942a3c | #ffb2bc | #ffb7bd |
 | `--aomi-action-danger-hover` | #f5d6da | #f3d3cc | #5a2f36 | #56303a |
 | `--aomi-tag` | #f3f3f3 | #f1eade | #2a2a2a | #2e2731 |
 | `--aomi-tag-ink` | #666666 | #5e5557 | #a3a3a3 | #bfb0ae |
-| `--aomi-segment` | #ffffff | #1c171d | #404040 | #f4e3d9 |
-| `--aomi-on-segment` | #191919 | #faf6ee | #ececec | #1c171d |
+| `--aomi-segment` | #ffffff | #fffdf9 | #404040 | #4a404d |
+| `--aomi-on-segment` | #191919 | #1c171d | #ececec | #f6eadf |
 | `--aomi-on-band` | #ffffff | #ffffff | #ffffff | #ffffff |
 | `--aomi-on-band-ink` | #000000 | #000000 | #000000 | #000000 |
 | `--aomi-tooltip` | #333333 | #333333 | #454545 | #454545 |
@@ -66,7 +66,7 @@ Contrast pairs that pass (4.5 to 1 for text, 3 to 1 for marks): light 49 of 49 i
 | `--aomi-ink` | #191919 | #1c171d | #ececec | #f6eadf |
 | `--aomi-g0` | #fafafa | #f6f0e5 | #202020 | #211b23 |
 | `--aomi-g1` | #f3f3f3 | #f1eade | #2a2a2a | #2e2731 |
-| `--aomi-g1-soft` | #f7f7f7 | #f6f0e5 | #242424 | #28212b |
+| `--aomi-g1-soft` | #f7f7f7 | #f6f0e5 | #242424 | #322a35 |
 | `--aomi-g2` | #e5e5e5 | #e7dccb | #353535 | #3a323d |
 | `--aomi-line` | #e5e5e5 | #ddd3c4 | #353535 | #463d49 |
 | `--aomi-g3` | #666666 | #5e5557 | #a3a3a3 | #bfb0ae |
