@@ -4,11 +4,11 @@ Orbital Romanticism is the brand. Humanist Futurism is the product. The brand ca
 
 ## Direction
 
-Cecilia chose the Vol. 01 page over the smoother second pass on December 23, 2026. These rules follow from that choice. They hold for the Atlas page and for the page color everywhere. The registry has its own rules below.
+Cecilia chose the Vol. 01 page over the smoother second pass on December 23, 2026. These rules follow from that choice. They hold for the Atlas page. The registry and the product have their own rules below.
 
 - **Grain.** Every picture has fine film grain. A smooth gradient on its own is not finished.
 - **Plate and panel.** A wide picture or specimen joins a beige panel that explains it. The title sits on the left and the introduction on the right. A figure number sits in the corner.
-- **Warm all over.** Pages are cream (`#faf6ee`) and panels are beige (`#f1eade`). Nothing sits on pure white.
+- **Warm all over.** The Atlas page is cream (`#faf6ee`) and its panels are beige (`#f1eade`).
 - **Print furniture.** Chapters are numbered, labels are set in small typewriter capitals, and buttons are dark ink pills.
 - **Own pictures.** Older Aomi artwork, such as the bubbles, the helmet and the shore, does not set the look.
 
@@ -16,7 +16,7 @@ Inside the product there is no grain and no illustration. Text and numbers stay 
 
 ## How the registry presents a component
 
-Cecilia chose her earlier Aomi tool UI page as the baseline for clarity, formality and detail on December 23, 2026. The registry keeps the warm cream and follows that layout.
+Cecilia chose her earlier Aomi tool UI page as the baseline for clarity, formality and detail on December 23, 2026. The registry follows that layout.
 
 - **One entry per component.** The live component is on the left. The rules are on the right. A list of every component stays in the sidebar.
 - **Two questions on every entry.** "Shows up when" says what brings the component on screen. "Ideal shape" says what must stay true.
@@ -39,7 +39,7 @@ Production sets amounts in Geist with tabular figures. Atlas v2 adds one utility
 
 ## Color
 
-The seven original colors are unchanged in the Atlas, and the warmer companion set sits beside them. The product uses values from both, adjusted where text needs more contrast. Coral is for brand moments. In the product, money leaving a wallet and failures use a separate red, so a warning never looks like decoration.
+The seven original colors are unchanged in the Atlas, and the warmer companion set sits beside them. The product uses values from both, adjusted where text needs more contrast. On December 24, 2026 Cecilia found the cream too yellow for the product and asked to tone it down. The product, the registry and the Chat now sit on a near-white page (`#fdfcfa`) with white cards and light, barely warm fills (`#f3f1ed`). The cream stays on the Atlas page. Coral is for brand moments. In the product, money leaving a wallet and failures use a separate red, so a warning never looks like decoration.
 
 The button that commits is ink, not cobalt. Cobalt marks links, selection and progress. The segmented control stays as production has it. In the dark theme the hover fill is lighter than before, because it could not be seen on a menu.
 

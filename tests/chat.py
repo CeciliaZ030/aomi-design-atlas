@@ -1,5 +1,5 @@
 """The mock Chat, end to end on its in-page backend."""
-from common import axe, expect, fits, opened, run, shot
+from common import axe, expect, fits, opened, painted, run, shot
 
 # Production's own composer is a textbox that also carries aria-expanded. It is
 # reported in docs/INVENTORY.md rather than patched here.
@@ -167,6 +167,15 @@ def dark():
     with opened("chat.html", "?theme=dark") as page:
         expect(button(page, "Send 2 transactions")).to_be_visible(); page.wait_for_timeout(1800); shot(page, "chat-dark")
 
+def theme_wins():
+    """Aomi's own Theme setting beats the computer's, and so does the link."""
+    with opened("chat.html", "?theme=light", color_scheme="dark") as page:
+        expect(button(page, "Send 2 transactions")).to_be_visible(); painted(page, "light")
+    with opened("chat.html", color_scheme="dark") as page:
+        expect(button(page, "Send 2 transactions")).to_be_visible(); painted(page, "dark")
+        button(page, "Open settings").first.click()
+        page.get_by_role("dialog").last.get_by_text("Light", exact=True).click(); painted(page, "light")
+
 def reduced_motion():
     with opened("chat.html", "?theme=light", reduced_motion="reduce") as page:
         expect(button(page, "Send 2 transactions")).to_be_visible()
@@ -184,4 +193,4 @@ def accessibility():
     assert not notes, notes
 
 run([confirmed, rejected_in_wallet, rejected_in_aomi, failed_on_chain, quote_and_expiry, reference_card, guard_blocks, message_signature,
-     settings, connect_wallet, questions, price_keyboard, phone, widths, dark, reduced_motion, accessibility])
+     settings, connect_wallet, questions, price_keyboard, phone, widths, dark, theme_wins, reduced_motion, accessibility])

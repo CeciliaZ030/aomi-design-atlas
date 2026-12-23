@@ -6,7 +6,7 @@
   "base": null,
   "label": "Body text",
   "min": 4.5,
-  "ratio": 16.37,
+  "ratio": 17.21,
   "production": 17.58
  },
  {
@@ -16,7 +16,7 @@
   "base": null,
   "label": "Secondary text",
   "min": 4.5,
-  "ratio": 6.68,
+  "ratio": 7.03,
   "production": 5.74
  },
  {
@@ -26,7 +26,7 @@
   "base": null,
   "label": "Body text",
   "min": 4.5,
-  "ratio": 17.37,
+  "ratio": 17.65,
   "production": 17.58
  },
  {
@@ -36,7 +36,7 @@
   "base": null,
   "label": "Secondary text",
   "min": 4.5,
-  "ratio": 7.09,
+  "ratio": 7.2,
   "production": 5.74
  },
  {
@@ -46,7 +46,7 @@
   "base": null,
   "label": "Body text",
   "min": 4.5,
-  "ratio": 15.56,
+  "ratio": 16.36,
   "production": 16.84
  },
  {
@@ -56,7 +56,7 @@
   "base": null,
   "label": "Secondary text",
   "min": 4.5,
-  "ratio": 6.35,
+  "ratio": 6.68,
   "production": 5.5
  },
  {
@@ -66,7 +66,7 @@
   "base": null,
   "label": "Body text",
   "min": 4.5,
-  "ratio": 14.76,
+  "ratio": 15.64,
   "production": 15.84
  },
  {
@@ -76,7 +76,7 @@
   "base": null,
   "label": "Secondary text",
   "min": 4.5,
-  "ratio": 6.02,
+  "ratio": 6.39,
   "production": 5.17
  },
  {
@@ -86,7 +86,7 @@
   "base": null,
   "label": "Links, selected",
   "min": 4.5,
-  "ratio": 10.02,
+  "ratio": 10.54,
   "production": 5.29
  },
  {
@@ -96,7 +96,7 @@
   "base": null,
   "label": "Success text",
   "min": 4.5,
-  "ratio": 6.07,
+  "ratio": 6.38,
   "production": 4.61
  },
  {
@@ -106,7 +106,7 @@
   "base": null,
   "label": "Danger text",
   "min": 4.5,
-  "ratio": 6.16,
+  "ratio": 6.47,
   "production": 4.33
  },
  {
@@ -116,7 +116,7 @@
   "base": null,
   "label": "Warning text",
   "min": 4.5,
-  "ratio": 9.24,
+  "ratio": 9.71,
   "production": 5.02
  },
  {
@@ -126,7 +126,7 @@
   "base": null,
   "label": "Progress, motif",
   "min": 3,
-  "ratio": 4.99,
+  "ratio": 5.25,
   "production": 3.71
  },
  {
@@ -136,7 +136,7 @@
   "base": null,
   "label": "Warning mark",
   "min": 3,
-  "ratio": 6.07,
+  "ratio": 6.39,
   "production": 2.47
  },
  {
@@ -146,7 +146,7 @@
   "base": null,
   "label": "Focus ring",
   "min": 3,
-  "ratio": 10.02,
+  "ratio": 10.54,
   "production": 5.29
  },
  {
@@ -156,7 +156,7 @@
   "base": null,
   "label": "Links, selected",
   "min": 4.5,
-  "ratio": 10.63,
+  "ratio": 10.8,
   "production": 5.29
  },
  {
@@ -166,7 +166,7 @@
   "base": null,
   "label": "Success text",
   "min": 4.5,
-  "ratio": 6.44,
+  "ratio": 6.54,
   "production": 4.61
  },
  {
@@ -176,7 +176,7 @@
   "base": null,
   "label": "Danger text",
   "min": 4.5,
-  "ratio": 6.53,
+  "ratio": 6.64,
   "production": 4.33
  },
  {
@@ -186,7 +186,7 @@
   "base": null,
   "label": "Warning text",
   "min": 4.5,
-  "ratio": 9.8,
+  "ratio": 9.96,
   "production": 5.02
  },
  {
@@ -196,7 +196,7 @@
   "base": null,
   "label": "Progress, motif",
   "min": 3,
-  "ratio": 5.3,
+  "ratio": 5.38,
   "production": 3.71
  },
  {
@@ -206,7 +206,7 @@
   "base": null,
   "label": "Warning mark",
   "min": 3,
-  "ratio": 6.45,
+  "ratio": 6.55,
   "production": 2.47
  },
  {
@@ -216,7 +216,7 @@
   "base": null,
   "label": "Focus ring",
   "min": 3,
-  "ratio": 10.63,
+  "ratio": 10.8,
   "production": 5.29
  },
  {
@@ -226,7 +226,7 @@
   "base": null,
   "label": "Links, selected",
   "min": 4.5,
-  "ratio": 9.52,
+  "ratio": 10.01,
   "production": 5.07
  },
  {
@@ -236,7 +236,7 @@
   "base": null,
   "label": "Success text",
   "min": 4.5,
-  "ratio": 5.77,
+  "ratio": 6.07,
   "production": 4.41
  },
  {
@@ -246,7 +246,7 @@
   "base": null,
   "label": "Danger text",
   "min": 4.5,
-  "ratio": 5.85,
+  "ratio": 6.15,
   "production": 4.15
  },
  {
@@ -256,7 +256,7 @@
   "base": null,
   "label": "Warning text",
   "min": 4.5,
-  "ratio": 8.78,
+  "ratio": 9.23,
   "production": 4.81
  },
  {
@@ -266,7 +266,7 @@
   "base": null,
   "label": "Progress, motif",
   "min": 3,
-  "ratio": 4.74,
+  "ratio": 4.99,
   "production": 3.55
  },
  {
@@ -276,7 +276,7 @@
   "base": null,
   "label": "Warning mark",
   "min": 3,
-  "ratio": 5.77,
+  "ratio": 6.07,
   "production": 2.37
  },
  {
@@ -286,7 +286,7 @@
   "base": null,
   "label": "Focus ring",
   "min": 3,
-  "ratio": 9.52,
+  "ratio": 10.01,
   "production": 5.07
  },
  {
@@ -296,7 +296,7 @@
   "base": null,
   "label": "Primary button",
   "min": 4.5,
-  "ratio": 16.37,
+  "ratio": 17.21,
   "production": 17.58
  },
  {
@@ -306,7 +306,7 @@
   "base": null,
   "label": "Primary hover",
   "min": 4.5,
-  "ratio": 11.5,
+  "ratio": 12.09,
   "production": 12.63
  },
  {
@@ -316,7 +316,7 @@
   "base": null,
   "label": "Secondary button",
   "min": 4.5,
-  "ratio": 14.76,
+  "ratio": 15.64,
   "production": 15.84
  },
  {
@@ -326,7 +326,7 @@
   "base": null,
   "label": "Secondary hover",
   "min": 4.5,
-  "ratio": 13.02,
+  "ratio": 14.06,
   "production": 13.95
  },
  {
@@ -366,7 +366,7 @@
   "base": "raised",
   "label": "Success pill",
   "min": 4.5,
-  "ratio": 5.4,
+  "ratio": 5.48,
   "production": 3.95
  },
  {
@@ -376,7 +376,7 @@
   "base": "raised",
   "label": "Warning pill",
   "min": 4.5,
-  "ratio": 7.85,
+  "ratio": 7.96,
   "production": 4.42
  },
  {
@@ -386,7 +386,7 @@
   "base": "raised",
   "label": "Danger pill",
   "min": 4.5,
-  "ratio": 5.59,
+  "ratio": 5.68,
   "production": 3.8
  },
  {
@@ -406,7 +406,7 @@
   "base": "well",
   "label": "Success pill on well",
   "min": 4.5,
-  "ratio": 4.87,
+  "ratio": 5.1,
   "production": 3.79
  },
  {
@@ -416,7 +416,7 @@
   "base": "well",
   "label": "Warning pill on well",
   "min": 4.5,
-  "ratio": 7.09,
+  "ratio": 7.43,
   "production": 4.26
  },
  {
@@ -426,7 +426,7 @@
   "base": "well",
   "label": "Danger pill on well",
   "min": 4.5,
-  "ratio": 5.04,
+  "ratio": 5.28,
   "production": 3.65
  },
  {
@@ -436,7 +436,7 @@
   "base": null,
   "label": "Tag",
   "min": 4.5,
-  "ratio": 6.02,
+  "ratio": 6.39,
   "production": 5.17
  },
  {
@@ -446,7 +446,7 @@
   "base": null,
   "label": "Selected segment",
   "min": 4.5,
-  "ratio": 17.37,
+  "ratio": 17.65,
   "production": 17.58
  },
  {
@@ -476,7 +476,7 @@
   "base": null,
   "label": "Hovered row",
   "min": 4.5,
-  "ratio": 15.56,
+  "ratio": 16.36,
   "production": 16.41
  },
  {
@@ -486,7 +486,7 @@
   "base": null,
   "label": "Hovered row, secondary",
   "min": 4.5,
-  "ratio": 6.35,
+  "ratio": 6.68,
   "production": 5.35
  },
  {

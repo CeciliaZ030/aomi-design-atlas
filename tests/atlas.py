@@ -14,7 +14,7 @@ def everything_works():
             with page.expect_download() as got: page.click(f"dialog [data-file={kind}]")
             assert got.value.suggested_filename == name and got.value.path().stat().st_size > 400, name
             if kind == "json": assert json.loads(got.value.path().read_text())["palette"]["original"]["orbital-blue"] == "#416CA3"
-            if kind == "product": assert "--aomi-paper: #faf6ee" in got.value.path().read_text()
+            if kind == "product": assert "--aomi-paper: #fdfcfa" in got.value.path().read_text()
         page.keyboard.press("Escape")
         page.click("#palette button:last-child"); assert "303f60" in page.inner_html("#swatches").lower()
         page.click("#theme button:last-child"); assert ":1" in page.inner_text("#contrast")

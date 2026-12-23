@@ -6,6 +6,7 @@ import { SearchField } from "@/ui/aomi/search-field";
 import { Pills } from "../mock/chrome";
 import { WalletPrompt } from "../chat/mock-bar";
 import { Runtime, Synthetic } from "../mock/product";
+import { setTheme, useDark } from "../mock/theme";
 import { useSyntheticWallet } from "../mock/wallet";
 import inventory from "../../registry/inventory.json";
 import { GROUPS, type Entry, type Kind } from "./entries";
@@ -97,10 +98,11 @@ function download(name: string, text: string, type: string) {
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }
-/** Reloads with the other set or theme, and keeps the reader's place. */
+/** Reloads with the other set, and keeps the reader's place. */
 function go(key: string, value: string) {
   const url = new URL(location.href);
   url.searchParams.set(key, value);
+  url.searchParams.set("theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
   location.href = url.href;
 }
 
@@ -120,12 +122,11 @@ const ROUTES = [["ask", "Aomi asks", "The turn pauses for your answer"], ["sign"
 const TOKENS = { id: "tokens", title: "Tokens", intro: "The values under everything above. Every name stays as it is in production, so the file is a drop-in. Colors and shadows move, and nothing else." };
 
 export function RegistryPage() {
-  const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"));
+  const dark = useDark();
   const [narrow, setNarrow] = useState(false);
   const [query, setQuery] = useState("");
   const { kit, request } = useSyntheticWallet({ connected: true, signedIn: true });
   const side = useRef<HTMLElement>(null);
-  useEffect(() => { document.documentElement.classList.toggle("dark", dark); document.documentElement.classList.toggle("light", !dark); }, [dark]);
   const found = query.trim().toLowerCase();
   const groups = useMemo(() => GROUPS.map((group) => ({ ...group, entries: group.entries.filter((e) => !found || `${e.name} ${e.code} ${e.when} ${e.source} ${e.motif ?? ""}`.toLowerCase().includes(found)) })).filter((group) => group.entries.length), [found]);
   const nav = [...groups, ...(found ? [] : [{ ...TOKENS, entries: TOKEN_SECTIONS }])];
@@ -160,7 +161,7 @@ export function RegistryPage() {
               <nav aria-label="Design Atlas"><a href="atlas.html">Atlas</a><a aria-current="page" href="registry.html">Registry</a><a href="chat.html">Chat</a></nav>
               <div>
                 <Pills label="Component set" value={__VARIANT__} onChange={(v) => go("set", v)} options={[{ value: "production", label: "Production" }, { value: "v2", label: "Atlas v2" }]} />
-                <Pills label="Theme" value={dark ? "dark" : "light"} onChange={(v) => setDark(v === "dark")} options={[{ value: "light", label: "Light" }, { value: "dark", label: "Dark" }]} />
+                <Pills label="Theme" value={dark ? "dark" as const : "light" as const} onChange={setTheme} options={[{ value: "light", label: "Light" }, { value: "dark", label: "Dark" }]} />
                 <span className="max-lg:hidden"><Pills label="Demo width" value={narrow ? "390" : "full"} onChange={(v) => setNarrow(v === "390")} options={[{ value: "full", label: "Desktop" }, { value: "390", label: "Phone" }]} /></span>
               </div>
             </div>

@@ -1,7 +1,7 @@
 html,body{height:100%;margin:0}
 /* Page furniture shared with the bar above the Chat. Its colors are its own, so
    they hold still while the components switch between production and Atlas v2. */
-:root{--a-paper:#faf6ee;--a-panel:#f1eade;--a-ink:#1c171d;--a-soft:#534e50;--a-line:#29212a33;--a-coral:#e87868;--a-tile:#fffdf9;--a-focus:#233d69}
+:root{--a-paper:#fdfcfa;--a-panel:#f3f1ed;--a-ink:#1c171d;--a-soft:#534e50;--a-line:#29212a33;--a-coral:#e87868;--a-tile:#ffffff;--a-focus:#233d69}
 :root.dark{--a-paper:#1c171d;--a-panel:#28212b;--a-ink:#f6eadf;--a-soft:#bfb0ae;--a-line:#f6eadf2e;--a-tile:#4a3f4e;--a-focus:#94b8cb}
 .a-mono{display:flex;align-items:center;gap:12px;font:12px/1.4 "Geist Mono",monospace;letter-spacing:.095em;text-transform:uppercase}
 .a-star{flex:none;color:#df6048;width:20px;height:20px;border-radius:50%;background:repeating-conic-gradient(currentColor 0deg 12deg,transparent 12deg 30deg)}

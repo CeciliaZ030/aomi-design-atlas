@@ -64,7 +64,7 @@ for (const [page, meta] of Object.entries(PAGES)) {
 <title>${meta.title}</title>
 </head>
 <body>
-<div id="root"><p style="margin:0;padding:15vh 6vw;min-height:100vh;box-sizing:border-box;background:#faf6ee;color:#1c171d;font:28px Georgia,serif">Loading ${meta.title}…</p></div>
+<div id="root"><p style="margin:0;padding:15vh 6vw;min-height:100vh;box-sizing:border-box;background:#fdfcfa;color:#1c171d;font:28px Georgia,serif">Loading ${meta.title}…</p></div>
 <noscript>This page needs JavaScript to run Aomi’s components.</noscript>
 <style>${FACES}</style>
 <script type="text/plain" id="css-v2">${parts.v2.css}</script>

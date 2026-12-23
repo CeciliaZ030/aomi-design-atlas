@@ -18,6 +18,7 @@ import type { WalletAccountMenuOptions } from "@/account/account-menu-types";
 import { ORIGIN, SyntheticBackend } from "./backend";
 import { routes } from "./routes";
 import { script } from "./story";
+import { PageTheme } from "./theme";
 
 export const backend = new SyntheticBackend(script);
 backend.routes.push(routes);
@@ -33,7 +34,7 @@ const queries = new QueryClient();
 export function Synthetic({ kit, children }: { kit: AomiWalletKit; children: ReactNode }) {
   return (
     <QueryClientProvider client={queries}><ExtUserProvider><AomiWalletKitContextProvider value={kit}>
-      <ShellTransportProvider baseUrl={ORIGIN}>{children}</ShellTransportProvider>
+      <ShellTransportProvider baseUrl={ORIGIN}><PageTheme />{children}</ShellTransportProvider>
     </AomiWalletKitContextProvider></ExtUserProvider></QueryClientProvider>
   );
 }

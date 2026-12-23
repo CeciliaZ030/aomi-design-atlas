@@ -41,6 +41,15 @@ def axe(page, scope="document", skip=()):
       .then(r => r.violations.map(v => ({id: v.id, impact: v.impact, count: v.nodes.length, first: v.nodes.slice(0, 3).map(n => n.html.slice(0, 160) + ' :: ' + (n.any[0]?.message ?? '').slice(0, 140))})))""", [scope, list(skip)])
     return found
 
+def painted(page, theme):
+    """Every surface shows this theme: none is left on the other one."""
+    page.wait_for_timeout(700)
+    wrong = page.evaluate("""(theme) => { const light = (el) => { const c = getComputedStyle(el).color.match(/[\\d.]+/g).map(Number); return (c[0] + c[1] + c[2]) / 3 < 128; };
+      return [...document.querySelectorAll('h1,h2,h3,p,li,.text-aomi-fg')].filter(el => el.checkVisibility() && el.textContent.trim() && light(el) !== (theme === 'light') && !el.closest('button,[data-slot],[role=dialog] ~ *') && !/action|success|danger|warning|on-/.test(el.className)).slice(0, 5).map(el => el.tagName + ' ' + el.textContent.slice(0, 40)); }""", theme)
+    assert not wrong, f"not {theme}: {wrong}"
+    classes = page.evaluate("[document.documentElement.classList.contains('dark'), document.querySelectorAll('.dark').length]")
+    assert classes[0] == (theme == "dark") and (theme == "dark" or classes[1] == 0), classes
+
 def run(checks):
     """`python tests/x.py [name…]`: runs the named checks, or all of them."""
     names, failed = sys.argv[1:], 0

@@ -1,6 +1,6 @@
 """The registry: every specimen renders, the interactive ones work, tokens match."""
 import json
-from common import ROOT, axe, expect, fits, opened, run, shot
+from common import ROOT, axe, expect, fits, opened, painted, run, shot
 
 def warm(page):
     """Bring every live chat near the screen and wait until its question has mounted."""
@@ -90,10 +90,22 @@ def widths():
     for width in (320, 390, 768, 1024):
         with opened("registry.html", "?theme=light", width=width) as page: warm(page); fits(page)
 
+def theme_wins():
+    """The switch beats the computer's own setting, for the page and every component in it."""
+    for system, pick in (("dark", "light"), ("light", "dark")):
+        with opened("registry.html", color_scheme=system) as page:
+            page.wait_for_timeout(1000); painted(page, system)
+            theme = lambda: page.get_by_role("group", name="Theme", exact=True).get_by_role("radio", name=pick.capitalize())
+            theme().check(); painted(page, pick)
+            page.reload(); painted(page, pick)
+            page.get_by_role("radio", name="Production", exact=True).check(no_wait_after=True); page.wait_for_url("**set=production**"); page.wait_for_timeout(1500)
+            expect(theme()).to_be_checked(); painted(page, pick)
+            page.get_by_role("navigation", name="Design Atlas").get_by_role("link", name="Chat").click(); page.wait_for_url("**/chat.html**"); page.wait_for_timeout(1500); painted(page, pick)
+
 def axe_in(theme, production=False):
     with opened("registry.html", f"?theme={theme}", reduced_motion="reduce") as page:
         warm(page); found = axe(page, skip=("aria-allowed-attr",)); assert not found, found
 def accessibility_light(): axe_in("light")
 def accessibility_dark(): axe_in("dark")
 
-run([every_entry, variables_exist, entries_match_source, dialogs_return_focus, review_works, questions_answer, menus_open, controls, widths, accessibility_light, accessibility_dark])
+run([every_entry, variables_exist, entries_match_source, dialogs_return_focus, review_works, questions_answer, menus_open, controls, widths, theme_wins, accessibility_light, accessibility_dark])
