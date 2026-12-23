@@ -1,21 +1,22 @@
-<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Aomi — Design Atlas, Vol. 01</title>
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Aomi Design Atlas</title><meta name="claude:search" content="Aomi’s brand and product design atlas. Eight interactive chapters cover philosophy, color, typography, material, geometry, motion, voice and applications, with token downloads. It links to a live component registry and a mock Chat that runs on synthetic data. Also a style guide, brand book or design system.">
 <style>STYLE</style>
 <body>
-<header><a href="#cover" class="identity" aria-label="Aomi cover">LOGOaomi</a><div class="tools"><button data-open="contents"><i class="lines"></i>Index</button><button data-open="downloads">Resources <span>↓</span></button></div></header>
+<a class="skip" href="#philosophy">Skip to the first chapter</a>
+<header><a href="#cover" class="identity" aria-label="Aomi cover">LOGOaomi</a><div class="tools"><a href="registry.html">Registry</a><a href="chat.html">Chat</a><button data-open="contents"><i class="lines"></i>Index</button><button data-open="downloads">Downloads</button></div></header>
 <main>
 <div id="cover">
-<canvas id="cosmos" aria-label="Pearl system. Drag to rotate"></canvas>
-<div class="intro"><small><b class="star">✦</b> Aomi Labs　 /　 Vol. 01</small>
+<canvas id="cosmos" role="img" aria-label="Pearl system. Drag to rotate"></canvas>
+<div class="intro">
 <h1>Design<br><em>Atlas</em></h1>
 <p>Human intent. Machine precision.</p>
-<button class="primary" onclick="location.hash='philosophy'">Explore atlas <span>↓</span></button></div>
-<div class="credit"><small>Fig. 00　/　Orbital study</small><button class="pause" aria-label="Pause motion">Ⅱ</button></div>
+<button class="primary" onclick="location.hash='philosophy'">Explore the atlas</button></div>
+<div class="credit"><button class="pause" aria-label="Pause motion">Ⅱ</button></div>
 </div>
-<nav></nav>
+<nav aria-label="Chapters"></nav>
 <article></article>
-<footer><a class="identity" href="#cover">LOGOaomi</a><small>Design Atlas　 /　Vol. 01</small><a href="#cover">Back to top ↑</a></footer>
+<footer><a class="identity" href="#cover">LOGOaomi</a><p>Volume 01, second edition</p><a href="#cover">Back to top</a></footer>
 </main>
-<dialog id="contents"><button class="close" aria-label="Close">×</button><small>Volume 01</small><h3>Index</h3><div class="list"></div></dialog>
-<dialog id="downloads"><button class="close" aria-label="Close">×</button><small>Aomi Labs　 /　Vol. 01</small><h3>Resources</h3><div class="list"><button data-file="json">Design tokens · JSON <span>↓</span></button><button data-file="css">Custom properties · CSS <span>↓</span></button><button data-file="svg">Aomi mark · SVG <span>↓</span></button><button data-file="png">Current orbital study · PNG <span>↓</span></button></div></dialog>
+<dialog id="contents" aria-labelledby="contents-title"><button class="close" aria-label="Close">×</button><h3 id="contents-title">Index</h3><div class="list"></div></dialog>
+<dialog id="downloads" aria-labelledby="downloads-title"><button class="close" aria-label="Close">×</button><h3 id="downloads-title">Downloads</h3><div class="list"><button data-file="json">Brand tokens <span class="mono">JSON</span></button><button data-file="css">Brand properties <span class="mono">CSS</span></button><button data-file="product">Product tokens, Atlas v2 <span class="mono">CSS</span></button><button data-file="svg">Aomi mark <span class="mono">SVG</span></button><button data-file="png">This orbital study <span class="mono">PNG</span></button></div></dialog>
 <div id="notice" role="status"></div>
 <script>CODE</script></body></html>

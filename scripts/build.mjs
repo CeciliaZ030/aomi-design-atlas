@@ -44,8 +44,9 @@ for (const [page, meta] of Object.entries(PAGES)) {
   if (only.length && !only.includes(page)) continue;
   const parts = {};
   for (const variant of ["v2", "production"]) {
-    const roots = variant === "v2" ? [SHIM, OVERLAY, VENDOR] : [SHIM, VENDOR];
-    const out = await bundle({ entry: join(ROOT, `src/${page}/main.tsx`), roots, define: { __VARIANT__: JSON.stringify(variant) } }).catch((error) => {
+    // Production falls back to the overlay only for the files it does not have.
+    const roots = variant === "v2" ? [SHIM, OVERLAY, VENDOR] : [SHIM, VENDOR, OVERLAY];
+    const out = await bundle({ entry: join(ROOT, `src/${page}/main.tsx`), roots, define: { __VARIANT__: JSON.stringify(variant), __TOKENS_CSS__: page === "registry" ? JSON.stringify(readFileSync(join(ROOT, "tokens/design-tokens.css"), "utf8")) : '""' } }).catch((error) => {
       console.error(error.errors.map((e) => `${e.location?.file ?? ""}:${e.location?.line ?? ""} ${e.text}`).join("\n"));
       process.exit(1);
     });

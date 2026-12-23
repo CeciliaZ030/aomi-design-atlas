@@ -35,9 +35,9 @@
   /* The selected segment on its g1 track: panel in light; in dark one clear
      step above the g2 hover, so selected never looks like hovered. */
   --aomi-segment-fill: #fffdfa;
-  /* The tooltip fill: deep cobalt under white ink in light; in dark one step
+  /* The tooltip fill: production's own grey under white ink; in dark one step
      above the g2 structure tone, so it lifts off panels without glaring. */
-  --aomi-tip: #303f60;
+  --aomi-tip: #333333;
   --aomi-white: #ffffff;
   --aomi-black: #000000;
 
@@ -157,7 +157,7 @@
   --aomi-g4: #f4e3d9;
   --aomi-g4-hover: #fff3ea;
   --aomi-segment-fill: #4a404d;
-  --aomi-tip: #4a404d;
+  --aomi-tip: #454545;
 
   --aomi-b2: #2a3a55;
   --aomi-sky: #82b5d1;

@@ -6,7 +6,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
-import { bundle, ROOT, SHIM } from "./lib.mjs";
+import { bundle, OVERLAY, ROOT, SHIM } from "./lib.mjs";
 
 const src = process.env.AOMI_SRC;
 if (!src) throw new Error("Set AOMI_SRC to a checkout of aomi-labs/aomi");
@@ -17,7 +17,7 @@ const packages = join(src, "packages");
 
 const reached = new Set();
 for (const page of ["registry", "chat"]) {
-  const out = await bundle({ entry: join(ROOT, `src/${page}/main.tsx`), roots: [SHIM, packages] });
+  const out = await bundle({ entry: join(ROOT, `src/${page}/main.tsx`), roots: [SHIM, packages, OVERLAY] });
   for (const input of Object.keys(out.metafile.inputs)) {
     const rel = relative(packages, join(ROOT, input));
     if (!rel.startsWith("..")) reached.add(rel);

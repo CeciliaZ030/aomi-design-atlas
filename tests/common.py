@@ -51,5 +51,5 @@ def run(checks):
             print(f"pass  {check.__name__}{f'  {note}' if note else ''}", flush=True)
         except Exception as error:
             failed += 1
-            print(f"FAIL  {check.__name__}  {str(error)[:900]}", flush=True)
+            print(f"FAIL  {check.__name__}  {(str(error) or repr(__import__("traceback").extract_tb(error.__traceback__)[-1].line))[:900]}", flush=True)
     sys.exit(bool(failed))

@@ -1,1 +1,4 @@
 html,body{height:100%;margin:0}
+/* The registry's own heading and figures; everything else is Aomi's. */
+.atlas-display{font-size:clamp(2.25rem,5vw,3.5rem);line-height:1.04;font-weight:400;letter-spacing:-.03em;text-wrap:balance}
+.atlas-figure{font-family:"Geist Mono",ui-monospace,monospace;font-size:1.5rem;line-height:2rem;letter-spacing:-.05em}

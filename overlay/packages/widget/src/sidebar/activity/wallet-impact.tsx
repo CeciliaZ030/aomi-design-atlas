@@ -184,7 +184,9 @@ export function ImpactPanel({
       ) : null}
       <div
         data-impact-rows={entries.length}
-        className={cn(failed && "opacity-50")}
+        // Changes that will not happen lose their gain and loss colors but stay
+        // readable: they are the reason to stop.
+        className={cn(failed && "grayscale")}
       >
         {shown.map((entry, index) =>
           entry.type === "balance" ? (

@@ -6,7 +6,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (file) => readFileSync(join(ROOT, file), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
 const themeCss = read("vendor/aomi/packages/widget/src/themes/default.css");
 const block = (css, head) => css.slice(css.indexOf(head)).split("}")[0];
-const vars = (text) => Object.fromEntries([...text.matchAll(/--aomi-([\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].replace(/\s+/g, " ").trim()]));
+const vars = (text) => Object.fromEntries([...text.matchAll(/--aomi-([\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].replace(/\s+/g, " ").replace(/\( /g, "(").replace(/ \)/g, ")").trim()]));
 const roles = vars(themeCss.slice(themeCss.search(/\.light,\s*\.dark \{/)).split("}")[0]);
 const split = (text) => { const out = [""]; let depth = 0; for (const c of text) { if (c === "(") depth++; if (c === ")") depth--; if (c === "," && !depth) out.push(""); else out[out.length - 1] += c; } return out.map((s) => s.trim()); };
 /** Resolves a value to [r, g, b, a] with 0-255 channels. */

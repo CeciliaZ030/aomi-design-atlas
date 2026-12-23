@@ -49,7 +49,7 @@ export function review(txs: Tx[], legs: Leg[], { spends = [], findings = [], cov
         amount: spend.value === undefined ? (2n ** 256n - 1n).toString() : units(spend.value).toString(), approved: true, unlimited: spend.value === undefined,
         symbol: spend.symbol, name: spend.symbol, decimals: 6, chainId, icon: `token:${spend.symbol.toLowerCase()}`,
       })),
-      fees: [], gas: null, warnings, logs: [], networkFee: "0.0000041 ETH", networkFeeUsd: "$0.01",
+      fees: [], gas: simulation === "failed" ? null : { units: "341000" }, warnings, logs: [], networkFee: "0.0000041 ETH", networkFeeUsd: "$0.01",
       guards: [{ name: "Protocol guard", status: blocked ? "failed" as const : findings.length ? "warning" as const : "passed" as const, message: findings[0]?.message ?? null }],
     },
     transactionSafety: {

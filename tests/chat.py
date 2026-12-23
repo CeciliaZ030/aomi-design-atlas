@@ -25,7 +25,10 @@ def confirmed():
             button(page, "Confirm").click()
             page.wait_for_timeout(500)
         expect(page.get_by_text("1,200 USDC is now supplied to Aave on Base.")).to_be_visible(timeout=15000)
-        expect(page.get_by_text("Confirmed", exact=True)).to_have_count(2)
+        page.mouse.move(640, 5)  # off the rows, which open a detail card on hover
+        rows = page.get_by_test_id("activity-history-row")
+        expect(rows).to_have_count(2)
+        expect(rows.filter(has_text="Confirmed")).to_have_count(2)
         shot(page, "chat-confirmed")
 
 def rejected_in_wallet():

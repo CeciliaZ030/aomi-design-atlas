@@ -12,7 +12,7 @@ const OUTCOMES: { value: Outcome; label: string }[] = [
 
 /** Page chrome, deliberately outside the product: what is fake, and what happens next. */
 export function MockBar(props: {
-  outcome: Outcome; setOutcome: (value: Outcome) => void; connected: boolean; setConnected: (value: boolean) => void; signedIn: boolean; setSignedIn: (value: boolean) => void;
+  outcome: Outcome; setOutcome: (value: Outcome) => void; connected: boolean; setConnected: (value: boolean) => void;
 }) {
   const [open, setOpen] = useState(false);
   const controls = (

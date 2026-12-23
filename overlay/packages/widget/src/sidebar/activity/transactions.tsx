@@ -353,6 +353,7 @@ export function TransactionCard({
               >
                 <span
                   aria-hidden="true"
+                  data-active-phase={live || undefined}
                   className={cn(
                     "flex h-2 items-center",
                     wrong
@@ -363,7 +364,6 @@ export function TransactionCard({
                   )}
                 >
                   <span
-                    data-active-phase={live || undefined}
                     className={cn(
                       "size-2 shrink-0 rounded-full border-[1.5px] border-current transition-colors motion-reduce:transition-none",
                       ((done && !live) || wrong) && "bg-current",
