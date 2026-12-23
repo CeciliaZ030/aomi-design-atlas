@@ -1,0 +1,288 @@
+"use client";
+
+import { createScopedStorage } from "@aomi-labs/client";
+
+// Assembles the focused control hooks in ../control/ into useControl().
+// Change behaviour in the hook that owns it (api-key, secrets, agent-secrets,
+// auth-endpoints, per-thread-control).
+
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  type ReactNode,
+} from "react";
+import type { Aomi } from "@aomi-labs/client";
+import type { ThreadControlState, ThreadMetadata } from "../state/thread-store";
+import type { RuntimeAccount } from "../query/display-cache";
+import {
+  getControlSessionId,
+  getOrCreateClientId,
+} from "../utils/client-session";
+
+import {
+  useApiKeyImpl,
+  type ApiKeyState,
+  type ApiKeyActions,
+} from "../control/api-key";
+import { useSecretsImpl, type SecretsActions } from "../control/secrets";
+import {
+  useAuthEndpointsImpl,
+  type AuthEndpointsState,
+  type AuthEndpointsActions,
+} from "../control/auth-endpoints";
+import {
+  usePerThreadControlImpl,
+  type PerThreadControlActions,
+} from "../control/per-thread-control";
+
+// =============================================================================
+// Public types
+// =============================================================================
+
+/** All control state. Prefer the focused hooks below for one slice. */
+export type ControlState = ApiKeyState &
+  AuthEndpointsState & {
+    clientId: string | null;
+  };
+
+export type ControlContextApi = ApiKeyActions &
+  SecretsActions &
+  AuthEndpointsActions &
+  PerThreadControlActions & {
+    state: ControlState;
+    /** Synchronous getter used by the runtime to read the latest state from a
+     *  callback that fires outside render. */
+    getControlState: () => ControlState;
+  };
+
+// =============================================================================
+// Context
+// =============================================================================
+
+const ControlContext = createContext<ControlContextApi | null>(null);
+
+export function useControl(): ControlContextApi {
+  const ctx = useContext(ControlContext);
+  if (!ctx) {
+    throw new Error("useControl must be used within ControlContextProvider");
+  }
+  return ctx;
+}
+
+// Focused slice readers over the same state as useControl().
+
+export function useApiKey(): {
+  state: ApiKeyState & { clientId: string | null };
+  actions: ApiKeyActions;
+} {
+  const ctx = useControl();
+  return {
+    state: { apiKey: ctx.state.apiKey, clientId: ctx.state.clientId },
+    actions: { setApiKey: ctx.setApiKey },
+  };
+}
+
+export function useAuthEndpoints(): {
+  state: AuthEndpointsState;
+  actions: AuthEndpointsActions;
+} {
+  const ctx = useControl();
+  return {
+    state: {
+      availableModels: ctx.state.availableModels,
+      defaultModel: ctx.state.defaultModel,
+      authorizedAgents: ctx.state.authorizedAgents,
+      agentCards: ctx.state.agentCards,
+      defaultAgent: ctx.state.defaultAgent,
+      modelsLoading: ctx.state.modelsLoading,
+    },
+    actions: {
+      getAvailableModels: ctx.getAvailableModels,
+      getAuthorizedAgents: ctx.getAuthorizedAgents,
+    },
+  };
+}
+
+export function usePerThreadControl(): {
+  actions: PerThreadControlActions;
+} {
+  const ctx = useControl();
+  return {
+    actions: {
+      getCurrentThreadControl: ctx.getCurrentThreadControl,
+      getCurrentThreadTarget: ctx.getCurrentThreadTarget,
+      getCurrentThreadAgent: ctx.getCurrentThreadAgent,
+      getPreferredThreadControl: ctx.getPreferredThreadControl,
+      onModelSelect: ctx.onModelSelect,
+      onAgentSelect: ctx.onAgentSelect,
+      onAgentTargetSelect: ctx.onAgentTargetSelect,
+      markControlSynced: ctx.markControlSynced,
+    },
+  };
+}
+
+// =============================================================================
+// Provider
+// =============================================================================
+
+export type ControlContextProviderProps = {
+  children: ReactNode;
+  aomi: Aomi;
+  sessionId: string;
+  getThreadMetadata: (threadId: string) => ThreadMetadata | undefined;
+  updateThreadMetadata: (
+    threadId: string,
+    partial: Partial<ThreadMetadata>,
+  ) => void;
+  agent?: string | null;
+  apiKeyPersistence?: "memory" | "session";
+  backendUrl?: string;
+  accountSessionAvailable?: boolean;
+  /** Who the session belongs to; a guest has no account data to load. */
+  account?: RuntimeAccount | null;
+};
+
+export function ControlContextProvider({
+  children,
+  aomi,
+  sessionId,
+  getThreadMetadata,
+  updateThreadMetadata,
+  agent,
+  apiKeyPersistence,
+  backendUrl = "",
+  accountSessionAvailable = false,
+  account,
+}: ControlContextProviderProps) {
+  // ---------------------------------------------------------------------------
+  // Stable refs into the central plumbing (aomi, the props that change
+  // per render). Each focused hook reads from these via the args we pass it.
+  // ---------------------------------------------------------------------------
+  const aomiRef = useRef(aomi);
+  aomiRef.current = aomi;
+
+  const sessionIdRef = useRef(sessionId);
+  sessionIdRef.current = sessionId;
+
+  const getThreadMetadataRef = useRef(getThreadMetadata);
+  getThreadMetadataRef.current = getThreadMetadata;
+
+  const updateThreadMetadataRef = useRef(updateThreadMetadata);
+  updateThreadMetadataRef.current = updateThreadMetadata;
+
+  const storageScope = useMemo(
+    () => ({ backendUrl, agentScope: agent }),
+    [backendUrl, agent],
+  );
+  const storage = useMemo(
+    () => createScopedStorage(storageScope),
+    [storageScope],
+  );
+  const clientIdRef = useRef<string | null>(null);
+  const clientIdScopeRef = useRef(storage.key("clientId"));
+  if (
+    clientIdRef.current === null ||
+    clientIdScopeRef.current !== storage.key("clientId")
+  ) {
+    clientIdRef.current = getOrCreateClientId(storage);
+    clientIdScopeRef.current = storage.key("clientId");
+  }
+  const apiKey = useApiKeyImpl(storageScope, apiKeyPersistence);
+  const apiKeyRef = useRef(apiKey.state.apiKey);
+  apiKeyRef.current = apiKey.state.apiKey;
+
+  // Stable callback used by every backend call that needs to identify this
+  // (clientId, threadId) tuple. Empty deps — reads from refs.
+  const getCurrentControlSessionId = useCallback(
+    () => getControlSessionId(clientIdRef.current, sessionIdRef.current),
+    [],
+  );
+
+  const secrets = useSecretsImpl({
+    aomiRef,
+    clientIdRef,
+    getControlSessionId: getCurrentControlSessionId,
+  });
+
+  const authEndpoints = useAuthEndpointsImpl({
+    aomiRef,
+    apiKeyRef,
+    getControlSessionId: getCurrentControlSessionId,
+    apiKey: apiKey.state.apiKey,
+    credentialRevision: apiKey.revision,
+    accountSessionAvailable,
+    agent,
+  });
+
+  const { agentCards } = authEndpoints.state;
+  const authorizedAgents = useMemo(
+    () => [...new Set(agentCards.map((agent) => agent.agent))],
+    [agentCards],
+  );
+
+  // Refs for the auth-endpoint state so per-thread-control callbacks can read
+  // the latest values without re-creating themselves on every fetch.
+  const availableModelsRef = useRef(authEndpoints.state.availableModels);
+  availableModelsRef.current = authEndpoints.state.availableModels;
+  const defaultModelRef = useRef(authEndpoints.state.defaultModel);
+  defaultModelRef.current = authEndpoints.state.defaultModel;
+  const authorizedAgentsRef = useRef(authorizedAgents);
+  authorizedAgentsRef.current = authorizedAgents;
+  const agentCardsRef = useRef(agentCards);
+  agentCardsRef.current = agentCards;
+  const defaultAgentRef = useRef(authEndpoints.state.defaultAgent);
+  defaultAgentRef.current = authEndpoints.state.defaultAgent;
+
+  const perThread = usePerThreadControlImpl({
+    storage,
+    sessionIdRef,
+    getThreadMetadataRef,
+    updateThreadMetadataRef,
+    availableModels: authEndpoints.state.availableModels,
+    defaultModel: authEndpoints.state.defaultModel,
+    availableModelsRef,
+    defaultModelRef,
+    sessionId,
+  });
+
+  // ---------------------------------------------------------------------------
+  // Aggregate state + stable getter
+  // ---------------------------------------------------------------------------
+  const aggregateState: ControlState = {
+    apiKey: apiKey.state.apiKey,
+    clientId: clientIdRef.current,
+    availableModels: authEndpoints.state.availableModels,
+    defaultModel: authEndpoints.state.defaultModel,
+    authorizedAgents,
+    agentCards,
+    defaultAgent: authEndpoints.state.defaultAgent,
+    modelsLoading: authEndpoints.state.modelsLoading,
+  };
+
+  const aggregateStateRef = useRef(aggregateState);
+  aggregateStateRef.current = aggregateState;
+
+  const getControlState = useCallback(() => aggregateStateRef.current, []);
+
+  // ---------------------------------------------------------------------------
+  // Assemble the public api
+  // ---------------------------------------------------------------------------
+  const api: ControlContextApi = {
+    state: aggregateState,
+    getControlState,
+    ...apiKey.actions,
+    ...secrets,
+    ...authEndpoints.actions,
+    ...perThread,
+  };
+
+  return (
+    <ControlContext.Provider value={api}>{children}</ControlContext.Provider>
+  );
+}
+
+export type { ThreadControlState };

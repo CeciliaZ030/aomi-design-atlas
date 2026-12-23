@@ -1,0 +1,982 @@
+[
+ {
+  "theme": "light",
+  "ink": "fg",
+  "ground": "bg",
+  "base": null,
+  "label": "Body text",
+  "min": 4.5,
+  "ratio": 15.46,
+  "production": 17.58
+ },
+ {
+  "theme": "light",
+  "ink": "muted",
+  "ground": "bg",
+  "base": null,
+  "label": "Secondary text",
+  "min": 4.5,
+  "ratio": 6.22,
+  "production": 5.74
+ },
+ {
+  "theme": "light",
+  "ink": "fg",
+  "ground": "raised",
+  "base": null,
+  "label": "Body text",
+  "min": 4.5,
+  "ratio": 16.13,
+  "production": 17.58
+ },
+ {
+  "theme": "light",
+  "ink": "muted",
+  "ground": "raised",
+  "base": null,
+  "label": "Secondary text",
+  "min": 4.5,
+  "ratio": 6.49,
+  "production": 5.74
+ },
+ {
+  "theme": "light",
+  "ink": "fg",
+  "ground": "well",
+  "base": null,
+  "label": "Body text",
+  "min": 4.5,
+  "ratio": 14.48,
+  "production": 16.84
+ },
+ {
+  "theme": "light",
+  "ink": "muted",
+  "ground": "well",
+  "base": null,
+  "label": "Secondary text",
+  "min": 4.5,
+  "ratio": 5.83,
+  "production": 5.5
+ },
+ {
+  "theme": "light",
+  "ink": "fg",
+  "ground": "surface",
+  "base": null,
+  "label": "Body text",
+  "min": 4.5,
+  "ratio": 13.39,
+  "production": 15.84
+ },
+ {
+  "theme": "light",
+  "ink": "muted",
+  "ground": "surface",
+  "base": null,
+  "label": "Secondary text",
+  "min": 4.5,
+  "ratio": 5.39,
+  "production": 5.17
+ },
+ {
+  "theme": "light",
+  "ink": "accent-strong",
+  "ground": "bg",
+  "base": null,
+  "label": "Links, selected",
+  "min": 4.5,
+  "ratio": 10.2,
+  "production": 5.29
+ },
+ {
+  "theme": "light",
+  "ink": "success",
+  "ground": "bg",
+  "base": null,
+  "label": "Success text",
+  "min": 4.5,
+  "ratio": 6.18,
+  "production": 4.61
+ },
+ {
+  "theme": "light",
+  "ink": "danger",
+  "ground": "bg",
+  "base": null,
+  "label": "Danger text",
+  "min": 4.5,
+  "ratio": 6.27,
+  "production": 4.33
+ },
+ {
+  "theme": "light",
+  "ink": "warning-ink",
+  "ground": "bg",
+  "base": null,
+  "label": "Warning text",
+  "min": 4.5,
+  "ratio": 9.02,
+  "production": 5.02
+ },
+ {
+  "theme": "light",
+  "ink": "accent",
+  "ground": "bg",
+  "base": null,
+  "label": "Progress, motif",
+  "min": 3,
+  "ratio": 5.08,
+  "production": 3.71
+ },
+ {
+  "theme": "light",
+  "ink": "warning",
+  "ground": "bg",
+  "base": null,
+  "label": "Warning mark",
+  "min": 3,
+  "ratio": 6.18,
+  "production": 2.47
+ },
+ {
+  "theme": "light",
+  "ink": "ring",
+  "ground": "bg",
+  "base": null,
+  "label": "Focus ring",
+  "min": 3,
+  "ratio": 10.2,
+  "production": 5.29
+ },
+ {
+  "theme": "light",
+  "ink": "accent-strong",
+  "ground": "raised",
+  "base": null,
+  "label": "Links, selected",
+  "min": 4.5,
+  "ratio": 10.64,
+  "production": 5.29
+ },
+ {
+  "theme": "light",
+  "ink": "success",
+  "ground": "raised",
+  "base": null,
+  "label": "Success text",
+  "min": 4.5,
+  "ratio": 6.44,
+  "production": 4.61
+ },
+ {
+  "theme": "light",
+  "ink": "danger",
+  "ground": "raised",
+  "base": null,
+  "label": "Danger text",
+  "min": 4.5,
+  "ratio": 6.54,
+  "production": 4.33
+ },
+ {
+  "theme": "light",
+  "ink": "warning-ink",
+  "ground": "raised",
+  "base": null,
+  "label": "Warning text",
+  "min": 4.5,
+  "ratio": 9.41,
+  "production": 5.02
+ },
+ {
+  "theme": "light",
+  "ink": "accent",
+  "ground": "raised",
+  "base": null,
+  "label": "Progress, motif",
+  "min": 3,
+  "ratio": 5.3,
+  "production": 3.71
+ },
+ {
+  "theme": "light",
+  "ink": "warning",
+  "ground": "raised",
+  "base": null,
+  "label": "Warning mark",
+  "min": 3,
+  "ratio": 6.45,
+  "production": 2.47
+ },
+ {
+  "theme": "light",
+  "ink": "ring",
+  "ground": "raised",
+  "base": null,
+  "label": "Focus ring",
+  "min": 3,
+  "ratio": 10.64,
+  "production": 5.29
+ },
+ {
+  "theme": "light",
+  "ink": "accent-strong",
+  "ground": "well",
+  "base": null,
+  "label": "Links, selected",
+  "min": 4.5,
+  "ratio": 9.55,
+  "production": 5.07
+ },
+ {
+  "theme": "light",
+  "ink": "success",
+  "ground": "well",
+  "base": null,
+  "label": "Success text",
+  "min": 4.5,
+  "ratio": 5.78,
+  "production": 4.41
+ },
+ {
+  "theme": "light",
+  "ink": "danger",
+  "ground": "well",
+  "base": null,
+  "label": "Danger text",
+  "min": 4.5,
+  "ratio": 5.87,
+  "production": 4.15
+ },
+ {
+  "theme": "light",
+  "ink": "warning-ink",
+  "ground": "well",
+  "base": null,
+  "label": "Warning text",
+  "min": 4.5,
+  "ratio": 8.44,
+  "production": 4.81
+ },
+ {
+  "theme": "light",
+  "ink": "accent",
+  "ground": "well",
+  "base": null,
+  "label": "Progress, motif",
+  "min": 3,
+  "ratio": 4.76,
+  "production": 3.55
+ },
+ {
+  "theme": "light",
+  "ink": "warning",
+  "ground": "well",
+  "base": null,
+  "label": "Warning mark",
+  "min": 3,
+  "ratio": 5.79,
+  "production": 2.37
+ },
+ {
+  "theme": "light",
+  "ink": "ring",
+  "ground": "well",
+  "base": null,
+  "label": "Focus ring",
+  "min": 3,
+  "ratio": 9.55,
+  "production": 5.07
+ },
+ {
+  "theme": "light",
+  "ink": "action-ink",
+  "ground": "action-primary",
+  "base": null,
+  "label": "Primary button",
+  "min": 4.5,
+  "ratio": 10.2,
+  "production": 17.58
+ },
+ {
+  "theme": "light",
+  "ink": "action-ink",
+  "ground": "action-primary-hover",
+  "base": null,
+  "label": "Primary hover",
+  "min": 4.5,
+  "ratio": 9.88,
+  "production": 12.63
+ },
+ {
+  "theme": "light",
+  "ink": "action-tonal-ink",
+  "ground": "action-tonal",
+  "base": null,
+  "label": "Secondary button",
+  "min": 4.5,
+  "ratio": 13.39,
+  "production": 15.84
+ },
+ {
+  "theme": "light",
+  "ink": "action-tonal-ink",
+  "ground": "action-tonal-hover",
+  "base": null,
+  "label": "Secondary hover",
+  "min": 4.5,
+  "ratio": 11.92,
+  "production": 13.95
+ },
+ {
+  "theme": "light",
+  "ink": "action-danger-fg",
+  "ground": "action-danger-bg",
+  "base": null,
+  "label": "Reject",
+  "min": 4.5,
+  "ratio": 6.42,
+  "production": 4.68
+ },
+ {
+  "theme": "light",
+  "ink": "action-danger-fg",
+  "ground": "action-danger-hover",
+  "base": null,
+  "label": "Reject hover",
+  "min": 4.5,
+  "ratio": 5.64,
+  "production": 4.16
+ },
+ {
+  "theme": "light",
+  "ink": "on-danger",
+  "ground": "danger-strong",
+  "base": null,
+  "label": "Danger fill",
+  "min": 4.5,
+  "ratio": 7.9,
+  "production": 5.64
+ },
+ {
+  "theme": "light",
+  "ink": "success",
+  "ground": "success-tint",
+  "base": "raised",
+  "label": "Success pill",
+  "min": 4.5,
+  "ratio": 5.4,
+  "production": 3.95
+ },
+ {
+  "theme": "light",
+  "ink": "warning-ink",
+  "ground": "warning-tint",
+  "base": "raised",
+  "label": "Warning pill",
+  "min": 4.5,
+  "ratio": 7.53,
+  "production": 4.42
+ },
+ {
+  "theme": "light",
+  "ink": "danger",
+  "ground": "danger-tint",
+  "base": "raised",
+  "label": "Danger pill",
+  "min": 4.5,
+  "ratio": 5.6,
+  "production": 3.8
+ },
+ {
+  "theme": "light",
+  "ink": "accent-strong",
+  "ground": "accent-subtle",
+  "base": null,
+  "label": "Accent pill",
+  "min": 4.5,
+  "ratio": 8.99,
+  "production": 4.47
+ },
+ {
+  "theme": "light",
+  "ink": "success",
+  "ground": "success-tint",
+  "base": "well",
+  "label": "Success pill on well",
+  "min": 4.5,
+  "ratio": 4.88,
+  "production": 3.79
+ },
+ {
+  "theme": "light",
+  "ink": "warning-ink",
+  "ground": "warning-tint",
+  "base": "well",
+  "label": "Warning pill on well",
+  "min": 4.5,
+  "ratio": 6.82,
+  "production": 4.26
+ },
+ {
+  "theme": "light",
+  "ink": "danger",
+  "ground": "danger-tint",
+  "base": "well",
+  "label": "Danger pill on well",
+  "min": 4.5,
+  "ratio": 5.05,
+  "production": 3.65
+ },
+ {
+  "theme": "light",
+  "ink": "tag-ink",
+  "ground": "tag",
+  "base": null,
+  "label": "Tag",
+  "min": 4.5,
+  "ratio": 5.39,
+  "production": 5.17
+ },
+ {
+  "theme": "light",
+  "ink": "on-segment",
+  "ground": "segment",
+  "base": null,
+  "label": "Selected segment",
+  "min": 4.5,
+  "ratio": 16.13,
+  "production": 17.58
+ },
+ {
+  "theme": "light",
+  "ink": "tooltip-ink",
+  "ground": "tooltip",
+  "base": null,
+  "label": "Tooltip",
+  "min": 4.5,
+  "ratio": 10.47,
+  "production": 12.63
+ },
+ {
+  "theme": "light",
+  "ink": "on-band",
+  "ground": "b3",
+  "base": null,
+  "label": "White on band",
+  "min": 4.5,
+  "ratio": 5.38,
+  "production": 4.72
+ },
+ {
+  "theme": "light",
+  "ink": "fg",
+  "ground": "hover",
+  "base": null,
+  "label": "Hovered row",
+  "min": 4.5,
+  "ratio": 14.25,
+  "production": 16.41
+ },
+ {
+  "theme": "light",
+  "ink": "muted",
+  "ground": "hover",
+  "base": null,
+  "label": "Hovered row, secondary",
+  "min": 4.5,
+  "ratio": 5.74,
+  "production": 5.35
+ },
+ {
+  "theme": "dark",
+  "ink": "fg",
+  "ground": "bg",
+  "base": null,
+  "label": "Body text",
+  "min": 4.5,
+  "ratio": 14.92,
+  "production": 14.42
+ },
+ {
+  "theme": "dark",
+  "ink": "muted",
+  "ground": "bg",
+  "base": null,
+  "label": "Secondary text",
+  "min": 4.5,
+  "ratio": 8.43,
+  "production": 6.75
+ },
+ {
+  "theme": "dark",
+  "ink": "fg",
+  "ground": "raised",
+  "base": null,
+  "label": "Body text",
+  "min": 4.5,
+  "ratio": 13.43,
+  "production": 14.42
+ },
+ {
+  "theme": "dark",
+  "ink": "muted",
+  "ground": "raised",
+  "base": null,
+  "label": "Secondary text",
+  "min": 4.5,
+  "ratio": 7.59,
+  "production": 6.75
+ },
+ {
+  "theme": "dark",
+  "ink": "fg",
+  "ground": "well",
+  "base": null,
+  "label": "Body text",
+  "min": 4.5,
+  "ratio": 14.25,
+  "production": 13.79
+ },
+ {
+  "theme": "dark",
+  "ink": "muted",
+  "ground": "well",
+  "base": null,
+  "label": "Secondary text",
+  "min": 4.5,
+  "ratio": 8.05,
+  "production": 6.45
+ },
+ {
+  "theme": "dark",
+  "ink": "fg",
+  "ground": "surface",
+  "base": null,
+  "label": "Body text",
+  "min": 4.5,
+  "ratio": 12.23,
+  "production": 12.14
+ },
+ {
+  "theme": "dark",
+  "ink": "muted",
+  "ground": "surface",
+  "base": null,
+  "label": "Secondary text",
+  "min": 4.5,
+  "ratio": 6.91,
+  "production": 5.69
+ },
+ {
+  "theme": "dark",
+  "ink": "accent-strong",
+  "ground": "bg",
+  "base": null,
+  "label": "Links, selected",
+  "min": 4.5,
+  "ratio": 10,
+  "production": 8.35
+ },
+ {
+  "theme": "dark",
+  "ink": "success",
+  "ground": "bg",
+  "base": null,
+  "label": "Success text",
+  "min": 4.5,
+  "ratio": 9.9,
+  "production": 6.39
+ },
+ {
+  "theme": "dark",
+  "ink": "danger",
+  "ground": "bg",
+  "base": null,
+  "label": "Danger text",
+  "min": 4.5,
+  "ratio": 7.96,
+  "production": 5.27
+ },
+ {
+  "theme": "dark",
+  "ink": "warning-ink",
+  "ground": "bg",
+  "base": null,
+  "label": "Warning text",
+  "min": 4.5,
+  "ratio": 11.85,
+  "production": 9.15
+ },
+ {
+  "theme": "dark",
+  "ink": "accent",
+  "ground": "bg",
+  "base": null,
+  "label": "Progress, motif",
+  "min": 3,
+  "ratio": 7.96,
+  "production": 7.12
+ },
+ {
+  "theme": "dark",
+  "ink": "warning",
+  "ground": "bg",
+  "base": null,
+  "label": "Warning mark",
+  "min": 3,
+  "ratio": 10.26,
+  "production": 6.87
+ },
+ {
+  "theme": "dark",
+  "ink": "ring",
+  "ground": "bg",
+  "base": null,
+  "label": "Focus ring",
+  "min": 3,
+  "ratio": 10,
+  "production": 8.35
+ },
+ {
+  "theme": "dark",
+  "ink": "accent-strong",
+  "ground": "raised",
+  "base": null,
+  "label": "Links, selected",
+  "min": 4.5,
+  "ratio": 9.01,
+  "production": 8.35
+ },
+ {
+  "theme": "dark",
+  "ink": "success",
+  "ground": "raised",
+  "base": null,
+  "label": "Success text",
+  "min": 4.5,
+  "ratio": 8.92,
+  "production": 6.39
+ },
+ {
+  "theme": "dark",
+  "ink": "danger",
+  "ground": "raised",
+  "base": null,
+  "label": "Danger text",
+  "min": 4.5,
+  "ratio": 7.17,
+  "production": 5.27
+ },
+ {
+  "theme": "dark",
+  "ink": "warning-ink",
+  "ground": "raised",
+  "base": null,
+  "label": "Warning text",
+  "min": 4.5,
+  "ratio": 10.67,
+  "production": 9.15
+ },
+ {
+  "theme": "dark",
+  "ink": "accent",
+  "ground": "raised",
+  "base": null,
+  "label": "Progress, motif",
+  "min": 3,
+  "ratio": 7.17,
+  "production": 7.12
+ },
+ {
+  "theme": "dark",
+  "ink": "warning",
+  "ground": "raised",
+  "base": null,
+  "label": "Warning mark",
+  "min": 3,
+  "ratio": 9.24,
+  "production": 6.87
+ },
+ {
+  "theme": "dark",
+  "ink": "ring",
+  "ground": "raised",
+  "base": null,
+  "label": "Focus ring",
+  "min": 3,
+  "ratio": 9.01,
+  "production": 8.35
+ },
+ {
+  "theme": "dark",
+  "ink": "accent-strong",
+  "ground": "well",
+  "base": null,
+  "label": "Links, selected",
+  "min": 4.5,
+  "ratio": 9.55,
+  "production": 7.98
+ },
+ {
+  "theme": "dark",
+  "ink": "success",
+  "ground": "well",
+  "base": null,
+  "label": "Success text",
+  "min": 4.5,
+  "ratio": 9.46,
+  "production": 6.11
+ },
+ {
+  "theme": "dark",
+  "ink": "danger",
+  "ground": "well",
+  "base": null,
+  "label": "Danger text",
+  "min": 4.5,
+  "ratio": 7.6,
+  "production": 5.03
+ },
+ {
+  "theme": "dark",
+  "ink": "warning-ink",
+  "ground": "well",
+  "base": null,
+  "label": "Warning text",
+  "min": 4.5,
+  "ratio": 11.31,
+  "production": 8.75
+ },
+ {
+  "theme": "dark",
+  "ink": "accent",
+  "ground": "well",
+  "base": null,
+  "label": "Progress, motif",
+  "min": 3,
+  "ratio": 7.6,
+  "production": 6.8
+ },
+ {
+  "theme": "dark",
+  "ink": "warning",
+  "ground": "well",
+  "base": null,
+  "label": "Warning mark",
+  "min": 3,
+  "ratio": 9.8,
+  "production": 6.57
+ },
+ {
+  "theme": "dark",
+  "ink": "ring",
+  "ground": "well",
+  "base": null,
+  "label": "Focus ring",
+  "min": 3,
+  "ratio": 9.55,
+  "production": 7.98
+ },
+ {
+  "theme": "dark",
+  "ink": "action-ink",
+  "ground": "action-primary",
+  "base": null,
+  "label": "Primary button",
+  "min": 4.5,
+  "ratio": 14.15,
+  "production": 14.42
+ },
+ {
+  "theme": "dark",
+  "ink": "action-ink",
+  "ground": "action-primary-hover",
+  "base": null,
+  "label": "Primary hover",
+  "min": 4.5,
+  "ratio": 16.18,
+  "production": 11.49
+ },
+ {
+  "theme": "dark",
+  "ink": "action-tonal-ink",
+  "ground": "action-tonal",
+  "base": null,
+  "label": "Secondary button",
+  "min": 4.5,
+  "ratio": 12.23,
+  "production": 12.14
+ },
+ {
+  "theme": "dark",
+  "ink": "action-tonal-ink",
+  "ground": "action-tonal-hover",
+  "base": null,
+  "label": "Secondary hover",
+  "min": 4.5,
+  "ratio": 10.42,
+  "production": 10.38
+ },
+ {
+  "theme": "dark",
+  "ink": "action-danger-fg",
+  "ground": "action-danger-bg",
+  "base": null,
+  "label": "Reject",
+  "min": 4.5,
+  "ratio": 8.19,
+  "production": 7.73
+ },
+ {
+  "theme": "dark",
+  "ink": "action-danger-fg",
+  "ground": "action-danger-hover",
+  "base": null,
+  "label": "Reject hover",
+  "min": 4.5,
+  "ratio": 6.78,
+  "production": 6.51
+ },
+ {
+  "theme": "dark",
+  "ink": "on-danger",
+  "ground": "danger-strong",
+  "base": null,
+  "label": "Danger fill",
+  "min": 4.5,
+  "ratio": 4.96,
+  "production": 4.96
+ },
+ {
+  "theme": "dark",
+  "ink": "success",
+  "ground": "success-tint",
+  "base": "raised",
+  "label": "Success pill",
+  "min": 4.5,
+  "ratio": 6.91,
+  "production": 5.32
+ },
+ {
+  "theme": "dark",
+  "ink": "warning-ink",
+  "ground": "warning-tint",
+  "base": "raised",
+  "label": "Warning pill",
+  "min": 4.5,
+  "ratio": 7.6,
+  "production": 7.09
+ },
+ {
+  "theme": "dark",
+  "ink": "danger",
+  "ground": "danger-tint",
+  "base": "raised",
+  "label": "Danger pill",
+  "min": 4.5,
+  "ratio": 5.97,
+  "production": 4.64
+ },
+ {
+  "theme": "dark",
+  "ink": "accent-strong",
+  "ground": "accent-subtle",
+  "base": null,
+  "label": "Accent pill",
+  "min": 4.5,
+  "ratio": 6.48,
+  "production": 6.05
+ },
+ {
+  "theme": "dark",
+  "ink": "success",
+  "ground": "success-tint",
+  "base": "well",
+  "label": "Success pill on well",
+  "min": 4.5,
+  "ratio": 7.38,
+  "production": 5.07
+ },
+ {
+  "theme": "dark",
+  "ink": "warning-ink",
+  "ground": "warning-tint",
+  "base": "well",
+  "label": "Warning pill on well",
+  "min": 4.5,
+  "ratio": 8.11,
+  "production": 6.75
+ },
+ {
+  "theme": "dark",
+  "ink": "danger",
+  "ground": "danger-tint",
+  "base": "well",
+  "label": "Danger pill on well",
+  "min": 4.5,
+  "ratio": 6.37,
+  "production": 4.42
+ },
+ {
+  "theme": "dark",
+  "ink": "tag-ink",
+  "ground": "tag",
+  "base": null,
+  "label": "Tag",
+  "min": 4.5,
+  "ratio": 6.91,
+  "production": 5.69
+ },
+ {
+  "theme": "dark",
+  "ink": "on-segment",
+  "ground": "segment",
+  "base": null,
+  "label": "Selected segment",
+  "min": 4.5,
+  "ratio": 8.32,
+  "production": 8.77
+ },
+ {
+  "theme": "dark",
+  "ink": "tooltip-ink",
+  "ground": "tooltip",
+  "base": null,
+  "label": "Tooltip",
+  "min": 4.5,
+  "ratio": 9.85,
+  "production": 9.58
+ },
+ {
+  "theme": "dark",
+  "ink": "on-band",
+  "ground": "b3",
+  "base": null,
+  "label": "White on band",
+  "min": 4.5,
+  "ratio": 5.15,
+  "production": 4.72
+ },
+ {
+  "theme": "dark",
+  "ink": "fg",
+  "ground": "hover",
+  "base": null,
+  "label": "Hovered row",
+  "min": 4.5,
+  "ratio": 13.22,
+  "production": 13.13
+ },
+ {
+  "theme": "dark",
+  "ink": "muted",
+  "ground": "hover",
+  "base": null,
+  "label": "Hovered row, secondary",
+  "min": 4.5,
+  "ratio": 7.47,
+  "production": 6.15
+ }
+]

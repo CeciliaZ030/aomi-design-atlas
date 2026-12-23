@@ -1,0 +1,499 @@
+"use client";
+
+import { cn } from "@/lib/cn";
+import { type FC, useRef } from "react";
+import {
+  useMessage,
+  type TextMessagePart,
+  type ThreadMessage,
+} from "@assistant-ui/react";
+import {
+  selectTaskRuns,
+  useOptionalAomiRuntime,
+  useThreadTaskRuns,
+  walletContinuationPending,
+  type TaskRunState,
+} from "@aomi-labs/react";
+import type { Event, TurnState } from "@aomi-labs/client";
+import { buildTraceItems, showToolStep } from "@aomi-labs/client/trace";
+import { transcriptAgent, type AgentRun } from "./working-agent";
+import type { DisplayToolPart } from "./trace-burst";
+import { ReplyPromptsEnabled } from "./reply-prompts";
+import { ScheduledCard } from "@/scheduled/cards";
+import { parseToolResultRecord } from "./tool-result";
+import { questionStep } from "@/composer/question/model";
+import { workLimitNotice } from "./notice-codes";
+import {
+  RenderedText,
+  WorkingTrace,
+  type WorkingTraceOutcome,
+} from "./working-trace";
+import { useActivityPanel } from "@/sidebar/activity/activity-panel-context";
+import { AomiButton } from "@/ui/aomi/button";
+
+/** What the runtime projects onto an assistant message for its turn. */
+type TurnMetadata = {
+  aomiTurnId?: string;
+  aomiTraceStartedAt?: number;
+  aomiTraceClosedAt?: number;
+  aomiNoticeCode?: string;
+  aomiFinalAnswerStartIndex?: number;
+  aomiContinuationTurnIds?: string[];
+  aomiContinuationTurnStates?: Record<string, TurnState>;
+  aomiTurnState?: TurnState;
+};
+
+export type TurnInput = {
+  messageId: string;
+  metadata: TurnMetadata | undefined;
+  content: ThreadMessage["content"];
+  /** The message is still streaming. */
+  running: boolean;
+  isLast: boolean;
+  /** The runtime's turn state, when there is a runtime. */
+  turnState: string | undefined;
+  events: readonly Event[];
+  taskRuns: Readonly<Record<string, TaskRunState>>;
+  activeTurnId?: string;
+  wallet?: Parameters<typeof walletContinuationPending>[2];
+};
+
+type TracePart = TextMessagePart | DisplayToolPart;
+
+function turnDelegations(
+  parts: readonly TracePart[],
+  taskRuns: TurnInput["taskRuns"],
+  events: TurnInput["events"],
+  turnId: string | undefined,
+  continuationTurnIds: readonly string[],
+) {
+  const represented = new Set(
+    parts.flatMap((part) =>
+      part.type === "tool-call" &&
+      (part.toolName === "task" || part.toolName === "run_workflow")
+        ? [part.toolCallId]
+        : [],
+    ),
+  );
+  const hasCall = (id: string) =>
+    represented.has(id) || represented.has(id.replace(/:\d+$/, ""));
+  const belongs = (id: string) =>
+    id === turnId || continuationTurnIds.includes(id);
+  const delegations = Object.values(taskRuns).filter((run) =>
+    run.turnId ? belongs(run.turnId) : hasCall(run.callId),
+  );
+  // The live selector keeps only the newest invocation of a child. Recover
+  // earlier attempts from their own call's events, including batch members.
+  if (represented.size) {
+    const known = new Set(delegations.map((run) => run.callId));
+    const calls = new Map<string, Event[]>();
+    for (const event of events) {
+      if (
+        event.type !== "task_started" &&
+        event.type !== "task_activity" &&
+        event.type !== "task_completed" &&
+        event.type !== "task_phase"
+      )
+        continue;
+      if (turnId && event.turn_id && !belongs(event.turn_id)) continue;
+      const id = event.call_id;
+      if (known.has(id) || !hasCall(id)) continue;
+      const group = calls.get(id) ?? [];
+      group.push(event);
+      calls.set(id, group);
+    }
+    for (const group of calls.values())
+      delegations.push(...Object.values(selectTaskRuns(group)));
+  }
+  return delegations.sort((a, b) => a.startedAt - b.startedAt);
+}
+
+function traceWithRetries(
+  traceParts: TracePart[],
+  delegations: TaskRunState[],
+) {
+  const rows = buildTraceItems<DisplayToolPart, AgentRun>(
+    traceParts,
+    delegations,
+  );
+  // Consecutive retries of one child share a disclosure. Keep the final
+  // status and summary, and preserve the work that led up to the retry.
+  const traceItems: typeof rows = [];
+  for (const row of rows) {
+    const previous = traceItems.at(-1);
+    if (
+      previous?.kind !== "agent" ||
+      row.kind !== "agent" ||
+      previous.agentId !== row.agentId
+    ) {
+      traceItems.push(row);
+      continue;
+    }
+    const { earlier = [], ...before }: AgentRun =
+      previous.run ?? transcriptAgent(previous.agentId, previous.tool);
+    const after = row.run ?? transcriptAgent(row.agentId, row.tool);
+    previous.tool = row.tool ?? previous.tool;
+    previous.run = {
+      ...after,
+      label: after.label || before.label,
+      startedAt: before.startedAt || after.startedAt,
+      earlier: [...earlier, before],
+      durationMs:
+        after.durationMs == null
+          ? undefined
+          : (before.durationMs ?? 0) + after.durationMs,
+    };
+  }
+  return traceItems;
+}
+
+/**
+ * One assistant message as a trace and an answer: whether its work is live,
+ * how it ended, which parts are the trace and which one is the final answer.
+ */
+export function turnParts({
+  messageId,
+  metadata,
+  content,
+  running,
+  isLast,
+  turnState,
+  events,
+  taskRuns,
+  activeTurnId,
+  wallet,
+}: TurnInput) {
+  // A follow-up splits a turn: the work above it is a closed segment.
+  const closed = metadata?.aomiTraceClosedAt !== undefined;
+  const pausedAtWorkLimit = Boolean(workLimitNotice(metadata?.aomiNoticeCode));
+  const finalAnswerStartIndex = metadata?.aomiFinalAnswerStartIndex;
+  const continuationTurnIds = metadata?.aomiContinuationTurnIds ?? [];
+  const projectedContinuationStates = metadata?.aomiContinuationTurnStates;
+  const turnId =
+    metadata?.aomiTurnId ??
+    (messageId.startsWith("turn:")
+      ? messageId.slice("turn:".length)
+      : undefined);
+  const ownState = turnId
+    ? events.findLast(
+        (event) =>
+          event.type === "turn_state_changed" && event.turn_id === turnId,
+      )
+    : undefined;
+  const stoppedContinuation = continuationTurnIds
+    .map((id) => projectedContinuationStates?.[id])
+    .findLast((state) => state === "failed" || state === "interrupted");
+  const ownStatus =
+    stoppedContinuation ??
+    metadata?.aomiTurnState ??
+    (ownState?.type === "turn_state_changed" ? ownState.state : undefined);
+  const ownTerminal =
+    ownStatus !== undefined &&
+    ["complete", "failed", "interrupted"].includes(ownStatus);
+  const ownStopped = ownStatus === "failed" || ownStatus === "interrupted";
+  const walletContinuation = walletContinuationPending(
+    continuationTurnIds.filter((id) => {
+      const state = projectedContinuationStates?.[id];
+      return !state || !["complete", "failed", "interrupted"].includes(state);
+    }),
+    events,
+    wallet,
+  );
+  // A commit returns before wallet approval and the backend marks its model
+  // turn complete. Keep this trace live through the durable commit and its
+  // broadcast-terminal continuation. A later turn's processing state must not
+  // reanimate an unrelated completed trace.
+  const live =
+    !closed &&
+    !ownStopped &&
+    (walletContinuation ||
+      (isLast &&
+        !ownTerminal &&
+        (running ||
+          ["processing", "awaiting_action"].includes(turnState ?? ""))));
+  // The model turn ended and its transaction needs the reader: nothing runs
+  // until a wallet callback starts.
+  const callbackRunning = continuationTurnIds.some((id) => {
+    const state = events.findLast(
+      (event) => event.type === "turn_state_changed" && event.turn_id === id,
+    );
+    return state?.type === "turn_state_changed" && state.state === "processing";
+  });
+  const waiting =
+    live &&
+    !callbackRunning &&
+    (ownStatus === "awaiting_action" ||
+      (walletContinuation && ownStatus === "complete"));
+  const outcome: WorkingTraceOutcome = live
+    ? "running"
+    : closed
+      ? "complete"
+      : ownStatus === "failed" || (isLast && turnState === "failed")
+        ? "failed"
+        : ownStatus === "interrupted" || (isLast && turnState === "interrupted")
+          ? "interrupted"
+          : "complete";
+  const parts = content.filter(
+    (part): part is TextMessagePart | DisplayToolPart =>
+      part.type === "text" || part.type === "tool-call",
+  );
+  const lastToolIndex = parts.findLastIndex(
+    (part) => part.type === "tool-call",
+  );
+  const firstToolIndex = parts.findIndex((part) => part.type === "tool-call");
+  const explicitAnswerBoundary =
+    typeof finalAnswerStartIndex === "number" &&
+    finalAnswerStartIndex >= 0 &&
+    finalAnswerStartIndex <= parts.length;
+  // A response key identifies which prose is the answer, not whether the
+  // operation has finished. Parent completion precedes wallet callbacks, and
+  // response text can arrive before the callback's durable complete event.
+  // Waiting for a signature is not the end: text stays in the open trace
+  // until the wallet callback's own answer.
+  const answerReady =
+    closed ||
+    (!live &&
+      !ownStopped &&
+      (ownStatus === "complete" ||
+        (ownStatus === undefined && isLast && turnState === "complete")));
+  // Any live text, including the first part, may still precede a tool call.
+  // Completion is the boundary that identifies the final answer; until then
+  // keep prose in the trace rather than moving it back when a tool arrives.
+  const traceEnd = !answerReady
+    ? parts.length
+    : explicitAnswerBoundary
+      ? finalAnswerStartIndex
+      : lastToolIndex + 1;
+  // Only one message is the final answer. Earlier narration can follow the
+  // last tool too; a transient tool-free interval is not an answer boundary.
+  const finalTextIndex = answerReady
+    ? explicitAnswerBoundary &&
+      parts[finalAnswerStartIndex]?.type === "text" &&
+      (parts[finalAnswerStartIndex] as TextMessagePart).text.trim()
+      ? finalAnswerStartIndex
+      : parts.findLastIndex(
+          (part, index) =>
+            index >= traceEnd &&
+            part.type === "text" &&
+            Boolean(part.text.trim()),
+        )
+    : -1;
+  const answerIndexes = new Set(finalTextIndex >= 0 ? [finalTextIndex] : []);
+  // A late tool completion or an empty final-answer marker can leave the
+  // completed prose before the boundary. Keep the tool in the trace while
+  // showing the last nonempty text as the answer instead of hiding it there.
+  if (
+    answerReady &&
+    !live &&
+    outcome === "complete" &&
+    !ownStopped &&
+    answerIndexes.size === 0 &&
+    firstToolIndex >= 0
+  ) {
+    const lastTextIndex = parts.findLastIndex(
+      (part) => part.type === "text" && part.text.trim().length > 0,
+    );
+    if (lastTextIndex > firstToolIndex) answerIndexes.add(lastTextIndex);
+  }
+  const traceParts = parts.flatMap<TracePart>((part, index) => {
+    if (answerIndexes.has(index)) return [];
+    if (part.type !== "tool-call") return [part];
+    if (["ask_user", "ask_options", "elicit_input"].includes(part.toolName)) {
+      const step = questionStep(part, turnId, events);
+      return step ? [step] : [];
+    }
+    return showToolStep(part.toolName, part.display, part.result) ? [part] : [];
+  });
+  // A placeholder has no transcript ID. Never borrow the last ledger turn.
+  const traceTurnId =
+    turnId ?? (isLast && turnState === "processing" ? activeTurnId : undefined);
+  const delegations = turnDelegations(
+    traceParts,
+    isLast ? taskRuns : {},
+    events,
+    traceTurnId,
+    continuationTurnIds,
+  );
+  const traceItems = traceWithRetries(traceParts, delegations);
+  const answerParts = parts.filter(
+    (part, index): part is TextMessagePart =>
+      part.type === "text" && answerIndexes.has(index),
+  );
+  return {
+    turnId,
+    traceTurnId,
+    continuationTurnIds,
+    live,
+    walletContinuation,
+    waiting,
+    outcome,
+    pausedAtWorkLimit,
+    delegations,
+    traceItems,
+    answerParts,
+    hasTrace: traceItems.length > 0 || live,
+  };
+}
+
+/** Keep working notes with their tools; only the final answer sits outside. */
+export const AssistantTurnParts: FC<{ sending?: boolean }> = ({
+  sending = false,
+}) => {
+  const messageId = useMessage((s) => s.id);
+  const metadata = useMessage(
+    (s) => s.metadata?.custom as TurnMetadata | undefined,
+  );
+  const content = useMessage((s) => s.content);
+  const running = useMessage((s) => s.status?.type === "running");
+  const isLast = useMessage((s) => s.isLast);
+  const runtime = useOptionalAomiRuntime();
+  const taskRuns = useThreadTaskRuns("turn");
+  const events = runtime?.events ?? [];
+  const {
+    turnId,
+    traceTurnId,
+    continuationTurnIds,
+    live,
+    walletContinuation,
+    waiting,
+    outcome,
+    pausedAtWorkLimit,
+    delegations,
+    traceItems,
+    answerParts,
+    hasTrace,
+  } = turnParts({
+    messageId,
+    metadata,
+    content,
+    running,
+    isLast,
+    turnState: runtime?.turnState,
+    wallet: runtime ?? undefined,
+    activeTurnId: runtime?.isSubmitting
+      ? undefined
+      : (runtime?.turnId ?? undefined),
+    events,
+    taskRuns,
+  });
+  // When the work actually began, for the header's "Worked for Ns". Anchored to
+  // the earliest signal available: the moment this turn was first seen live, or
+  // the earliest delegation's client-clock start — whichever is older. Mount
+  // time alone lies when the trace mounts late, and a delegating turn's `task`
+  // part only lands once its children have already finished.
+  // The message slot is reused on rerun, including the live placeholder.
+  const traceKey = traceTurnId ?? messageId;
+  const anchor = useRef<{ key: string; at?: number }>({ key: traceKey });
+  if (anchor.current.key !== traceKey) anchor.current = { key: traceKey };
+  if (live) anchor.current.at ??= Date.now();
+  const firstSeenLive = anchor.current.at;
+  const earliestDelegation = delegations.reduce<number | undefined>(
+    (earliest, run) =>
+      run.startedAt > 0
+        ? Math.min(earliest ?? run.startedAt, run.startedAt)
+        : earliest,
+    undefined,
+  );
+  const startedAtMs =
+    firstSeenLive !== undefined && earliestDelegation !== undefined
+      ? Math.min(firstSeenLive, earliestDelegation)
+      : (firstSeenLive ?? earliestDelegation);
+  // A plain reply had only the Working row: close it instead of dropping it.
+  const lastLive = useRef<string | undefined>(undefined);
+  if (live) lastLive.current = messageId;
+  const leaving =
+    !hasTrace && outcome === "complete" && lastLive.current === messageId;
+  const activity = useActivityPanel();
+  // An answer or expiry can arrive before the next turn state. During that
+  // gap there is nothing to sign unless a wallet action actually remains.
+  const pending = waiting
+    ? runtime?.pendingActions.filter(
+        (action) =>
+          action.turn_id === turnId ||
+          (action.turn_id !== null &&
+            continuationTurnIds.includes(action.turn_id)),
+      )
+    : undefined;
+  const waitingForInput = pending?.some(
+    (action) => action.request.type === "user_input",
+  );
+  return (
+    <>
+      {(hasTrace || waitingForInput || leaving) && (
+        <WorkingTrace
+          key={traceKey}
+          viewKey={messageId}
+          running={live}
+          outcome={
+            pausedAtWorkLimit && outcome === "failed" ? "interrupted" : outcome
+          }
+          paused={pausedAtWorkLimit}
+          items={traceItems}
+          collapseReady={!live}
+          waiting={waiting && (Boolean(pending?.length) || walletContinuation)}
+          waitingLabel={waitingForInput ? "Waiting for your input" : undefined}
+          sending={sending}
+          leaving={leaving}
+          startedAtMs={startedAtMs}
+          phaseEvents={events}
+          phaseTurnIds={
+            traceTurnId ? [traceTurnId, ...continuationTurnIds] : []
+          }
+          phaseBounds={{
+            start: metadata?.aomiTraceStartedAt,
+            end: metadata?.aomiTraceClosedAt,
+          }}
+        />
+      )}
+      {isLast && activity.reviewing && !activity.open && (
+        <AomiButton size="sm" onClick={() => activity.setOpen(true)}>
+          Review in Activity
+        </AomiButton>
+      )}
+      {content.map((part) =>
+        part.type === "tool-call" && part.toolName === "spawn_thread" ? (
+          <ScheduledCard
+            key={part.toolCallId}
+            result={parseToolResultRecord(part)}
+          />
+        ) : null,
+      )}
+      {answerParts.map((part, index) =>
+        part.text ? (
+          <div
+            className={cn(
+              "aui-working-answer",
+              // Level with the logo when nothing stands above it.
+              !hasTrace && !leaving && index === 0 && "pt-[2.5px]",
+            )}
+            key={`answer:${index}`}
+          >
+            <ReplyPromptsEnabled.Provider
+              value={
+                isLast &&
+                outcome === "complete" &&
+                !running &&
+                !sending &&
+                !activity.reviewing &&
+                !runtime?.isStopping &&
+                !runtime?.isSubmitting &&
+                !runtime?.isStartUncertain &&
+                !runtime?.pendingActions?.length
+              }
+            >
+              <RenderedText text={part.text} />
+            </ReplyPromptsEnabled.Provider>
+          </div>
+        ) : null,
+      )}
+      {/* A work-limit pause has its own notice with Continue. */}
+      {outcome === "failed" && !pausedAtWorkLimit && <TurnFailureFallback />}
+    </>
+  );
+};
+
+const TurnFailureFallback: FC = () => (
+  <p className="text-aomi-danger type-row mt-2 font-normal" role="status">
+    This run failed before it could finish.
+  </p>
+);

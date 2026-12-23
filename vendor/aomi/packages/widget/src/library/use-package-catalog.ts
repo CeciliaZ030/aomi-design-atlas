@@ -1,0 +1,111 @@
+"use client";
+
+import {
+  useAomiDisplayCache,
+  useAomiRuntime,
+  useAuthEndpoints,
+  useDisplayQuery,
+  type DisplayQuery,
+} from "@aomi-labs/react";
+import {
+  parsePackageCatalog,
+  type Aomi,
+  type AomiPackageCatalog,
+  type AomiPublicPackage,
+} from "@aomi-labs/client";
+import { useAomi, useShellAomi } from "@/account/transport";
+import { loadFailure, type LoadFailure } from "./model";
+
+/** The Library rows for a thread's agent (`aomi/main` without a thread). */
+export function packageCatalogQuery(
+  aomi: Aomi,
+  accountUserId?: string,
+  threadId?: string,
+): DisplayQuery<AomiPackageCatalog> {
+  return {
+    resource: "account-packages",
+    parameters: ["library", accountUserId ?? "guest", threadId ?? ""],
+    fetcher: (signal) => aomi.account.packages.list({ threadId, signal }),
+  };
+}
+
+/** The listed packages anyone may read, each with its skills. */
+export function publicPackageQuery(
+  aomi: Aomi,
+): DisplayQuery<AomiPublicPackage[]> {
+  return {
+    resource: "packages",
+    fetcher: (signal) =>
+      aomi.raw
+        .getPublicCatalog("packages", { signal })
+        .then(parsePackageCatalog),
+  };
+}
+
+/**
+ * A signed-in account reads its own rows, with choices and keys. A guest reads
+ * the public catalog: listed packages only, nothing tied to an account.
+ */
+export function usePackageCatalog(accountUserId?: string, threadId?: string) {
+  const cache = useAomiDisplayCache();
+  const signedIn = accountUserId != null;
+  const account = useDisplayQuery({
+    ...packageCatalogQuery(useShellAomi(), accountUserId, threadId),
+    enabled: signedIn,
+  });
+  const guest = useDisplayQuery({
+    ...publicPackageQuery(useAomi()),
+    enabled: !signedIn,
+  });
+  const query = signedIn ? account : guest;
+  const rows: readonly AomiPublicPackage[] | null = signedIn
+    ? (account.data?.packages ?? null)
+    : (guest.data ?? null);
+  const failure: LoadFailure | null = query.error
+    ? signedIn
+      ? loadFailure(query.error)
+      : "failed"
+    : null;
+  return {
+    rows,
+    agent: account.data?.agent.display_name ?? "Your agent",
+    failure,
+    // A choice or a key is the account's: every chat's rows are old after one,
+    // and "@" reads them.
+    refetch: async () => {
+      if (signedIn && cache)
+        await cache.client.invalidateQueries({
+          queryKey: cache.key("account-packages"),
+        });
+      else await query.refetch();
+    },
+  };
+}
+
+/**
+ * The chat's agent runs one of its own unverified packages. Known before the
+ * first turn: the catalog describes the thread's agent (aomi/main before a
+ * thread exists), and an agent key's card describes an embedded agent.
+ */
+export function useAgentIncludesUnverified(): boolean {
+  const { currentThreadId, getThreadMetadata, isRemoteThread } =
+    useAomiRuntime();
+  const scope = useAomiDisplayCache()?.scope;
+  const accountId =
+    scope?.account?.kind === "user" ? scope.account.id : undefined;
+  const threadId = isRemoteThread?.(currentThreadId)
+    ? currentThreadId
+    : undefined;
+  const catalog = useDisplayQuery({
+    ...packageCatalogQuery(useShellAomi(), accountId, threadId),
+    enabled: Boolean(accountId),
+  }).data?.agent;
+  const { agentCards } = useAuthEndpoints().state;
+  const agent =
+    getThreadMetadata(currentThreadId)?.control?.agent ?? scope?.agentScope;
+  const card =
+    catalog && (threadId || !agent || agent === catalog.id)
+      ? catalog
+      : agentCards.find((card) => card.agent === agent);
+  return card?.includes_unverified === true;
+}

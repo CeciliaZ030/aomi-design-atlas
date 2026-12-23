@@ -1,0 +1,56 @@
+import { createContext, useContext, useState } from "react";
+import { useThread, useThreadRuntime } from "@assistant-ui/react";
+import { ArrowUpRightIcon } from "@/icons/ui-icons";
+
+// Only the latest completed answer may offer a new message. Working notes
+// and earlier replies share the Markdown renderer but never get this grant.
+export const ReplyPromptsEnabled = createContext(false);
+export const ReplySendBlocked = createContext(false);
+
+export function ReplyPrompts({ source }: { source: string }) {
+  const enabled = useContext(ReplyPromptsEnabled);
+  const sendBlocked = useContext(ReplySendBlocked);
+  const thread = useThreadRuntime();
+  const blocked = useThread((s) => s.isDisabled || s.isRunning || s.isLoading);
+  const [sent, setSent] = useState(false);
+  if (!enabled || sendBlocked || blocked || sent) return null;
+  // Quiet rows under the answer, 16px below it and 12px above the actions.
+  return (
+    <div
+      className="mt-4 flex flex-col items-start pb-0.5"
+      role="group"
+      aria-label="Suggested follow-ups"
+    >
+      {source.split("\n").map((line) => {
+        const [label = "", prompt = label] = line.split("|");
+        return (
+          <button
+            key={line}
+            type="button"
+            className="group/prompt rounded-check hover:bg-aomi-hover focus-visible:outline-aomi-ring type-row -mx-1.5 flex min-h-8 max-w-full items-start gap-2 px-1.5 py-1.5 text-left font-normal transition-colors focus-visible:outline-2 max-sm:min-h-10 max-sm:py-2.5"
+            onClick={() => {
+              setSent(true);
+              thread.append({
+                role: "user",
+                content: [{ type: "text", text: prompt }],
+              });
+            }}
+          >
+            <ArrowUpRightIcon
+              aria-hidden="true"
+              className="text-aomi-muted group-hover/prompt:text-aomi-fg mt-[3px] size-3.5 shrink-0 transition-colors"
+            />
+            <span className="min-w-0 [overflow-wrap:anywhere]">
+              {label}
+              {prompt !== label && (
+                <span className="type-meta text-aomi-muted block">
+                  {prompt}
+                </span>
+              )}
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
