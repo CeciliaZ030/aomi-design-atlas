@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 const names=['Philosophy','Color','Typography','Material','Geometry','Motion','Voice','Applications'],id=i=>names[i].toLowerCase()
-$('nav').innerHTML=names.map((n,i)=>'<a href="#'+id(i)+'">'+n+'</a>').join('')+'<a class="away" href="registry.html">Registry</a><a href="chat.html">Chat</a>'
+$('nav div').innerHTML=names.map((n,i)=>'<a href="#'+id(i)+'">'+n+'</a>').join('')
 let paused=matchMedia('(prefers-reduced-motion: reduce)').matches,t=0,draws=[]
 const cosmos=$('#cosmos')
 let dragX
@@ -17,6 +17,46 @@ function draw(el,fn){
  })
 }
 draw(cosmos,cover)
+// Pages reached from here open in the reader's own light or dark choice.
+const chosen=new URLSearchParams(location.search).get('theme')
+if(/^(light|dark)$/.test(chosen))addEventListener('click',e=>{let a=e.target.closest('a[href^="registry.html"],a[href^="chat.html"]');if(a){let u=new URL(a.href);u.searchParams.set('theme',chosen);a.href=u.href}},true)
+// The sentence on the cover. Its pearl leaves the words, joins the ring, stops at Check and at Sign, settles, and the same conversation opens.
+const ask=$('#ask'),bead=$('#pearl'),small=paint(112,112,(c,w)=>c.drawImage(pearls[0],0,0,w,w)).toDataURL()
+for(let e of [bead,$('.seed')])e.style.backgroundImage='url('+small+')'
+for(const x of['pointerenter','focus'])ask.addEventListener(x,()=>flight.near=1)
+for(const x of['pointerleave','blur'])ask.addEventListener(x,()=>flight.near=0)
+const ease=k=>k<.5?4*k*k*k:1-pow(2-2*k,3)/2
+function land(){flight.on=false;flight.u=null;flight.done=0;ask.classList.remove('gone');bead.style.opacity=0}
+addEventListener('pageshow',land)
+ask.onclick=e=>{
+ // A second press, a new tab or paused motion opens the Chat at once.
+ if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||paused||mq.matches||flight.on||!flight.x)return
+ e.preventDefault()
+ if($('#cover').getBoundingClientRect().bottom>innerHeight)$('#cover').scrollIntoView({block:'end',behavior:'smooth'}) // a short phone
+ let box=$('#cover').getBoundingClientRect(),from=$('.seed').getBoundingClientRect(),x0=from.left-box.left+from.width/2,y0=from.top-box.top+from.height/2,start=performance.now()
+ let [enter,check,sign,settle]=flight.stops
+ // [how long, from, to]: joining the ring, then each leg along it with a rest at the end.
+ let legs=[[500,enter,check],[180,check,check],[520,check,sign],[360,sign,sign],[480,sign,settle],[380,settle,settle]]
+ flight.on=true;ask.classList.add('gone');bead.style.opacity=1
+ requestAnimationFrame(function step(now){
+  if(!flight.on)return
+  let k=max(0,now-start),x,y,size=26
+  awake=performance.now()+1000
+  if(k<680){
+   let p=ease(k/680),[x1,y1]=flight.at(enter),q=1-p,cx=mix(x0,x1,.35),cy=min(y0,y1)-70
+   x=q*q*x0+2*q*p*cx+p*p*x1;y=q*q*y0+2*q*p*cy+p*p*y1;size=mix(from.width,26,p)
+  }else{
+   k-=680
+   let i=0;while(i<5&&k>legs[i][0])k-=legs[i++][0]
+   flight.u=mix(legs[i][1],legs[i][2],ease(min(1,k/legs[i][0])));flight.done=i<1?0:i<3?1:i<5?2:3
+   if(i===5)flight.pulse=min(1,k/legs[5][0]);else flight.pulse=null
+   if(i===5&&k>=legs[5][0]){location.href=ask.href;return}
+   [x,y]=flight.at(flight.u)
+  }
+  bead.style.transform='translate('+(x-size/2)+'px,'+(y-size/2)+'px) scale('+size/26+')'
+  requestAnimationFrame(step)
+ })
+}
 // A paused study holds still, so it draws only for a second after something could have changed it.
 let last=0,awake=3000
 const wake=()=>awake=performance.now()+1000
@@ -33,14 +73,13 @@ const tabs=(key,arr)=>'<div class="tabs" id="'+key+'">'+arr.map((n,i)=>'<button 
 function select(key,fn){let group=all('#'+key+' button');group.forEach((b,i)=>b.onclick=()=>{group.forEach(n=>n.setAttribute('aria-pressed',n===b));fn(i)});group[0].onclick()}
 function chapter(i,desc,html){$('article').insertAdjacentHTML('beforeend','<section id="'+id(i)+'"><div class="head"><h2>'+names[i]+'</h2><p>'+desc+'</p></div>'+html+'</section>')}
 chapter(0,'A hand rests on a keyboard above Earth. The distance between a fingertip and a planet is the distance between a decision and its reach.',
-`<div class="duo"><figure><img src="@hero.jpg@" alt="Pearl cuffs above a glowing keyboard in orbit"><figcaption>Landing artwork</figcaption></figure>
-<div class="essay">${tabs('lens',['Brand','Product'])}<h3 id="expression"></h3><p id="principle"></p><div class="tags" id="values"></div></div></div>
+`<div class="duo"><figure><img src="@hero-clean.jpg@" alt="Pearl cuffs above a glowing keyboard in orbit"><figcaption>Landing artwork</figcaption></figure>
+<div class="essay">${tabs('lens',['Brand','Product'])}<h3 id="expression"></h3><p id="principle"></p></div></div>
 <div class="rules">${[['Human intent','Start with the person’s words. Let them edit the amount, destination and limits before any funds move.'],['Machine precision','Keep dates, units and fees visible. A trader can inspect every route while a first-time user can read the outcome.'],['Trust through clarity','Name the permission being requested. Distinguish a simulation from a signed instruction and a confirmed result.']].map(([a,b])=>'<div><h4>'+a+'</h4><p>'+b+'</p></div>').join('')}</div>`)
 select('lens',i=>{
  $('#expression').innerHTML=i?'Humanist<br><em>Futurism</em>':'Orbital<br><em>Romanticism</em>'
  $('#principle').textContent=i?'Translate lace into fine paths, pearls into points of focus and the horizon into space to think. Keep the numbers steady as the interface responds.':'Pair early CGI geometry with the restraint of a Japanese electronics catalog. Give each composition one intimate detail and one impossible shift in scale.'
- $('#values').innerHTML=(i?['Grounded','Secure','Human-driven']:['Futuristic','Warm','Powerful']).map(v=>'<span>'+v+'</span>').join('')
- $('.duo figure img').src=i?'@p5.jpg@':'@hero.jpg@'
+ $('.duo figure img').src=i?'@p5.jpg@':'@hero-clean.jpg@'
  $('.duo figure img').alt=i?'PHASE mirror pool with hovering pearls':'Pearl cuffs above a glowing keyboard in orbit'
  $('.duo figcaption').textContent=i?'The Pool, from After Sleep':'Landing artwork'
 })
@@ -217,7 +256,7 @@ let current=-2
 let heading=null;for(const x of['scrollend','wheel','pointerdown'])addEventListener(x,()=>heading=null,{passive:true})
 function track(){
  let i=all('section').findLastIndex(s=>s.getBoundingClientRect().top<=innerHeight*.35)
- if(i===current)return;current=i;all('nav a[href^="#"]').forEach((a,j)=>{a.classList.toggle('active',j===i);if(i===j){a.setAttribute('aria-current','location');$('nav').scrollLeft=a.offsetLeft-innerWidth/2+a.offsetWidth/2}else a.removeAttribute('aria-current')})
+ if(i===current)return;current=i;$('nav').classList.toggle('on',i>=0);all('nav a[href^="#"]').forEach((a,j)=>{a.classList.toggle('active',j===i);if(i===j){a.setAttribute('aria-current','location');let bar=$('nav div');bar.scrollLeft=a.offsetLeft-bar.offsetLeft-bar.clientWidth/2+a.offsetWidth/2}else a.removeAttribute('aria-current')})
 }
 addEventListener('scroll',track,{passive:true});track()
 all('#matter button')[1].click()

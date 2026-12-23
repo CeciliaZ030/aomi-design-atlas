@@ -1,7 +1,7 @@
 /* The same values and the same small parts as the registry and the Chat (tokens/design-tokens.css, light).
-   Tabs, segments, buttons, tags, fields, sliders and cards are drawn to the component's own measures.
+   Tabs, segments, buttons, fields, sliders and cards are drawn to the component's own measures.
    Only the pictures and the large serif titles belong to this page alone. */
-:root{--ink:#1c171d;--soft:#5e5557;--strong:#473f43;--paper:#fdfcfa;--fill:#f3f1ed;--card:#ffffff;--fill-hover:#eeebe6;--hover:#f6f4f1;--action:#38333a;--action-hover:#4a444c;--line:#e2ded8;--focus:#233d69;--lift:0 1px 3px rgb(28 23 29/.04);--shadow:0 8px 28px rgb(28 23 29/.08);--pad:5.1vw;--gutter:7.8vw;--rail:52px}
+:root{--ink:#1c171d;--soft:#5e5557;--strong:#473f43;--paper:#fdfcfa;--fill:#f3f1ed;--card:#ffffff;--fill-hover:#eeebe6;--hover:#f6f4f1;--action:#38333a;--action-hover:#4a444c;--line:#e2ded8;--focus:#233d69;--lift:0 1px 3px rgb(28 23 29/.04);--shadow:0 8px 28px rgb(28 23 29/.08);--gutter:7.8vw;--rail:52px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:var(--rail)}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/23px Geist,Arial,sans-serif}
@@ -13,7 +13,7 @@ h1,h2,h3,h4,p{margin:0}
 
 /* Type: large serif for titles, Geist to read and press, Geist Mono for figures only. */
 h1,h2,h3,.display{font-family:PT,serif;font-weight:400;line-height:1;letter-spacing:-.064em}
-h1{font-size:clamp(122px,min(12vw,19.3vh),220px);line-height:.86;margin:26px 0 33px;letter-spacing:-.08em}
+h1{font-size:clamp(122px,min(12vw,19.3vh),220px);line-height:.86;margin:0 0 30px -.028em;letter-spacing:-.08em}
 h1 em{font-weight:400;padding-right:.2em}
 h2{font-size:clamp(62px,7.2vw,125px)}
 h3{font-size:44px;line-height:1.04;letter-spacing:-.035em}
@@ -21,7 +21,6 @@ h4{font-size:18px;line-height:24px;letter-spacing:-.01em;font-weight:600;margin-
 small,.hint{font:500 13px/18px Geist,Arial,sans-serif;color:var(--soft)}
 small{display:flex;align-items:center;gap:9px}
 .mono,.code,.data strong{font:13px/20px Mono,monospace;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.star{flex:none;color:#df6048;font-size:0;width:18px;height:18px;border-radius:50%;background:repeating-conic-gradient(currentColor 0deg 12deg,transparent 12deg 30deg)}
 
 /* Button: 32 px, pill, 13 px medium. Charcoal commits, gray does everything else. */
 .primary,.outline,.quiet{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 14px;border-radius:99px;font-size:13px;line-height:18px;font-weight:500;white-space:nowrap;transition:background-color .12s}
@@ -40,10 +39,6 @@ small{display:flex;align-items:center;gap:9px}
 .tabs button:hover{background:var(--fill-hover);color:var(--ink)}
 .tabs button[aria-pressed=true]{background:var(--card);color:var(--ink)}
 
-/* Tag */
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tags span{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:8px;background:var(--fill);color:var(--strong);font-size:11px;line-height:1;font-weight:500}
-
 /* Slider and field */
 input[type=range]{appearance:none;-webkit-appearance:none;height:16px;background:none;margin:0;vertical-align:middle;cursor:pointer}
 input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(var(--ink),var(--ink)) 0/var(--at,55%) 100% no-repeat,var(--fill)}
@@ -54,28 +49,38 @@ input[type=range]::-moz-range-thumb{box-sizing:border-box;width:16px;height:16px
 
 /* Cover */
 header,footer{display:flex;align-items:center;justify-content:space-between}
-header{position:absolute;z-index:3;top:0;width:100%;padding:27px var(--pad)}
+header{position:absolute;z-index:3;top:0;width:100%;padding:27px var(--gutter)}
 .identity{display:flex;align-items:center;font:700 34px/1 PT;letter-spacing:-2px;gap:9px}.identity svg{width:34px;height:34px}
 .tools{display:flex;align-items:center;gap:4px}
 .tools .outline{background:var(--card);margin-left:8px}.tools .outline:hover{background:var(--hover)}.tools .quiet:hover{background:#ffffff66}
 #cover{height:calc(100svh - var(--rail));min-height:640px;position:relative;isolation:isolate;overflow:hidden;background:#edd5c6}
 #cover:after,.study:after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.57;pointer-events:none}
 #cosmos{width:100%;height:100%;position:absolute;inset:0;cursor:grab;touch-action:pan-y}#cosmos:active{cursor:grabbing}
-.intro{position:absolute;left:8.1%;top:52%;transform:translateY(-50%);pointer-events:none}.intro a,.intro button{pointer-events:auto}
-.intro small{color:var(--ink);font-size:14px}
-.intro p{font-size:clamp(18px,1.52vw,26px);line-height:1.4;letter-spacing:-.03em}
-.go{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}.go>*{height:36px;padding:0 16px;font-size:14px}
+.intro{position:absolute;left:var(--gutter);top:53%;transform:translateY(-50%);pointer-events:none}.intro a,.intro button{pointer-events:auto}
+.intro .line{font-size:clamp(18px,1.52vw,26px);line-height:1.4;letter-spacing:-.03em}
+.intro .about{margin-top:6px;font-size:15px;line-height:23px;color:var(--strong)}
+/* The sentence: a card you press. Its pearl is what leaves. */
+#ask{display:flex;align-items:center;justify-content:space-between;gap:24px;width:min(400px,100%);margin-top:26px;padding:13px 16px 13px 18px;border-radius:16px;background:var(--card);transition:background-color .12s}
+#ask:hover{background:var(--hover)}
+#ask b{display:block;font-size:16px;line-height:22px;font-weight:500;letter-spacing:-.01em}#ask small{margin-top:2px;font-weight:400}
+.seed,#pearl{flex:none;width:26px;height:26px;border-radius:50%;background:center/100% 100%}
+#ask:hover .seed{transform:scale(1.12)}.seed{transition:transform .18s}
+#ask.gone .seed{visibility:hidden}
+#pearl{position:absolute;z-index:2;left:0;top:0;opacity:0;pointer-events:none;box-shadow:0 0 14px 3px #fff9}
+.go{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.go a{gap:.28em}#ask small{display:block}.go>*{height:36px;padding:0 16px;font-size:14px}
 .go .outline{background:var(--card)}.go .outline:hover{background:var(--hover)}
-.credit{position:absolute;bottom:28px;right:var(--pad);display:flex;align-items:center;gap:14px}
+.credit{position:absolute;bottom:28px;right:var(--gutter);display:flex;align-items:center;gap:14px}
 .credit small,.study small,figcaption{color:white;text-shadow:0 1px 5px #223}
 
 /* Chapter tabs: the current one is ink with a line as wide as its word. */
-nav{height:var(--rail);background:var(--paper);display:flex;align-items:stretch;gap:24px;position:sticky;top:0;z-index:4;border-bottom:1px solid var(--line);padding:0 var(--gutter);overflow:auto hidden;scrollbar-width:none}
+nav{height:var(--rail);background:var(--paper);display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:4;border-bottom:1px solid var(--line);padding:0 var(--gutter)}
+nav div{display:flex;gap:24px;height:100%;flex:1;min-width:0;overflow:auto hidden;scrollbar-width:none}
+/* The top bar scrolls away, so its Index moves here: the way to the Registry and the Chat from any chapter. */
+nav:not(.on) button{display:none}
 nav a{display:flex;align-items:center;flex:none;position:relative;font-size:14px;line-height:20px;font-weight:500;color:var(--soft);transition:color .12s}
 nav a:hover,nav a.active{color:var(--ink)}
 nav a:after{content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--ink);transform:scaleX(0);transition:transform .12s}nav a.active:after{transform:none}
 nav a:focus-visible{outline-offset:-3px}
-nav .away{margin-left:auto}
 
 /* Chapter */
 section{padding:88px var(--gutter) 96px;border-bottom:1px solid var(--line)}
@@ -92,7 +97,6 @@ figure{position:relative;margin:0;min-height:460px}figure img{position:absolute;
 figcaption,.study small{position:absolute;left:24px;bottom:22px;font:500 13px/18px Geist,Arial,sans-serif}
 .essay,.panel{display:flex;flex-direction:column;align-items:start;padding:clamp(24px,2.8vw,44px)}
 .essay h3,.panel h3{margin:36px 0 14px}
-.essay .tags{margin-top:auto;padding-top:28px}
 .panel label{margin-top:auto;padding-top:28px;width:100%;font-size:13px;line-height:18px;font-weight:500;color:var(--soft)}.panel input{width:100%;display:block;margin-top:12px}
 .study{position:relative;background:linear-gradient(160deg,#141a32,#345887 63%,#e6b7ae);min-height:470px}
 .study canvas,.demo canvas{width:100%;height:100%;position:absolute;inset:0}
@@ -151,13 +155,13 @@ dialog h3{font-size:32px;margin-bottom:16px}
 footer{padding:36px var(--gutter)}
 .skip{position:fixed;z-index:9;left:12px;top:-60px;background:var(--action);color:white;padding:8px 16px;border-radius:30px;font-size:13px}.skip:focus{top:12px}
 
-@media(max-width:1050px){section{padding:64px var(--gutter)}:root{--gutter:5vw}#swatches{grid-template-columns:repeat(4,1fr)}#swatches button{padding:16px}.duo,.lab{grid-template-columns:1fr 1fr}.intro{left:6%}.head{grid-template-columns:1fr}h1{font-size:12vw}}
+@media(max-width:1050px){section{padding:64px var(--gutter)}:root{--gutter:5vw}#swatches{grid-template-columns:repeat(4,1fr)}#swatches button{padding:16px}.duo,.lab{grid-template-columns:1fr 1fr}.head{grid-template-columns:1fr}h1{font-size:12vw}}
 @media(max-width:739px){
 :root{--rail:48px;--gutter:6vw}
-header{padding:16px 5.5vw}.identity{font-size:26px;gap:6px}.identity svg{width:26px;height:26px}.tools>a{display:none}
-#cover{min-height:700px}.intro{left:7%;right:7%;top:11%;transform:none}.intro p{font-size:16px}h1{font-size:clamp(78px,min(22vw,11svh),110px);margin:16px 0}
-.go{margin-top:16px}.go>*{height:32px;padding:0 13px;font-size:13px}.credit{bottom:14px}
-nav{gap:20px}.head{gap:18px;margin-bottom:28px}.head p{font-size:17px}
+header{padding-block:16px}.identity{font-size:26px;gap:6px}.identity svg{width:26px;height:26px}.tools>a{display:none}
+#cover{min-height:740px}.intro{right:var(--gutter);top:84px;transform:none}.intro .line{font-size:18px}.intro .about{font-size:14px;line-height:20px}h1{font-size:clamp(78px,min(23vw,11.5svh),116px);margin-bottom:18px}
+#ask{width:100%;margin-top:18px}#ask b{font-size:15px}.go{display:grid;grid-template-columns:repeat(3,1fr);margin-top:8px}.go>*{padding:0 8px;font-size:13px}.go span,#ask small span{display:none}.go a:nth-child(2){text-transform:capitalize}.credit{bottom:14px}
+nav div{gap:20px}.head{gap:18px;margin-bottom:28px}.head p{font-size:17px}
 h2{font-size:clamp(47px,12.4vw,74px)}h3{font-size:36px}
 .duo,.rules,.lab,.pair,.gallery,.works{grid-template-columns:1fr}
 section{padding:52px var(--gutter)}.rules{gap:24px}.works{margin-bottom:48px}

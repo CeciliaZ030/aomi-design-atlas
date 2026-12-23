@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Aomi — Design Atlas, Vol. 01</title><meta name="claude:search" content="Aomi’s brand and product design atlas. Eight interactive chapters cover philosophy, color, typography, material, geometry, motion, voice and applications, with token downloads. It links to a live component registry and a mock Chat that runs on synthetic data. Also a style guide, brand book or design system.">
-<script>/* #registry and #chat open those pages, so a shared link can point at them */if(/^#(registry|chat)$/.test(location.hash))location.replace(location.hash.slice(1)+'.html')</script>
+<script>/* #registry and #chat open those pages, so a shared link can point at them */if(/^#(registry|chat)$/.test(location.hash))location.replace(location.hash.slice(1)+'.html'+location.search)</script>
 <style>STYLE</style>
 <body>
 <a class="skip" href="#philosophy">Skip to the first chapter</a>
@@ -7,17 +7,19 @@
 <main>
 <div id="cover">
 <canvas id="cosmos" role="img" aria-label="Pearl system. Drag to rotate"></canvas>
-<div class="intro"><small><b class="star">✦</b>Aomi Labs, Vol. 01</small>
-<h1>Design<br><em>Atlas</em></h1>
-<p>Human intent. Machine precision.</p>
-<div class="go"><button class="primary" onclick="location.hash='philosophy'">Explore atlas</button><a class="outline" href="registry.html">Component registry</a><a class="outline" href="chat.html">Mock Chat</a></div></div>
-<div class="credit"><small>Orbital study</small><button class="pause" aria-label="Pause motion">Ⅱ</button></div>
+<div class="intro"><h1>Design<br><em>Atlas</em></h1>
+<p class="line">Human intent. Machine precision.</p>
+<p class="about">How Aomi looks, moves and speaks, with every component live.</p>
+<a id="ask" href="chat.html"><span><b>Supply 1,200 USDC to Aave on Base</b><small><span>Try it in the mock Chat.</span> Sample data, no wallet.</small></span><i class="seed" aria-hidden="true"></i></a>
+<div class="go"><button class="primary" onclick="location.hash='philosophy'">Explore atlas</button><a class="outline" href="registry.html"><span>Component</span> registry</a><a class="outline" href="chat.html">Mock Chat</a></div></div>
+<i id="pearl" aria-hidden="true"></i>
+<div class="credit"><button class="pause" aria-label="Pause motion">Ⅱ</button></div>
 </div>
-<nav aria-label="Chapters"></nav>
+<nav aria-label="Chapters"><div></div><button class="outline" data-open="contents">Index</button></nav>
 <article></article>
 <footer><a class="identity" href="#cover">LOGOaomi</a><small>Design Atlas, Vol. 01</small><a class="outline" href="#cover">Back to top</a></footer>
 </main>
 <dialog id="contents" aria-label="Index"><button class="close" aria-label="Close">×</button><h3>Index</h3><div class="list"></div></dialog>
-<dialog id="downloads" aria-label="Downloads"><button class="close" aria-label="Close">×</button><h3>Downloads</h3><div class="list"><button data-file="json">Brand tokens <span>JSON</span></button><button data-file="css">Brand tokens <span>CSS</span></button><button data-file="product">Product tokens <span>CSS</span></button><button data-file="svg">Aomi mark <span>SVG</span></button><button data-file="png">Orbital study, as shown <span>PNG</span></button></div></dialog>
+<dialog id="downloads" aria-label="Downloads"><button class="close" aria-label="Close">×</button><h3>Downloads</h3><div class="list"><button data-file="json">Brand tokens <span>JSON</span></button><button data-file="css">Brand tokens <span>CSS</span></button><button data-file="product">Product tokens <span>CSS</span></button><button data-file="svg">Aomi mark <span>SVG</span></button><button data-file="png">The planet, as shown <span>PNG</span></button></div></dialog>
 <div id="notice" role="status"></div>
 <script>CODE</script></body></html>

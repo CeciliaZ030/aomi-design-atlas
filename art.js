@@ -45,7 +45,7 @@ function spark(c,x,y,r){
 const grain=paint(220,220,(c,w,h)=>{let d=c.createImageData(w,h),r=rng(7);for(let i=0;i<d.data.length;i+=4){d.data[i]=d.data[i+1]=d.data[i+2]=r()>.5?255:0;d.data[i+3]=r()*25}c.putImageData(d,0,0)})
 document.documentElement.style.setProperty('--grain','url('+grain.toDataURL()+')')
 function sky(w,h){
- let r=rng(908),W=min(2050,w),H=Math.round(W*h/w)
+ let r=rng(908),W=Math.round(min(2050,w)),H=Math.round(W*h/w)
  return paint(W,H,(c,w,h)=>{
  let mat=new Float32Array(65536);for(let i=0;i<mat.length;i++)mat[i]=r()
  function n(x,y){let i=x|0,j=y|0,u=x-i,v=y-j,f=(a,b)=>mat[(a&255)+((b&255)<<8)];return mix(mix(f(i,j),f(i+1,j),u),mix(f(i,j+1),f(i+1,j+1),u),v)}
@@ -72,12 +72,15 @@ function sky(w,h){
  })
 }
 let space,tilt=0,goal=0,extra=0
+// The cover's sentence sends a pearl along the front of the ring; app moves it, this draws its thread and its two stops.
+const flight={on:false,near:0,glow:0,u:null,done:0,pulse:null}
 function cover(c,w,h,t){
  if(!space||space.w!==w||space.h!==h)space={w,h,img:sky(w*1.2,h*1.2)}
  c.drawImage(space.img,0,0,w,h)
- let phone=w<740,s=phone?min(w/620,h/1030):min(w/1440,h/765)
+ let phone=w<740,s=phone?min(w/470,h/800):min(w/1440,h/765)
  tilt+=(goal-tilt)*.075
- c.save();c.translate(w*(phone?.53:.706),h*(phone?.71:.475)+s*sin(.45*t)*6);c.scale(s,s)
+ let ox=w*(phone?.6:.706),oy=(phone?h-s*207:h*.475)+s*sin(.45*t)*6
+ c.save();c.translate(ox,oy);c.scale(s,s)
  let r=rng(5)
  for(let j=0;j<21;j++){let x=r()*983-520,y=r()*665-330;c.globalAlpha=.55+.4*sin(t+j);spark(c,x,y,3+r()**3*11)}c.globalAlpha=1
  function ring(rx,ry,a,b,front,col,lw,dot=false){
@@ -102,11 +105,26 @@ function cover(c,w,h,t){
  }
  sat(2.55+t*.047+extra,491,142,a,43,0,front)
  sat(.44+t*.064+extra,340,115,.38,26,1,front)
- sat(4.22+t*.059+extra,312,294,-.3,19,1,front)
- sat(5.79+t*.046+extra,374,162,-.97,15,0,front)
- sat(1.54+t*.081+extra,278,253,0,10,0,front)
- sat(3.09+t*.064+extra,340,115,.38,12,2,front)
+ if(!phone)sat(5.79+t*.046+extra,374,162,-.97,15,0,front)
  if(front)for(let j=0;j<5;j++){let u=.3+j*.6;spark(c,...path(u,438,106,a),6+5*sin(j*4+t))}
  }
+ let a=-.398+.04*sin(t*.23)
+ Object.assign(flight,{x:ox,y:oy,stops:phone?[.74,.64,.5,.42].map(k=>k*PI):[.97,.7,.4,.23].map(k=>k*PI),at:u=>{let [x,y]=path(u,465,128,a);return [ox+s*x,oy+s*y]}})
+ flight.glow+=((flight.on||flight.near?1:0)-flight.glow)*.16
+ c.restore()
+ if(flight.glow>.01)route(c,phone)
+}
+function route(c,phone){
+ let [enter,...stops]=flight.stops
+ c.save();c.globalAlpha=flight.glow
+ if(flight.u!=null){c.beginPath();for(let k=0;k<=60;k++)c.lineTo(...flight.at(mix(enter,flight.u,k/60)));c.lineCap='round';stroke(c,'#ffffffe6',2.5)}
+ c.font='500 13px Geist,Arial,sans-serif';c.textAlign='center';c.textBaseline='middle'
+ ;['Check','Sign'].forEach((word,i)=>{
+ let [x,y]=flight.at(stops[i]),d=phone?-48:22,past=flight.done>i,wide=c.measureText(word).width+20
+ circle(c,x,y,past?7:6,past?'#1c171d':'#fdfcfa');if(!past){c.beginPath();c.arc(x,y,6,0,TAU);stroke(c,'#1c171d',1.5)}
+ c.fillStyle=past?'#1c171d':'#fdfcfa';c.beginPath();c.roundRect(x-wide/2,y+d,wide,26,13);c.fill()
+ c.fillStyle=past?'#fdfcfa':'#1c171d';c.fillText(word,x,y+d+13.5)
+ })
+ if(flight.pulse!=null){let [x,y]=flight.at(stops[2]);for(let j=0;j<3;j++){let k=clamp(flight.pulse*1.5-j*.22);if(!k)continue;c.globalAlpha=1-k;c.beginPath();c.arc(x,y,13+k*46,0,TAU);stroke(c,'#fff',2)}}
  c.restore()
 }

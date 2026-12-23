@@ -55,6 +55,40 @@ def links():
         page.get_by_role("link", name="Atlas", exact=True).first.click()
         expect(page.get_by_role("heading", name="Philosophy")).to_be_visible(timeout=15000)
 
+def pearl():
+    """The cover's sentence flies its pearl, then opens its own conversation. Keyboard, reduced motion and theme too."""
+    sentence = "Supply 1,200 USDC to Aave on Base"
+    def arrived(page, theme):
+        page.wait_for_url("**/chat.html*"); expect(page.get_by_text("Synthetic data.")).to_be_visible()
+        expect(page.get_by_text(sentence, exact=True).first).to_be_visible()
+        expect(page.get_by_role("button", name="Send 2 transactions", exact=True)).to_be_visible()
+        page.wait_for_function("(t) => document.documentElement.classList.contains(t)", arg=theme)
+    for width, theme in ((1440, "light"), (390, "dark")):
+        with opened("atlas.html", f"?theme={theme}", width=width, height=844) as page:
+            page.wait_for_function("!!flight.x"); page.focus("#ask"); page.keyboard.press("Enter")
+            page.wait_for_function("flight.on && flight.u != null"); assert "atlas.html" in page.url
+            box = page.locator("#pearl").bounding_box(); assert 0 <= box["x"] + box["width"] / 2 <= width, box
+            arrived(page, theme)
+            page.go_back(); page.wait_for_function("!!flight.x && !flight.on"); expect(page.locator(".seed")).to_be_visible()
+    with opened("atlas.html", "?theme=dark", reduced_motion="reduce") as page:
+        page.wait_for_timeout(400); page.focus("#ask"); page.keyboard.press("Enter")
+        arrived(page, "dark")
+        page.get_by_role("link", name="Atlas", exact=True).first.click(); page.wait_for_url("**/atlas.html?theme=dark")
+
+def cover():
+    """One left edge, each destination once per bar, and the Registry and the Chat within reach after scrolling."""
+    for width in (390, 1440):
+        with opened("atlas.html", width=width, height=844, reduced_motion="reduce") as page:
+            page.wait_for_timeout(500)
+            left = page.evaluate("['header .identity', '#ask', '.line', 'nav a', '#philosophy .head'].map(s => Math.round(document.querySelector(s).getBoundingClientRect().left))")
+            assert max(left) - min(left) <= 1, left
+            rows = page.evaluate("[...document.querySelectorAll('.go > *')].map(e => Math.round(e.getBoundingClientRect().top))"); assert len(set(rows)) == 1, rows
+            assert page.locator("nav a[href$='.html']").count() == 0
+            expect(page.locator("nav button")).to_be_hidden()
+            page.evaluate("document.getElementById('voice').scrollIntoView()"); page.locator("nav button").click()
+            expect(page.locator("#contents").get_by_role("link", name="Component registry")).to_be_visible()
+            page.locator("#contents").get_by_role("link", name="Mock Chat").click(); page.wait_for_url("**/chat.html*")
+
 def widths():
     for width in (320, 390, 768, 1024, 1440):
         with opened("atlas.html", width=width, reduced_motion="reduce") as page:
@@ -64,4 +98,4 @@ def accessibility():
     with opened("atlas.html", reduced_motion="reduce") as page:
         page.wait_for_timeout(600); found = axe(page); assert not found, found
 
-run([everything_works, arrow_keys, logo_untouched, links, widths, accessibility])
+run([everything_works, arrow_keys, logo_untouched, links, pearl, cover, widths, accessibility])

@@ -9,7 +9,7 @@ Cecilia chose the Vol. 01 page over the smoother second pass on December 23, 202
 - **Grain.** Every picture has fine film grain. A smooth gradient on its own is not finished.
 - **Plate and panel.** A wide picture or specimen joins a white panel that explains it, inside one card with 16 px corners. The title sits on the left and the introduction on the right. A plain caption sits in the corner.
 - **One set of tokens.** The page is near-white (`#fdfcfa`), and its cards are white. The warmth comes from the pictures.
-- **The registry’s own small parts.** Chapter tabs, segmented controls, buttons, tags, sliders, fields and cards have the component’s own sizes, corners and type. The typewriter capitals, chapter numbers, slashes, arrows and red-brown labels are gone.
+- **The registry’s own small parts.** Chapter tabs, segmented controls, buttons, sliders, fields and cards have the component’s own sizes, corners and type. The typewriter capitals, chapter numbers, slashes, arrows and red-brown labels are gone.
 - **One loud thing.** The pictures and the large serif titles belong to this page. Everything around them is quiet.
 - **Own pictures.** Older Aomi artwork, such as the bubbles, the helmet and the shore, does not set the look.
 

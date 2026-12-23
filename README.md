@@ -34,7 +34,7 @@ Links accept these parameters:
 
 In the Chat, try "Supply 1,200 USDC to Aave on Base" or "Swap 0.5 ETH to USDC at the best rate". The bar at the top decides how the simulated chain responds: it confirms, fails or lets the quote expire. Rejecting is up to you, in the review or in the simulated wallet.
 
-In the Atlas, use the index, the chapter strip or the left and right arrow keys. Motion starts paused if your system asks for reduced motion.
+In the Atlas, use the index, the chapter strip or the left and right arrow keys. Press the sentence on the cover and its pearl goes round the ring, past Check and Sign, then opens that conversation in the mock Chat. Motion starts paused if your system asks for reduced motion, and the sentence then opens the Chat at once.
 
 ## Use the design in production
 
@@ -81,7 +81,7 @@ Add check names to run only those. Each check opens the built file, and fails on
 
 ## Files
 
-`page`, `style`, `app` and `art.js` make the Atlas. `src/registry` and `src/chat` hold the two pages, and `src/mock` holds the synthetic backend, wallet and stories they share. `vendor/aomi` is the pinned production source. Don't edit it. Put changes in `overlay/`.
+`page`, `style`, `app` and `art.js` make the Atlas. `hero.jpg` is the original picture. `scripts/retouch.py` clears the nonsense letters from its pink strip and writes `hero-clean.jpg`, which the page shows (it needs Pillow and NumPy). `src/registry` and `src/chat` hold the two pages, and `src/mock` holds the synthetic backend, wallet and stories they share. `vendor/aomi` is the pinned production source. Don't edit it. Put changes in `overlay/`.
 
 ## Assets
 

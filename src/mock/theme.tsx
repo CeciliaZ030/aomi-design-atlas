@@ -48,7 +48,7 @@ export function PageTheme() {
     const carry = (href: string) => { const url = new URL(href); if (colorMode === "auto") url.searchParams.delete("theme"); else url.searchParams.set("theme", colorMode); return url.href; };
     try { history.replaceState(history.state, "", carry(location.href)); } catch { /* Some frames keep their address fixed. */ }
     const follow = (event: MouseEvent) => {
-      const link = (event.target as Element).closest?.<HTMLAnchorElement>('a[href^="registry.html"],a[href^="chat.html"]');
+      const link = (event.target as Element).closest?.<HTMLAnchorElement>('a[href^="registry.html"],a[href^="chat.html"],a[href^="atlas.html"]');
       if (link) link.href = carry(link.href);
     };
     document.addEventListener("click", follow, true);
