@@ -115,7 +115,7 @@ These are defects at the pinned commit. The patch fixes all of them except the m
 
 ## Checked against production
 
-In a checkout at the pinned commit, with the patch applied, the type checks for the widget, Portal, Build and Landing pass, and so does lint. The whole unit suite passes: 2,681 tests, with 82 skipped. Two contract tests need more than their five seconds on a busy machine and pass with a longer limit. Five test files changed because they name a class, a glyph or a column width. The browser and end to end suites were not run.
+In a checkout at the pinned commit, with the patch applied, the type checks for the widget, Portal, Build and Landing pass, and so does lint. The widget suite passes (2,012 tests), and so does the root suite. Two contract tests need more than their five seconds on a busy machine and pass with a longer limit. Several tests changed because they name a class, a glyph or a column width. The 19 production browser tests pass with four new screenshots. The journeys were not run.
 
 ## With After Sleep
 

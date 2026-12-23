@@ -336,6 +336,7 @@ export function TransactionCard({
         >
           {phases.map(({ name, index }, position) => {
             const live = animating && index === animatedStep;
+            const last = position === phases.length - 1;
             const wrong = (index === 1 && failed) || (index === 3 && rejected);
             const done = index <= step || (index === 3 && signed);
             return (
@@ -353,7 +354,6 @@ export function TransactionCard({
               >
                 <span
                   aria-hidden="true"
-                  data-active-phase={live || undefined}
                   className={cn(
                     "flex h-2 items-center",
                     wrong
@@ -363,16 +363,23 @@ export function TransactionCard({
                         : "text-aomi-border",
                   )}
                 >
+                  {/* The thread after the live pearl moves. The last pearl has
+                      no thread, so it breathes instead. */}
                   <span
+                    data-active-phase={(live && last) || undefined}
                     className={cn(
                       "size-2 shrink-0 rounded-full border-[1.5px] border-current transition-colors motion-reduce:transition-none",
                       ((done && !live) || wrong) && "bg-current",
                       live &&
                         "bg-aomi-accent-subtle ring-aomi-accent-subtle ring-[3px]",
+                      live &&
+                        last &&
+                        "animate-pulse motion-reduce:animate-none",
                     )}
                   />
-                  {position < phases.length - 1 ? (
+                  {last ? null : (
                     <span
+                      data-active-phase={live || undefined}
                       style={
                         live
                           ? {
@@ -391,7 +398,7 @@ export function TransactionCard({
                             : "bg-aomi-border",
                       )}
                     />
-                  ) : null}
+                  )}
                 </span>
                 <span
                   className={cn(

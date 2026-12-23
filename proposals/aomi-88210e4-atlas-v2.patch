@@ -2089,7 +2089,7 @@ index 384b94f..b114a5c 100644
                {state.text}
                <InfoIcon aria-hidden className="size-3" />
 diff --git a/packages/widget/src/sidebar/activity/activity-sidebar.test.tsx b/packages/widget/src/sidebar/activity/activity-sidebar.test.tsx
-index 42ca81f..7e4ef0a 100644
+index 42ca81f..f45c467 100644
 --- a/packages/widget/src/sidebar/activity/activity-sidebar.test.tsx
 +++ b/packages/widget/src/sidebar/activity/activity-sidebar.test.tsx
 @@ -7,7 +7,7 @@ import {
@@ -2110,7 +2110,32 @@ index 42ca81f..7e4ef0a 100644
      );
      runtime.pendingActions = [];
      runtime.events = [
-@@ -762,11 +762,11 @@ describe("active transaction presentation", () => {
+@@ -320,10 +320,9 @@ describe("active transaction presentation", () => {
+     runtime.events = [current];
+     runtime.pendingActions = [current];
+     const { rerender } = render(<ActivitySidebar />);
+-    expect(screen.getByTitle("Commit").firstElementChild).toHaveAttribute(
+-      "data-active-phase",
+-      "true",
+-    );
++    expect(
++      screen.getByTitle("Commit").querySelector("[data-active-phase]"),
++    ).toHaveClass("animate-phase-sweep");
+     expect(
+       screen
+         .getByTestId("activity-transaction")
+@@ -332,8 +331,8 @@ describe("active transaction presentation", () => {
+     runtime.actionAttempts.set(current.id, { state: "executing" });
+     rerender(<ActivitySidebar />);
+     expect(
+-      screen.getByTitle("Not yet signed").firstElementChild,
+-    ).toHaveAttribute("data-active-phase", "true");
++      screen.getByTitle("Not yet signed").querySelector("[data-active-phase]"),
++    ).toHaveClass("animate-pulse");
+     runtime.actionAttempts.clear();
+     runtime.pendingActions = [];
+     runtime.events = [
+@@ -762,11 +761,11 @@ describe("active transaction presentation", () => {
      rerender(<ActivitySidebar />);
      const agents = within(screen.getByRole("region", { name: "Subagents" }));
      expect(agents.queryByText("Brief")).toBeNull();
@@ -2493,10 +2518,10 @@ index 9d75f90..9cda278 100644
        </div>
      </div>
 diff --git a/packages/widget/src/sidebar/activity/transactions.tsx b/packages/widget/src/sidebar/activity/transactions.tsx
-index 639b251..c2ecb34 100644
+index 639b251..ee133f2 100644
 --- a/packages/widget/src/sidebar/activity/transactions.tsx
 +++ b/packages/widget/src/sidebar/activity/transactions.tsx
-@@ -325,69 +325,90 @@ export function TransactionCard({
+@@ -325,69 +325,97 @@ export function TransactionCard({
              </StatusPill>
            )}
          </div>
@@ -2538,6 +2563,7 @@ index 639b251..c2ecb34 100644
 -                    : undefined
 +          {phases.map(({ name, index }, position) => {
 +            const live = animating && index === animatedStep;
++            const last = position === phases.length - 1;
 +            const wrong = (index === 1 && failed) || (index === 3 && rejected);
 +            const done = index <= step || (index === 3 && signed);
 +            return (
@@ -2584,7 +2610,6 @@ index 639b251..c2ecb34 100644
 -        </div>
 +                <span
 +                  aria-hidden="true"
-+                  data-active-phase={live || undefined}
 +                  className={cn(
 +                    "flex h-2 items-center",
 +                    wrong
@@ -2594,16 +2619,23 @@ index 639b251..c2ecb34 100644
 +                        : "text-aomi-border",
 +                  )}
 +                >
++                  {/* The thread after the live pearl moves. The last pearl has
++                      no thread, so it breathes instead. */}
 +                  <span
++                    data-active-phase={(live && last) || undefined}
 +                    className={cn(
 +                      "size-2 shrink-0 rounded-full border-[1.5px] border-current transition-colors motion-reduce:transition-none",
 +                      ((done && !live) || wrong) && "bg-current",
 +                      live &&
 +                        "bg-aomi-accent-subtle ring-aomi-accent-subtle ring-[3px]",
++                      live &&
++                        last &&
++                        "animate-pulse motion-reduce:animate-none",
 +                    )}
 +                  />
-+                  {position < phases.length - 1 ? (
++                  {last ? null : (
 +                    <span
++                      data-active-phase={live || undefined}
 +                      style={
 +                        live
 +                          ? {
@@ -2622,7 +2654,7 @@ index 639b251..c2ecb34 100644
 +                            : "bg-aomi-border",
 +                      )}
 +                    />
-+                  ) : null}
++                  )}
 +                </span>
 +                <span
 +                  className={cn(
@@ -2714,6 +2746,22 @@ index b01b994..a8794ea 100644
            )}
            title={groupedExact(cap?.("exact") ?? title)}
          >
+diff --git a/packages/widget/src/sidebar/thread-list.test.tsx b/packages/widget/src/sidebar/thread-list.test.tsx
+index 4f42fd6..1ea3ac8 100644
+--- a/packages/widget/src/sidebar/thread-list.test.tsx
++++ b/packages/widget/src/sidebar/thread-list.test.tsx
+@@ -293,9 +293,9 @@ describe("ThreadOriginBadge", () => {
+     ["sdk", "Started from the SDK"],
+   ] as const)("marks %s as %s", (origin, label) => {
+     render(<ThreadOriginBadge origin={origin} />);
+-    // Origin marks share the one icon ink, not the muted text colour.
++    // Origin marks stay quieter than the title and darken with their row.
+     expect(screen.getByRole("img", { name: label })).toHaveClass(
+-      "text-aomi-fg",
++      "text-aomi-muted-soft",
+     );
+   });
+ 
 diff --git a/packages/widget/src/sidebar/thread-list.tsx b/packages/widget/src/sidebar/thread-list.tsx
 index 1d20370..57d453a 100644
 --- a/packages/widget/src/sidebar/thread-list.tsx

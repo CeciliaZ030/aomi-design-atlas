@@ -320,10 +320,9 @@ describe("active transaction presentation", () => {
     runtime.events = [current];
     runtime.pendingActions = [current];
     const { rerender } = render(<ActivitySidebar />);
-    expect(screen.getByTitle("Commit").firstElementChild).toHaveAttribute(
-      "data-active-phase",
-      "true",
-    );
+    expect(
+      screen.getByTitle("Commit").querySelector("[data-active-phase]"),
+    ).toHaveClass("animate-phase-sweep");
     expect(
       screen
         .getByTestId("activity-transaction")
@@ -332,8 +331,8 @@ describe("active transaction presentation", () => {
     runtime.actionAttempts.set(current.id, { state: "executing" });
     rerender(<ActivitySidebar />);
     expect(
-      screen.getByTitle("Not yet signed").firstElementChild,
-    ).toHaveAttribute("data-active-phase", "true");
+      screen.getByTitle("Not yet signed").querySelector("[data-active-phase]"),
+    ).toHaveClass("animate-pulse");
     runtime.actionAttempts.clear();
     runtime.pendingActions = [];
     runtime.events = [
