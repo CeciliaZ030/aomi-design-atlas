@@ -1,10 +1,10 @@
 """The Atlas: every control, download, chapter and width."""
 import json
-from common import axe, expect, fits, opened, run, shot
+from common import PATIENCE, axe, expect, fits, opened, run, shot
 
 def everything_works():
     with opened("atlas.html", accept_downloads=True, reduced_motion="reduce") as page:
-        page.set_default_timeout(30000)  # the canvases paint slowly without a GPU
+        page.set_default_timeout(max(30000, PATIENCE))  # the canvases paint slowly without a GPU
         assert page.evaluate("paused"), "reduced motion should start paused"
         ids = page.evaluate("(() => { const seen = {}; document.querySelectorAll('[id]').forEach(e => seen[e.id] = (seen[e.id] ?? 0) + 1); return Object.keys(seen).filter(k => seen[k] > 1) })()")
         assert not ids, f"duplicate ids {ids}"
