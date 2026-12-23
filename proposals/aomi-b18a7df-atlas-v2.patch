@@ -1,20 +1,21 @@
 diff --git a/packages/widget/design-tokens.css b/packages/widget/design-tokens.css
-index d533879..b0be9c3 100644
+index d533879..a91cd19 100644
 --- a/packages/widget/design-tokens.css
 +++ b/packages/widget/design-tokens.css
-@@ -1,4 +1,10 @@
+@@ -1,4 +1,11 @@
 -/* Aomi palette and scales, shared by Chat (Portal) and Build.
 +/* PROPOSED: Design Atlas v2 values for Aomi's palette and scales.
 +
 +   A drop-in for `packages/widget/design-tokens.css` in aomi-labs/aomi at
-+   b18a7dfb: every name is unchanged, only values move. Not merged anywhere.
++   b18a7dfb: every name is unchanged, only values move. The
++   chart names are new; the chart component already looks for the six numbered ones. Not merged anywhere.
 +   Checked by `node scripts/contrast.mjs`.
 +
 +   Shared by Chat (Portal) and Build.
  
     The only file with colour, radius, shadow, layer and motion literals.
     `src/themes/default.css` maps the semantic `aomi-*` roles onto these names;
-@@ -12,46 +18,48 @@
+@@ -12,46 +19,57 @@
  
  :root,
  .light {
@@ -83,6 +84,15 @@ index d533879..b0be9c3 100644
 +  --aomi-sky: #416ca3;
 +  --aomi-sky-strong: #233d69;
 +
++  /* Parts of a whole, in the order a chart uses them. */
++  --aomi-chart-1: #416ca3;
++  --aomi-chart-2: #5a80b0;
++  --aomi-chart-3: #7292bb;
++  --aomi-chart-4: #88a3c6;
++  --aomi-chart-5: #9cb3d0;
++  --aomi-chart-6: #adc0d7;
++  --aomi-chart-quiet: #97afcd; /* every bar but the leading one */
++
 +  /* Status. Removing is solid danger-strong; r3 is its ink when it has to be
 +     text (beside a primary button). r1/r2 stay for hosts that use them. */
 +  --aomi-success: #1c6a49;
@@ -96,7 +106,7 @@ index d533879..b0be9c3 100644
  
    /* Corners, "softer": check 4, chip 8, control 10, card 16, shell 24, pill. */
    --aomi-radius-check: 4px; /* checkboxes: chip would be near round at 16 px */
-@@ -64,9 +72,9 @@
+@@ -64,9 +82,9 @@
    --aomi-radius-pill: 9999px;
  
    /* Elevation: lift (resting controls), popover (menus), modal (sheets). */
@@ -109,7 +119,7 @@ index d533879..b0be9c3 100644
  
    /* Layers, one scale: windows (Settings, Library, full pages), then dialogs
       and sheets opened over them, then menus and tooltips, then toasts.
-@@ -78,7 +86,7 @@
+@@ -78,7 +96,7 @@
    --aomi-z-popover: 90;
    --aomi-z-toast: 100;
    /* The dim (and slight blur) behind every modal, sheet and drawer. */
@@ -118,7 +128,7 @@ index d533879..b0be9c3 100644
    --aomi-backdrop-blur: 3px;
  
    /* Focus: one ring. */
-@@ -139,34 +147,37 @@
+@@ -139,34 +157,48 @@
  }
  
  .dark {
@@ -134,27 +144,12 @@ index d533879..b0be9c3 100644
 -  --aomi-g4: #ececec;
 -  --aomi-g4-hover: #d4d4d4;
 -  --aomi-segment-fill: #404040;
-+  --aomi-paper: #1c171d;
-+  --aomi-panel: #262029;
-+  --aomi-ink: #f6eadf;
-+  --aomi-g0: #211b23;
-+  --aomi-g1: #2e2731;
-+  --aomi-g1-soft: #322a35;
-+  --aomi-g2: #382f3b;
-+  --aomi-line: #463d49;
-+  --aomi-g3: #bfb0ae;
-+  --aomi-g4: #eae2dd;
-+  --aomi-g4-hover: #f6eee9;
-+  --aomi-segment-fill: #4a404d;
-   --aomi-tip: #454545;
- 
+-  --aomi-tip: #454545;
+-
 -  --aomi-b2: #28354a;
 -  --aomi-sky: #7facd6;
 -  --aomi-sky-strong: #92b8ec;
-+  --aomi-b2: #3a323d;
-+  --aomi-sky: #82b5d1;
-+  --aomi-sky-strong: #a5c8dd;
- 
+-
 -  --aomi-success: #35b37b;
 -  --aomi-danger: #e2687a;
 -  --aomi-danger-strong: #c34255;
@@ -162,9 +157,38 @@ index d533879..b0be9c3 100644
 -  --aomi-r2: #5a2f36;
 -  --aomi-r3: #ffb2bc;
 -  --aomi-pink: #e77ba6;
-+  --aomi-success: #7fd3a8;
++  /* Warm near-black, no purple or blue in it: each gray leans a hair toward
++     yellow. Blue is for
++     charts, progress and the focus ring, the light theme's hue made lighter. */
++  --aomi-paper: #141413;
++  --aomi-panel: #1a1918;
++  --aomi-ink: #faf9f6;
++  --aomi-g0: #171716;
++  --aomi-g1: #232321;
++  --aomi-g1-soft: #262624;
++  --aomi-g2: #2b2b28;
++  --aomi-line: #31312e;
++  --aomi-g3: #a9a79e;
++  --aomi-g4: #eceae4;
++  --aomi-g4-hover: #faf9f6;
++  --aomi-segment-fill: #3b3b37;
++  --aomi-tip: #3a3a3a;
++
++  --aomi-b2: #2e2e2b;
++  --aomi-sky: #6f9bd6;
++  --aomi-sky-strong: #9dbce8;
++  /* Wide steps, so neighbors in a share chart are easy to tell apart. */
++  --aomi-chart-1: #6f9bd6;
++  --aomi-chart-2: #4a73ad;
++  --aomi-chart-3: #a9c4ea;
++  --aomi-chart-4: #365a8f;
++  --aomi-chart-5: #8bb0e0;
++  --aomi-chart-6: #5b87c4;
++  --aomi-chart-quiet: #3c6098;
++
++  --aomi-success: #8ecb9f;
 +  --aomi-danger: #f7919b;
-+  --aomi-danger-strong: #a8384b;
++  --aomi-danger-strong: #9f3a42;
 +  --aomi-r1: #45252e;
 +  --aomi-r2: #56303a;
 +  --aomi-r3: #ffb7bd;
@@ -174,9 +198,9 @@ index d533879..b0be9c3 100644
 -  --aomi-shadow-popover: 0 4px 14px rgb(0 0 0 / 0.18);
 -  --aomi-shadow-modal: 0 24px 64px rgb(0 0 0 / 0.55);
 -  --aomi-backdrop: rgb(0 0 0 / 0.55);
-+  --aomi-shadow-popover: 0 6px 20px rgb(12 9 13 / 0.4);
-+  --aomi-shadow-modal: 0 24px 64px rgb(12 9 13 / 0.6);
-+  --aomi-backdrop: rgb(12 9 13 / 0.62);
++  --aomi-shadow-popover: 0 6px 20px rgb(0 0 0 / 0.32);
++  --aomi-shadow-modal: 0 24px 64px rgb(0 0 0 / 0.5);
++  --aomi-backdrop: rgb(8 8 7 / 0.62);
 +  --aomi-b3: #506f99;
 +  --aomi-brand-blue: #416ca3;
 +  --aomi-warning: #efbd77;
@@ -1110,7 +1134,7 @@ index 1d20370..8cd5dfc 100644
              <ThreadListItemTitle />
              {/* At the row's end, always visible; the ⋯ that opens on hover
 diff --git a/packages/widget/src/themes/default.css b/packages/widget/src/themes/default.css
-index ccbe6cc..ed515f2 100644
+index ccbe6cc..eafecf6 100644
 --- a/packages/widget/src/themes/default.css
 +++ b/packages/widget/src/themes/default.css
 @@ -124,6 +124,7 @@
@@ -1184,6 +1208,52 @@ index ccbe6cc..ed515f2 100644
  }
  
  @utility type-section-page {
+@@ -450,32 +465,32 @@
+    ============================================ */
+ 
+ .dark {
+-  --background: oklch(0.141 0.005 285.823);
++  --background: oklch(0.141 0.003 106.5);
+   --foreground: oklch(0.985 0 0);
+-  --card: oklch(0.21 0.006 285.885);
++  --card: oklch(0.21 0.003 106.5);
+   --card-foreground: oklch(0.985 0 0);
+-  --popover: oklch(0.21 0.006 285.885);
++  --popover: oklch(0.21 0.003 106.5);
+   --popover-foreground: oklch(0.985 0 0);
+-  --primary: oklch(0.92 0.004 286.32);
+-  --primary-foreground: oklch(0.21 0.006 285.885);
+-  --secondary: oklch(0.274 0.006 286.033);
++  --primary: oklch(0.92 0.003 106.5);
++  --primary-foreground: oklch(0.21 0.003 106.5);
++  --secondary: oklch(0.274 0.003 106.5);
+   --secondary-foreground: oklch(0.985 0 0);
+-  --muted: oklch(0.274 0.006 286.033);
+-  --muted-foreground: oklch(0.705 0.015 286.067);
+-  --accent: oklch(0.274 0.006 286.033);
++  --muted: oklch(0.274 0.003 106.5);
++  --muted-foreground: oklch(0.705 0.003 106.5);
++  --accent: oklch(0.274 0.003 106.5);
+   --accent-foreground: oklch(0.985 0 0);
+   --destructive: oklch(0.704 0.191 22.216);
+   --border: oklch(1 0 0 / 10%);
+   --input: oklch(0.6 0 0 / 15%);
+-  --ring: oklch(0.552 0.016 285.938);
+-  --sidebar: oklch(0.21 0.006 285.885);
++  --ring: oklch(0.552 0.003 106.5);
++  --sidebar: oklch(0.21 0.003 106.5);
+   --sidebar-foreground: oklch(0.985 0 0);
+   --sidebar-primary: oklch(0.488 0.243 264.376);
+   --sidebar-primary-foreground: oklch(0.985 0 0);
+-  --sidebar-accent: oklch(0.274 0.006 286.033);
++  --sidebar-accent: oklch(0.274 0.003 106.5);
+   --sidebar-accent-foreground: oklch(0.985 0 0);
+   --sidebar-border: oklch(1 0 0 / 10%);
+-  --sidebar-ring: oklch(0.552 0.016 285.938);
++  --sidebar-ring: oklch(0.552 0.003 106.5);
+ }
+ 
+ /* ============================================
 @@ -510,14 +525,18 @@
    --aomi-fg: var(--aomi-ink);
    --aomi-control-ink: var(--aomi-fg);
@@ -1481,9 +1551,18 @@ index ccbe6cc..ed515f2 100644
  
    .aui-thinking-bulb,
 diff --git a/packages/widget/src/thread/reply-chart/bars.tsx b/packages/widget/src/thread/reply-chart/bars.tsx
-index ef10ad0..4db119a 100644
+index ef10ad0..aff59aa 100644
 --- a/packages/widget/src/thread/reply-chart/bars.tsx
 +++ b/packages/widget/src/thread/reply-chart/bars.tsx
+@@ -8,7 +8,7 @@ import { Segmented } from "@/ui/aomi/segmented";
+ import { formatValue, yearlyGain } from "./format";
+ import type { BarChart, Metric } from "@aomi-labs/client/trace";
+ import { rowName, type Label } from "./pie";
+-import { HATCH, TONE, TONE_QUIET } from "./tones";
++import { HATCH, TONE } from "./tones";
+ 
+ const SUBTITLE: Record<Metric, string> = {
+   usd: "USD value",
 @@ -93,7 +93,7 @@ export function Bars({ chart, label }: { chart: BarChart; label: Label }) {
              </span>
              <b
@@ -1493,6 +1572,15 @@ index ef10ad0..4db119a 100644
                  vertical &&
                    "@[32rem]:col-start-1 @[32rem]:row-start-1 @[32rem]:mb-[calc(var(--rise)*140px+6px)] @[32rem]:self-end",
                )}
+@@ -117,7 +117,7 @@ export function Bars({ chart, label }: { chart: BarChart; label: Label }) {
+                       ? HATCH
+                       : index === 0
+                         ? TONE
+-                        : TONE_QUIET,
++                        : "var(--aomi-chart-quiet)",
+                 }}
+                 className={cn(
+                   "rounded-check ml-[var(--start)] block h-full w-[var(--size)]",
 diff --git a/packages/widget/src/thread/reply-chart/pie.tsx b/packages/widget/src/thread/reply-chart/pie.tsx
 index 788d1d2..33aa117 100644
 --- a/packages/widget/src/thread/reply-chart/pie.tsx

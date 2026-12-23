@@ -47,14 +47,15 @@ The seven original colors are unchanged in the Atlas, and the warmer companion s
 | How often | What | Color |
 | --- | --- | --- |
 | All day | Sidebar rows, tabs, menus, pickers, fields, switches, options | None. Gray fill and black text mean “you are here”. Hover is a paler gray. |
-| Once per task | Continue, Send | Warm charcoal (`#38333a`), pearl in the dark theme |
+| Once per task | Continue, Send | Warm charcoal (`#38333a`), ivory (`#eceae4`) in the dark theme |
 | Rarely, with consequences | Remove, Disconnect, Revoke, Reject, turning on Yolo | Wine (`#942a3c`) |
-| Only read | Amounts, status, charts | Green, red, amber or blue, where the color means something |
+| Only read | Amounts, status, charts | Green, red or amber, where the color means something. Charts are blue |
 
-- **Text is black or gray.** It is never blue. A link in a sentence is black with an underline. The keyboard focus ring stays blue.
+- **Text is black or gray** (ivory or gray in dark). It is never blue. A link in a sentence is the text color with an underline. The keyboard focus ring stays blue.
 - **Wine is solid when it is the only choice.** Beside Send, Reject is wine text in a thin outline. A button that is off is plain gray, whatever it was.
 - **Amber asks for you.** A dot in the chat list is amber only when something waits on you.
 - **Gray text on a gray fill is one step darker.** Table heads, tags and gray pills use `--aomi-muted-strong`.
+- **Dark is warm near-black.** The page is `#141413`, panels `#1a1918`, fills `#232321`, hover `#262624`, lines `#31312e`. There is no purple or blue in the grays. Graphs stay blue (`#6f9bd6`), the same hue as in light. Cecilia asked for this on December 23, 2026.
 - **Shadows are light.** Windows use 8 px down and 28 px of blur at 8 percent. Menus use 4, 14 and 7. A dark theme keeps its deeper shadow.
 
 ## Space

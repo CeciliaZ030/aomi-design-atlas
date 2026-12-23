@@ -8,87 +8,94 @@ Contrast pairs that pass (4.5 to 1 for text, 3 to 1 for marks): light 51 of 51 i
 
 | Token | Light, production | Light, v2 | Dark, production | Dark, v2 |
 | --- | --- | --- | --- | --- |
-| `--aomi-bg` | #ffffff | #fdfcfa | #1c1c1c | #1c171d |
-| `--aomi-raised` | #ffffff | #ffffff | #1c1c1c | #262029 |
-| `--aomi-well` | #fafafa | #faf8f6 | #202020 | #211b23 |
-| `--aomi-surface` | #f3f3f3 | #f3f1ed | #2a2a2a | #2e2731 |
-| `--aomi-surface-2` | #f3f3f3 | #f3f1ed | #2a2a2a | #2e2731 |
-| `--aomi-border` | #e5e5e5 | #e2ded8 | #353535 | #463d49 |
-| `--aomi-border-soft` | #ececec* | #e9e6e1* | #2f2f2f* | #3c343e* |
-| `--aomi-scrim` | #ffffff* | #fdfcfa* | #1c1c1c* | #1c171d* |
-| `--aomi-fg` | #191919 | #1c171d | #ececec | #f6eadf |
-| `--aomi-control-ink` | #191919 | #1c171d | #ececec | #f6eadf |
-| `--aomi-muted` | #666666 | #5e5557 | #a3a3a3 | #bfb0ae |
-| `--aomi-muted-soft` | #a3a3a3* | #9e9898* | #6d6d6d* | #7e7374* |
-| `--aomi-accent` | #5288c2 | #416ca3 | #7facd6 | #82b5d1 |
-| `--aomi-accent-strong` | #416cac | #1c171d | #92b8ec | #f6eadf |
-| `--aomi-accent-subtle` | #e5edf4 | #edeae5 | #28354a | #3a323d |
-| `--aomi-accent-tint` | #eef3f9* | #f2f1ef* | #262a2f* | #272227* |
-| `--aomi-accent-outline` | #bec8d7 | #b2aeab | #4b5461 | #70676d |
-| `--aomi-hover` | #f7f7f7 | #f6f4f1 | #242424 | #322a35 |
-| `--aomi-fill-hover` | #e5e5e5 | #eeebe6 | #353535 | #382f3b |
-| `--aomi-ring` | #416cac | #233d69 | #92b8ec | #a5c8dd |
-| `--aomi-field-ring` | #6587b9 | #676364 | #7e9bc4 | #b3a8a6 |
+| `--aomi-bg` | #ffffff | #fdfcfa | #1c1c1c | #141413 |
+| `--aomi-raised` | #ffffff | #ffffff | #1c1c1c | #1a1918 |
+| `--aomi-well` | #fafafa | #faf8f6 | #202020 | #171716 |
+| `--aomi-surface` | #f3f3f3 | #f3f1ed | #2a2a2a | #232321 |
+| `--aomi-surface-2` | #f3f3f3 | #f3f1ed | #2a2a2a | #232321 |
+| `--aomi-border` | #e5e5e5 | #e2ded8 | #353535 | #31312e |
+| `--aomi-border-soft` | #ececec* | #e9e6e1* | #2f2f2f* | #2a2a27* |
+| `--aomi-scrim` | #ffffff* | #fdfcfa* | #1c1c1c* | #141413* |
+| `--aomi-fg` | #191919 | #1c171d | #ececec | #faf9f6 |
+| `--aomi-control-ink` | #191919 | #1c171d | #ececec | #faf9f6 |
+| `--aomi-muted` | #666666 | #5e5557 | #a3a3a3 | #a9a79e |
+| `--aomi-muted-soft` | #a3a3a3* | #9e9898* | #6d6d6d* | #6d6c66* |
+| `--aomi-accent` | #5288c2 | #416ca3 | #7facd6 | #6f9bd6 |
+| `--aomi-accent-strong` | #416cac | #1c171d | #92b8ec | #faf9f6 |
+| `--aomi-accent-subtle` | #e5edf4 | #edeae5 | #28354a | #2e2e2b |
+| `--aomi-accent-tint` | #eef3f9* | #f2f1ef* | #262a2f* | #201f1e* |
+| `--aomi-accent-outline` | #bec8d7 | #b2aeab | #4b5461 | #61615e |
+| `--aomi-hover` | #f7f7f7 | #f6f4f1 | #242424 | #262624 |
+| `--aomi-fill-hover` | #e5e5e5 | #eeebe6 | #353535 | #2b2b28 |
+| `--aomi-ring` | #416cac | #233d69 | #92b8ec | #9dbce8 |
+| `--aomi-field-ring` | #6587b9 | #676364 | #7e9bc4 | #aeadaa |
 | `--aomi-on-danger` | #ffffff | #ffffff | #ffffff | #ffffff |
-| `--aomi-warning-ink` | #906824 | #7d5314 | #e0b874 | #f2ce9f |
-| `--aomi-success-tint` | #e4f0eb* | #e2eae5* | #1f2e27* | #282e2e* |
-| `--aomi-warning-tint` | #f9f0df* | #f3e8d7* | #382f1e* | #3c302b* |
-| `--aomi-danger-tint` | #fbedef* | #f4e8e8* | #302425* | #32232a* |
-| `--aomi-success-line` | #bcdacd* | #bad0c5* | #244939* | #3a4f47* |
-| `--aomi-warning-line` | #f4e0bf* | #e9d4b3* | #554121* | #5b4938* |
-| `--aomi-danger-line` | #f2c8ce* | #e3bfc3* | #573338* | #5e3c43* |
-| `--aomi-success-wash` | #f4f9f7* | #f2f5f1* | #1d2421* | #212024* |
-| `--aomi-action-primary` | #191919 | #38333a | #ececec | #eae2dd |
-| `--aomi-action-primary-hover` | #333333 | #4a444c | #d4d4d4 | #f6eee9 |
-| `--aomi-action-ink` | #ffffff | #fdfcfa | #1c1c1c | #1c171d |
-| `--aomi-action-tonal` | #f3f3f3 | #f3f1ed | #2a2a2a | #2e2731 |
-| `--aomi-action-tonal-hover` | #e5e5e5 | #eeebe6 | #353535 | #382f3b |
-| `--aomi-action-tonal-ink` | #191919 | #1c171d | #ececec | #f6eadf |
-| `--aomi-action-ghost-hover` | #f7f7f7 | #f6f4f1 | #242424 | #322a35 |
-| `--aomi-action-danger-bg` | #fae5e7 | #942a3c | #49262c | #a8384b |
+| `--aomi-warning-ink` | #906824 | #7d5314 | #e0b874 | #f3d4a7 |
+| `--aomi-success-tint` | #e4f0eb* | #e2eae5* | #1f2e27* | #232a24* |
+| `--aomi-warning-tint` | #f9f0df* | #f3e8d7* | #382f1e* | #352d22* |
+| `--aomi-danger-tint` | #fbedef* | #f4e8e8* | #302425* | #2b2121* |
+| `--aomi-success-line` | #bcdacd* | #bad0c5* | #244939* | #394b3d* |
+| `--aomi-warning-line` | #f4e0bf* | #e9d4b3* | #554121* | #564731* |
+| `--aomi-danger-line` | #f2c8ce* | #e3bfc3* | #573338* | #583a3c* |
+| `--aomi-success-wash` | #f4f9f7* | #f2f5f1* | #1d2421* | #1a1d1a* |
+| `--aomi-action-primary` | #191919 | #38333a | #ececec | #eceae4 |
+| `--aomi-action-primary-hover` | #333333 | #4a444c | #d4d4d4 | #faf9f6 |
+| `--aomi-action-ink` | #ffffff | #fdfcfa | #1c1c1c | #141413 |
+| `--aomi-action-tonal` | #f3f3f3 | #f3f1ed | #2a2a2a | #232321 |
+| `--aomi-action-tonal-hover` | #e5e5e5 | #eeebe6 | #353535 | #2b2b28 |
+| `--aomi-action-tonal-ink` | #191919 | #1c171d | #ececec | #faf9f6 |
+| `--aomi-action-ghost-hover` | #f7f7f7 | #f6f4f1 | #242424 | #262624 |
+| `--aomi-action-danger-bg` | #fae5e7 | #942a3c | #49262c | #9f3a42 |
 | `--aomi-action-danger-fg` | #b8394a | #ffffff | #ffb2bc | #ffffff |
-| `--aomi-action-danger-hover` | #f5d6da | #852636 | #5a2f36 | #973244 |
-| `--aomi-tag` | #f3f3f3 | #f3f1ed | #2a2a2a | #2e2731 |
-| `--aomi-tag-ink` | #666666 | #473f43 | #a3a3a3 | #d2c4bf |
-| `--aomi-segment` | #ffffff | #ffffff | #404040 | #4a404d |
-| `--aomi-on-segment` | #191919 | #1c171d | #ececec | #f6eadf |
+| `--aomi-action-danger-hover` | #f5d6da | #852636 | #5a2f36 | #8f343b |
+| `--aomi-tag` | #f3f3f3 | #f3f1ed | #2a2a2a | #232321 |
+| `--aomi-tag-ink` | #666666 | #473f43 | #a3a3a3 | #c5c4bd |
+| `--aomi-segment` | #ffffff | #ffffff | #404040 | #3b3b37 |
+| `--aomi-on-segment` | #191919 | #1c171d | #ececec | #faf9f6 |
 | `--aomi-on-band` | #ffffff | #ffffff | #ffffff | #ffffff |
 | `--aomi-on-band-ink` | #000000 | #000000 | #000000 | #000000 |
-| `--aomi-tooltip` | #333333 | #333333 | #454545 | #454545 |
+| `--aomi-tooltip` | #333333 | #333333 | #454545 | #3a3a3a |
 | `--aomi-tooltip-ink` | #ffffff | #ffffff | #ffffff | #ffffff |
 
 ## Palette
 
 | Token | Light, production | Light, v2 | Dark, production | Dark, v2 |
 | --- | --- | --- | --- | --- |
-| `--aomi-paper` | #ffffff | #fdfcfa | #1c1c1c | #1c171d |
-| `--aomi-panel` | #ffffff | #ffffff | #1c1c1c | #262029 |
-| `--aomi-ink` | #191919 | #1c171d | #ececec | #f6eadf |
-| `--aomi-g0` | #fafafa | #faf8f6 | #202020 | #211b23 |
-| `--aomi-g1` | #f3f3f3 | #f3f1ed | #2a2a2a | #2e2731 |
-| `--aomi-g1-soft` | #f7f7f7 | #f6f4f1 | #242424 | #322a35 |
-| `--aomi-g2` | #e5e5e5 | #eeebe6 | #353535 | #382f3b |
-| `--aomi-line` | #e5e5e5 | #e2ded8 | #353535 | #463d49 |
-| `--aomi-g3` | #666666 | #5e5557 | #a3a3a3 | #bfb0ae |
-| `--aomi-g4` | #191919 | #38333a | #ececec | #eae2dd |
-| `--aomi-g4-hover` | #333333 | #4a444c | #d4d4d4 | #f6eee9 |
-| `--aomi-segment-fill` | #ffffff | #ffffff | #404040 | #4a404d |
-| `--aomi-tip` | #333333 | #333333 | #454545 | #454545 |
+| `--aomi-paper` | #ffffff | #fdfcfa | #1c1c1c | #141413 |
+| `--aomi-panel` | #ffffff | #ffffff | #1c1c1c | #1a1918 |
+| `--aomi-ink` | #191919 | #1c171d | #ececec | #faf9f6 |
+| `--aomi-g0` | #fafafa | #faf8f6 | #202020 | #171716 |
+| `--aomi-g1` | #f3f3f3 | #f3f1ed | #2a2a2a | #232321 |
+| `--aomi-g1-soft` | #f7f7f7 | #f6f4f1 | #242424 | #262624 |
+| `--aomi-g2` | #e5e5e5 | #eeebe6 | #353535 | #2b2b28 |
+| `--aomi-line` | #e5e5e5 | #e2ded8 | #353535 | #31312e |
+| `--aomi-g3` | #666666 | #5e5557 | #a3a3a3 | #a9a79e |
+| `--aomi-g4` | #191919 | #38333a | #ececec | #eceae4 |
+| `--aomi-g4-hover` | #333333 | #4a444c | #d4d4d4 | #faf9f6 |
+| `--aomi-segment-fill` | #ffffff | #ffffff | #404040 | #3b3b37 |
+| `--aomi-tip` | #333333 | #333333 | #454545 | #3a3a3a |
 | `--aomi-white` | #ffffff | #ffffff | #ffffff | #ffffff |
 | `--aomi-black` | #000000 | #000000 | #000000 | #000000 |
-| `--aomi-b2` | #e5edf4 | #edeae5 | #28354a | #3a323d |
+| `--aomi-b2` | #e5edf4 | #edeae5 | #28354a | #2e2e2b |
 | `--aomi-b3` | #56759f | #416ca3 | #56759f | #506f99 |
 | `--aomi-brand-blue` | #416cac | #233d69 | #416cac | #416ca3 |
-| `--aomi-sky` | #5288c2 | #416ca3 | #7facd6 | #82b5d1 |
-| `--aomi-sky-strong` | #416cac | #233d69 | #92b8ec | #a5c8dd |
-| `--aomi-success` | #1f8558 | #1c6a49 | #35b37b | #7fd3a8 |
+| `--aomi-sky` | #5288c2 | #416ca3 | #7facd6 | #6f9bd6 |
+| `--aomi-sky-strong` | #416cac | #233d69 | #92b8ec | #9dbce8 |
+| `--aomi-success` | #1f8558 | #1c6a49 | #35b37b | #8ecb9f |
 | `--aomi-warning` | #d9982b | #b9770e | #d9982b | #efbd77 |
 | `--aomi-danger` | #d2495b | #a63244 | #e2687a | #f7919b |
-| `--aomi-danger-strong` | #b8394a | #942a3c | #c34255 | #a8384b |
+| `--aomi-danger-strong` | #b8394a | #942a3c | #c34255 | #9f3a42 |
 | `--aomi-r1` | #fae5e7 | #f9e3de | #49262c | #45252e |
 | `--aomi-r2` | #f5d6da | #f3d3cc | #5a2f36 | #56303a |
 | `--aomi-r3` | #b8394a | #942a3c | #ffb2bc | #ffb7bd |
 | `--aomi-pink` | #df5d90 | #e6b7ae | #e77ba6 | #ebc0af |
+| `--aomi-chart-1` |  | #416ca3 |  | #6f9bd6 |
+| `--aomi-chart-2` |  | #5a80b0 |  | #4a73ad |
+| `--aomi-chart-3` |  | #7292bb |  | #a9c4ea |
+| `--aomi-chart-4` |  | #88a3c6 |  | #365a8f |
+| `--aomi-chart-5` |  | #9cb3d0 |  | #8bb0e0 |
+| `--aomi-chart-6` |  | #adc0d7 |  | #5b87c4 |
+| `--aomi-chart-quiet` |  | #97afcd |  | #3c6098 |
 
 ## Scales
 
@@ -103,13 +110,13 @@ Contrast pairs that pass (4.5 to 1 for text, 3 to 1 for marks): light 51 of 51 i
 | `--aomi-radius-shell` | 24px | 24px | 24px | 24px |
 | `--aomi-radius-pill` | 9999px | 9999px | 9999px | 9999px |
 | `--aomi-shadow-lift` | 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 14px rgb(0 0 0 / 0.04) | 0 1px 3px rgb(28 23 29 / 0.04) | 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 14px rgb(0 0 0 / 0.04) | 0 1px 3px rgb(28 23 29 / 0.04) |
-| `--aomi-shadow-popover` | 0 4px 14px rgb(0 0 0 / 0.08) | 0 4px 14px rgb(28 23 29 / 0.07) | 0 4px 14px rgb(0 0 0 / 0.18) | 0 6px 20px rgb(12 9 13 / 0.4) |
-| `--aomi-shadow-modal` | 0 24px 70px rgb(0 0 0 / 0.08) | 0 8px 28px rgb(28 23 29 / 0.08) | 0 24px 64px rgb(0 0 0 / 0.55) | 0 24px 64px rgb(12 9 13 / 0.6) |
+| `--aomi-shadow-popover` | 0 4px 14px rgb(0 0 0 / 0.08) | 0 4px 14px rgb(28 23 29 / 0.07) | 0 4px 14px rgb(0 0 0 / 0.18) | 0 6px 20px rgb(0 0 0 / 0.32) |
+| `--aomi-shadow-modal` | 0 24px 70px rgb(0 0 0 / 0.08) | 0 8px 28px rgb(28 23 29 / 0.08) | 0 24px 64px rgb(0 0 0 / 0.55) | 0 24px 64px rgb(0 0 0 / 0.5) |
 | `--aomi-z-window` | 70 | 70 | 70 | 70 |
 | `--aomi-z-modal` | 80 | 80 | 80 | 80 |
 | `--aomi-z-popover` | 90 | 90 | 90 | 90 |
 | `--aomi-z-toast` | 100 | 100 | 100 | 100 |
-| `--aomi-backdrop` | rgb(0 0 0 / 0.3) | rgb(28 23 29 / 0.36) | rgb(0 0 0 / 0.55) | rgb(12 9 13 / 0.62) |
+| `--aomi-backdrop` | rgb(0 0 0 / 0.3) | rgb(28 23 29 / 0.36) | rgb(0 0 0 / 0.55) | rgb(8 8 7 / 0.62) |
 | `--aomi-backdrop-blur` | 3px | 3px | 3px | 3px |
 | `--aomi-ring-width` | 2px | 2px | 2px | 2px |
 | `--aomi-ring-offset` | 2px | 2px | 2px | 2px |

@@ -25,7 +25,7 @@ function frame(now){if(now-last>32&&(!paused||now<awake)){if(!paused)t+=min(.08,
 requestAnimationFrame(frame)
 const colors=['Cosmic black','Midnight cobalt','Orbital blue','Atmospheric cyan','Powder blush','Signal coral','Antique pearl']
 const sets={Original:'1C171D 233D69 416CA3 82B5D1 E6B7AE E87868 F4E3D9',Warm:'241E20 303F60 506F99 94B8CB EBC0AF DE7965 F6EADF'}
-const tokens={palette:{},surface:{light:'#FDFCFA',raised:'#FFFFFF',panel:'#F3F1ED',chosen:'#EDEAE5',line:'#E2DED8',dark:'#1C171D'},semantic:{positive:'#1C6A49',warning:'#B9770E',critical:'#942A3C',action:'#38333A',focus:'#233D69'},type:{display:'PT Serif',interface:'Geist',data:'Geist Mono'},motion:{feedback:'160ms',transition:'320ms',breath:'4800ms'}}
+const tokens={palette:{},surface:{light:'#FDFCFA',raised:'#FFFFFF',panel:'#F3F1ED',chosen:'#EDEAE5',line:'#E2DED8',dark:'#141413'},semantic:{positive:'#1C6A49',warning:'#B9770E',critical:'#942A3C',action:'#38333A',focus:'#233D69'},type:{display:'PT Serif',interface:'Geist',data:'Geist Mono'},motion:{feedback:'160ms',transition:'320ms',breath:'4800ms'}}
 for(let key in sets)tokens.palette[key.toLowerCase()]=Object.fromEntries(sets[key].split(' ').map((v,i)=>[colors[i].toLowerCase().replace(' ','-'),'#'+v]))
 const productCSS=PRODUCT
 const tokenCSS=':root {\n'+Object.entries({...tokens,...tokens.palette}).filter(([k])=>k!=='palette').flatMap(([group,o])=>Object.entries(o).map(([k,v])=>'  --aomi-'+group+'-'+k+': '+v+';')).join('\n')+'\n}'
@@ -53,7 +53,7 @@ function palette(){
  let hex=Object.values(tokens.palette[pal?'warm':'original'])
  $('#swatches').innerHTML=hex.map((h,j)=>'<button style="background:'+h+';color:'+(j<3?'white':'#1c171d')+'"><span>'+colors[j]+'</span><span class="mono">'+h+'</span></button>').join('')
  all('#swatches button').forEach((b,i)=>b.onclick=()=>copy(hex[i]))
- let fg=dark?hex[6]:hex[0],bg=dark?hex[0]:tokens.surface.light
+ let fg=dark?hex[6]:hex[0],bg=dark?tokens.surface.dark:tokens.surface.light
  let el=$('#contrast');el.style.background=bg;el.style.color=fg
  function lum(h){return h.slice(1).match(/../g).reduce((s,x,i)=>{let v=parseInt(x,16)/255;return s+[.2126,.7152,.0722][i]*(v<.04045?v/12.92:((v+.055)/1.055)**2.4)},0)}
  let ratio=(max(lum(bg),lum(fg))+.05)/(min(lum(bg),lum(fg))+.05)

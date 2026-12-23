@@ -8,7 +8,7 @@ import { Segmented } from "@/ui/aomi/segmented";
 import { formatValue, yearlyGain } from "./format";
 import type { BarChart, Metric } from "@aomi-labs/client/trace";
 import { rowName, type Label } from "./pie";
-import { HATCH, TONE, TONE_QUIET } from "./tones";
+import { HATCH, TONE } from "./tones";
 
 const SUBTITLE: Record<Metric, string> = {
   usd: "USD value",
@@ -117,7 +117,7 @@ export function Bars({ chart, label }: { chart: BarChart; label: Label }) {
                       ? HATCH
                       : index === 0
                         ? TONE
-                        : TONE_QUIET,
+                        : "var(--aomi-chart-quiet)",
                 }}
                 className={cn(
                   "rounded-check ml-[var(--start)] block h-full w-[var(--size)]",

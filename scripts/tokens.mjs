@@ -29,7 +29,7 @@ const row = (name, from) => ({ name: `--aomi-${name}`, ...(from ? { from } : {})
 const primitives = Object.keys(prod.light), isColour = (n) => /^#/.test(prod.light[n]);
 const data = {
   draft: { ref: "design/foundation", pull: 1092, commit: execFileSync("git", ["-C", SRC, "rev-parse", DRAFT], { encoding: "utf8" }).trim() },
-  roles: Object.entries(map).map(([n, v]) => row(n, v)), palette: primitives.filter(isColour).map((n) => row(n)), scales: primitives.filter((n) => !isColour(n)).map((n) => row(n)),
+  roles: Object.entries(map).map(([n, v]) => row(n, v)), palette: [...primitives.filter(isColour), ...Object.keys(sources.v2[0].light).filter((n) => !(n in prod.light))].map((n) => row(n)), scales: primitives.filter((n) => !isColour(n)).map((n) => row(n)),
 };
 writeFileSync(join(ROOT, "registry/tokens.json"), JSON.stringify(data, null, 1) + "\n");
 console.log(`${data.roles.length} roles, ${data.palette.length} palette, ${data.scales.length} scale tokens; draft ${data.draft.commit.slice(0, 8)}`);
