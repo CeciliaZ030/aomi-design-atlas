@@ -29,6 +29,10 @@ def opened(file, query="", width=1440, height=900, **context):
         browser.close()
 
 def shot(page, name, **kw):
+    # Let every entrance finish, so a busy machine is not photographed mid-fade. Loops never finish; skip them.
+    page.wait_for_timeout(300)
+    page.evaluate("Promise.race([new Promise((r) => setTimeout(r, 5000)), Promise.allSettled(document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations !== Infinity).map((a) => a.finished))])")
+    page.wait_for_timeout(300)
     page.screenshot(path=str(SHOTS / f"{name}.png"), **kw)
 
 def fits(page):
