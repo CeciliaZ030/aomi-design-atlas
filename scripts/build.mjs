@@ -62,19 +62,22 @@ for (const [page, meta] of Object.entries(PAGES)) {
 <meta name="robots" content="noindex">
 <meta name="description" content="${meta.description}">
 <title>${meta.title}</title>
+</head>
+<body>
+<div id="root"><p style="margin:0;padding:15vh 6vw;min-height:100vh;box-sizing:border-box;background:#faf6ee;color:#1c171d;font:28px Georgia,serif">Loading ${meta.title}…</p></div>
+<noscript>This page needs JavaScript to run Aomi’s components.</noscript>
 <style>${FACES}</style>
 <script type="text/plain" id="css-v2">${parts.v2.css}</script>
 <script type="text/plain" id="css-production">${parts.production.css}</script>
-</head>
-<body>
-<div id="root"></div>
-<noscript>This page needs JavaScript to run Aomi’s components.</noscript>
 <script type="text/plain" id="js-v2">${parts.v2.js}</script>
 <script type="text/plain" id="js-production">${parts.production.js}</script>
 <script>(()=>{const q=new URLSearchParams(location.search),v=q.get("set")==="production"?"production":"v2",t=q.get("theme"),h=document.documentElement;
 h.dataset.set=v;const d=t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches;h.classList.toggle("dark",d);h.classList.toggle("light",!d);
-const s=document.createElement("style");s.textContent=document.getElementById("css-"+v).textContent;document.head.append(s);
-const j=document.createElement("script");j.textContent=document.getElementById("js-"+v).textContent;document.body.append(j)})()</script>
+// The hosted copy keeps the production build in files of its own (scripts/dist.py).
+const css=document.getElementById("css-"+v),js=document.getElementById("js-"+v),j=document.createElement("script"),file="assets/${page}-"+v;
+const run=()=>{if(js)j.textContent=js.textContent;else j.src=file+".js";document.body.append(j)};
+if(css){const s=document.createElement("style");s.textContent=css.textContent;document.head.append(s);run()}
+else{const l=document.createElement("link");l.rel="stylesheet";l.onload=l.onerror=run;l.href=file+".css";document.head.append(l)}})()</script>
 </body>
 </html>
 `;

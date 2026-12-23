@@ -1,30 +1,32 @@
 import { Component, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AomiLogo } from "@/ui/aomi-logo";
-import { AomiButton } from "@/ui/aomi/button";
 import { SearchField } from "@/ui/aomi/search-field";
-import { Segmented } from "@/ui/aomi/segmented";
-import { StatusPill, type StatusTone } from "@/ui/aomi/status-pill";
 import { Motif, type MotifState } from "@/ui/aomi/motif";
+import { Chapter, layGrain, Mono, Pills } from "../mock/chrome";
 import { WalletPrompt } from "../chat/mock-bar";
 import { backend, Synthetic } from "../mock/product";
 import { useSyntheticWallet } from "../mock/wallet";
 import inventory from "../../registry/inventory.json";
 import { GROUPS, type Entry, type Kind } from "./entries";
-import { Tokens, TOKEN_SECTIONS } from "./tokens";
+import { TokenTables, TOKEN_SECTIONS } from "./tokens";
 
 declare const __VARIANT__: "v2" | "production";
 declare const __TOKENS_CSS__: string;
 
-const KIND: Record<Kind, [string, StatusTone, string]> = {
-  mirror: ["Mirrors production", "neutral", "The pinned source, unchanged. Only token values differ."],
-  extended: ["Extended", "accent", "The pinned source with a change proposed by this Atlas."],
-  proposed: ["Proposed", "warning", "New in this Atlas. Not in production."],
+const KIND: Record<Kind, [string, string]> = {
+  mirror: ["Mirrors production", "The pinned source, unchanged. Only token values differ."],
+  extended: ["Extended", "The pinned source with a change proposed by this Atlas."],
+  proposed: ["Proposed", "New in this Atlas. Not in production."],
 };
+const GLYPHS: [MotifState, string][] = [
+  [{ name: "pearl", state: "held" }, "Pearl"], [{ name: "thread", state: "joined" }, "Thread"], [{ name: "orbit" }, "Orbit"],
+  [{ name: "veil" }, "Veil"], [{ name: "ripple" }, "Ripple"], [{ name: "horizon", left: 0.6 }, "Horizon"],
+];
 type FileRow = (typeof inventory.files)[number];
 const files = new Map<string, FileRow>([...inventory.files, ...(inventory.added as unknown as FileRow[])].map((row) => [row.path, row]));
 const SHORT = inventory.commit.slice(0, 8);
 const sourceUrl = (path: string) => `https://github.com/${inventory.repository}/blob/${inventory.commit}/${inventory.root}/${path}`;
-const FIRST: Partial<Record<string, MotifState>> = { pearl: { name: "pearl", state: "held" }, thread: { name: "thread", state: "joined" }, orbit: { name: "orbit" }, veil: { name: "veil" }, ripple: { name: "ripple" }, horizon: { name: "horizon", left: 0.6 } };
+const two = (n: number) => String(n).padStart(2, "0");
 
 class Guard extends Component<{ children: ReactNode }, { error?: string }> {
   state: { error?: string } = {};
@@ -48,10 +50,8 @@ function Facts({ entry }: { entry: Entry }) {
   const rows = paths.flatMap((path) => files.get(path) ?? []) as (FileRow & { v2Roles?: string[]; v2Type?: string[] })[];
   const used = [...new Set(rows.flatMap((row) => [...(row.v2Roles ?? row.roles), ...(row.v2Type ?? row.type)]))];
   return (
-    <details className="group border-aomi-border-soft border-t">
-      <summary className="type-control text-aomi-muted hover:text-aomi-fg flex cursor-pointer list-none items-center gap-2 px-4 py-3 sm:px-5">
-        <span aria-hidden className="inline-block transition-transform duration-fast group-open:rotate-90">›</span>Props, tokens and source
-      </summary>
+    <details className="a-facts">
+      <summary>Props, tokens and source</summary>
       <div className="flex flex-col gap-5 px-4 pb-5 sm:px-5">
         {rows.flatMap((row) => row.components).filter((c) => c.props.length).map((c) => (
           <div key={c.name}>
@@ -75,25 +75,27 @@ function Facts({ entry }: { entry: Entry }) {
   );
 }
 
-function Specimen({ entry, narrow }: { entry: Entry; narrow: boolean }) {
-  const [tag, tone, meaning] = KIND[entry.kind];
-  const motif = entry.motif && FIRST[entry.motif];
+function Specimen({ entry, fig }: { entry: Entry; fig: string }) {
+  const [tag, meaning] = KIND[entry.kind];
+  const motif = GLYPHS.find(([, name]) => name.toLowerCase() === entry.motif);
+  const absent = __VARIANT__ === "production" && entry.kind === "proposed";
   const body = <Guard><entry.Demo /></Guard>;
   return (
-    <article id={entry.id} aria-labelledby={`${entry.id}-name`} className="scroll-mt-20">
-      <header className="mb-3"><div className="mb-1 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-        <h3 id={`${entry.id}-name`} className="type-section">{entry.name}</h3>
-        <StatusPill tone={tone} title={meaning}>{tag}</StatusPill>
-        {motif && <span className="type-meta text-aomi-muted flex items-center gap-1.5 self-center"><Motif {...motif} className="text-aomi-accent size-3.5" /><span className="capitalize">{entry.motif}</span></span>}</div>
-        <p className="type-row text-aomi-muted m-0 max-w-[62ch]">{entry.use}</p>
-      </header>
-      <div className={`border-aomi-border bg-aomi-bg rounded-card overflow-hidden border ${narrow ? "max-w-[390px]" : ""}`}>
-        <div className={entry.tall ? "relative" : "p-4 sm:p-5"}>
-          {__VARIANT__ === "production" && entry.kind === "proposed" ? <p className="type-row text-aomi-muted m-0 p-1">Not in production. Switch to Atlas v2 to see it.</p> : entry.tall ? <Lazy height={entry.tall}>{body}</Lazy> : body}
+    <article id={entry.id} aria-labelledby={`${entry.id}-name`} className="a-specimen">
+      <div className="a-duo">
+        <div className={`a-stage bg-aomi-bg text-aomi-fg ${entry.tall && !absent ? "is-tall" : ""}`}>
+          <div>{absent ? <p className="type-row text-aomi-muted m-0">Not in production. Switch to Atlas v2 to see it.</p> : entry.tall ? <Lazy height={entry.tall}>{body}</Lazy> : body}</div>
+          <Mono>Fig. {fig}</Mono>
         </div>
-        {(entry.note || entry.states) && <p className="type-meta text-aomi-muted border-aomi-border-soft m-0 border-t px-4 py-2.5 sm:px-5">{entry.note}{entry.note && entry.states ? " " : ""}{entry.states}</p>}
-        <Facts entry={entry} />
+        <div className="a-side">
+          <small className={`a-mono a-kind is-${entry.kind}`} title={meaning}>{tag}</small>
+          <h3 id={`${entry.id}-name`} className="a-name">{entry.name}</h3>
+          <p>{entry.use}</p>
+          {(entry.note || entry.states) && <p>{entry.note}{entry.note && entry.states ? " " : ""}{entry.states}</p>}
+          {motif && <span className="a-tag"><Motif {...motif[0]} className="size-4" />{motif[1]}</span>}
+        </div>
       </div>
+      <Facts entry={entry} />
     </article>
   );
 }
@@ -115,11 +117,23 @@ function go(key: string, value: string) {
   location.href = url.href;
 }
 
+/** Which chapter the reader is in, for the rail. */
+function useChapter(ids: string) {
+  const [at, setAt] = useState("");
+  useEffect(() => {
+    const look = () => setAt(ids.split(" ").findLast((id) => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) < innerHeight * 0.4) ?? "");
+    look(); addEventListener("scroll", look, { passive: true });
+    return () => removeEventListener("scroll", look);
+  }, [ids]);
+  return at;
+}
+
 export function RegistryPage() {
   const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"));
   const [narrow, setNarrow] = useState(false);
   const [query, setQuery] = useState("");
   const { kit, request } = useSyntheticWallet({ connected: true, signedIn: true });
+  useEffect(layGrain, []);
   useEffect(() => { document.documentElement.classList.toggle("dark", dark); document.documentElement.classList.toggle("light", !dark); }, [dark]);
   useMemo(() => {
     const ask = backend.session("registry-question");
@@ -129,63 +143,60 @@ export function RegistryPage() {
   const groups = GROUPS.map((group) => ({ ...group, entries: group.entries.filter((e) => !found || `${e.name} ${e.use} ${e.source} ${e.motif ?? ""}`.toLowerCase().includes(found)) })).filter((group) => group.entries.length);
   const count = (status: string) => inventory.files.filter((f) => f.status === status).length;
   const exported = inventory.files.reduce((sum, f) => sum + f.components.length, 0);
-  const controls = (
-    <>
-      <Segmented size="sm" label="Component set" value={__VARIANT__} onChange={(v) => go("set", v)} options={[{ value: "production", label: "Production" }, { value: "v2", label: "Atlas v2" }]} />
-      <Segmented size="sm" label="Theme" value={dark ? "dark" : "light"} onChange={(v) => setDark(v === "dark")} options={[{ value: "light", label: "Light" }, { value: "dark", label: "Dark" }]} />
-      <span className="max-md:hidden"><Segmented size="sm" label="Specimen width" value={narrow ? "390" : "full"} onChange={(v) => setNarrow(v === "390")} options={[{ value: "full", label: "Full" }, { value: "390", label: "390 px" }]} /></span>
-    </>
-  );
-  const nav = [{ id: "tokens", title: "Tokens", entries: TOKEN_SECTIONS }, ...groups.map(({ id, title, entries }) => ({ id, title, entries }))];
+  const chapters = [{ id: "tokens", title: "Tokens" }, ...GROUPS], of = chapters.length;
+  const shown = chapters.filter(({ id }) => (id === "tokens" ? !found : groups.some((group) => group.id === id)));
+  const at = useChapter(shown.map(({ id }) => id).join(" "));
+  const number = (id: string) => chapters.findIndex((chapter) => chapter.id === id) + 1;
   return (
     <Synthetic kit={kit}>
       <a href="#main" className="bg-aomi-panel sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:p-3">Skip to the registry</a>
-      <div className="bg-aomi-bg text-aomi-fg min-h-dvh">
-        <header className="border-aomi-border bg-aomi-bg sticky top-0 z-40 flex flex-wrap items-center gap-x-5 gap-y-2 border-b px-4 py-2.5 sm:px-6">
+      <div className="a-page">
+        <header className="a-top">
           <AomiLogo />
-          <nav aria-label="Design Atlas" className="type-control flex gap-4"><a className="text-aomi-muted hover:text-aomi-fg" href="atlas.html">Atlas</a><a aria-current="page" className="font-medium" href="registry.html">Registry</a><a className="text-aomi-muted hover:text-aomi-fg" href="chat.html">Chat</a></nav>
-          <div className="ml-auto flex flex-wrap items-center gap-2 max-sm:ml-0">{controls}</div>
+          <nav aria-label="Design Atlas"><a href="atlas.html">Atlas</a><a aria-current="page" href="registry.html">Registry</a><a href="chat.html">Chat</a></nav>
+          <div className="a-tools">
+            <Pills label="Component set" value={__VARIANT__} onChange={(v) => go("set", v)} options={[{ value: "production", label: "Production" }, { value: "v2", label: "Atlas v2" }]} />
+            <Pills label="Theme" value={dark ? "dark" : "light"} onChange={(v) => setDark(v === "dark")} options={[{ value: "light", label: "Light" }, { value: "dark", label: "Dark" }]} />
+            <span className="max-lg:hidden"><Pills label="Specimen width" value={narrow ? "390" : "full"} onChange={(v) => setNarrow(v === "390")} options={[{ value: "full", label: "Full" }, { value: "390", label: "390 px" }]} /></span>
+          </div>
         </header>
-        <div className="mx-auto grid max-w-[80rem] gap-x-12 px-4 sm:px-6 lg:grid-cols-[13rem_minmax(0,1fr)]">
-          <aside className="max-lg:hidden">
-            <nav aria-label="Registry sections" className="aomi-scroll-hidden sticky top-14 max-h-[calc(100dvh-3.5rem)] overflow-y-auto py-10">
-              {nav.map((group) => (
-                <div key={group.id} className="mb-6">
-                  <a href={`#${group.id}`} className="type-control mb-1.5 block font-medium hover:underline">{group.title}</a>
-                  <ul className="m-0 list-none p-0">{group.entries.map((e) => <li key={e.id}><a href={`#${e.id}`} className="type-meta text-aomi-muted hover:text-aomi-fg block truncate py-1">{e.name}</a></li>)}</ul>
-                </div>
-              ))}
-            </nav>
-          </aside>
-          <main id="main" className="min-w-0 pb-24">
-            <div className="py-12 sm:py-16">
-              <h1 className="type-display atlas-display">Component registry</h1>
-              <p className="type-body text-aomi-muted mt-4 max-w-[58ch]">
-                These are Aomi’s own components, bundled from {inventory.repository} at <span className="font-mono text-[.93em]">{SHORT}</span> and running on synthetic data. Switch between production and Atlas v2 to see exactly what the proposal changes.
-              </p>
-              <dl className="type-control mt-6 flex flex-wrap gap-x-8 gap-y-3">
-                {[["Exported components", exported], ["Files shown here", count("shown")], ["More running in Chat", count("bundled")], ["Listed only", count("listed")]].map(([name, value]) => <div key={name} className="flex flex-col-reverse"><dt className="text-aomi-muted">{name}</dt><dd className="atlas-figure m-0">{value}</dd></div>)}
-              </dl>
-              <div className="mt-7 flex flex-wrap items-center gap-2.5">
-                <AomiButton variant="primary" onClick={() => download("design-tokens.css", __TOKENS_CSS__, "text/css")}>Download v2 tokens</AomiButton>
-                <AomiButton onClick={() => download("aomi-inventory.json", JSON.stringify(inventory, null, 1), "application/json")}>Download inventory</AomiButton>
-              </div>
-              <ul className="type-meta text-aomi-muted mt-8 flex list-none flex-col gap-2 p-0">{Object.values(KIND).map(([tag, tone, meaning]) => <li key={tag} className="flex items-center gap-2.5"><span className="w-32 shrink-0"><StatusPill tone={tone}>{tag}</StatusPill></span>{meaning}</li>)}</ul>
+        <main id="main" className={narrow ? "is-narrow" : ""}>
+          <div className="a-cover">
+            <div className="a-head">
+              <div><Mono star>The working half of the Atlas</Mono><h1>Component <em>registry</em></h1></div>
+              <p>Aomi’s own components, bundled from {inventory.repository} at <span className="font-mono text-[.9em]">{SHORT}</span> and running on synthetic data. Switch sets to see exactly what the proposal changes.</p>
             </div>
-            {!found && <Tokens dark={dark} />}
-            <div className="mt-16 mb-2 max-w-sm"><SearchField label="Find a component" placeholder="Find a component, motif or file" query={query} onQueryChange={setQuery} clearOnEscape shortcut={null} /></div>
-            {!groups.length && <p role="status" className="type-row text-aomi-muted py-10">Nothing here matches “{query}”.</p>}
-            {groups.map((group) => (
-              <section key={group.id} id={group.id} aria-labelledby={`${group.id}-title`} className="scroll-mt-16 pt-14">
-                <h2 id={`${group.id}-title`} className="type-title-page">{group.title}</h2>
-                <p className="type-body text-aomi-muted mt-1.5 mb-8 max-w-[58ch]">{group.intro}</p>
-                <div className="flex flex-col gap-12">{group.entries.map((entry) => <Specimen key={entry.id} entry={entry} narrow={narrow} />)}</div>
-              </section>
-            ))}
-          </main>
-        </div>
+            <div className="a-duo">
+              <div className="a-picture">{GLYPHS.map(([glyph, name]) => <figure key={name}><Motif {...glyph} /><figcaption>{name}</figcaption></figure>)}<Mono>Fig. 01 / Six motifs, one meaning each</Mono></div>
+              <div className="a-side">
+                <h2 className="a-name">Three kinds of entry</h2>
+                {(Object.keys(KIND) as Kind[]).map((kind) => <div key={kind}><small className={`a-mono a-kind is-${kind}`}>{KIND[kind][0]}</small><p className="pt-1">{KIND[kind][1]}</p></div>)}
+                <div className="mt-auto flex flex-wrap gap-2 pt-3">
+                  <button type="button" className="a-button is-ink" onClick={() => download("design-tokens.css", __TOKENS_CSS__, "text/css")}>Download v2 tokens</button>
+                  <button type="button" className="a-button" onClick={() => download("aomi-inventory.json", JSON.stringify(inventory, null, 1), "application/json")}>Download inventory</button>
+                </div>
+              </div>
+            </div>
+            <dl className="a-rules">{[["Exported components", exported], ["Files shown here", count("shown")], ["More running in Chat", count("bundled")], ["Listed only", count("listed")]].map(([name, value]) => <div key={name}><dt><Mono>{name}</Mono></dt><dd>{value}</dd></div>)}</dl>
+            <div className="mt-10 max-w-sm"><SearchField label="Find a component" placeholder="Find a component, motif or file" query={query} onQueryChange={setQuery} clearOnEscape shortcut={null} /></div>
+            {!shown.length && <p role="status" className="mt-6">Nothing here matches “{query}”.</p>}
+          </div>
+          {shown.length > 0 && <nav aria-label="Registry chapters" className="a-rail">{shown.map(({ id, title }) => <a key={id} href={`#${id}`} aria-current={at === id ? "location" : undefined}><span>{two(number(id))}</span>{title}</a>)}</nav>}
+          {!found && (
+            <Chapter id="tokens" no={1} of={of} title="Tokens" intro="Every name stays as it is in production, so the file is a drop-in. Colors and shadows move, and nothing else.">
+              <Index entries={TOKEN_SECTIONS} /><TokenTables dark={dark} />
+            </Chapter>
+          )}
+          {groups.map((group) => (
+            <Chapter key={group.id} id={group.id} no={number(group.id)} of={of} title={group.title} intro={group.intro}>
+              <Index entries={group.entries} />
+              {group.entries.map((entry) => <Specimen key={entry.id} entry={entry} fig={`${two(number(group.id))}.${two(GROUPS.find(({ id }) => id === group.id)!.entries.indexOf(entry) + 1)}`} />)}
+            </Chapter>
+          ))}
+        </main>
       </div>
       <WalletPrompt request={request} />
     </Synthetic>
   );
 }
+const Index = ({ entries }: { entries: { id: string; name: string }[] }) => <ul className="a-index">{entries.map(({ id, name }) => <li key={id}><a href={`#${id}`}>{name}</a></li>)}</ul>;

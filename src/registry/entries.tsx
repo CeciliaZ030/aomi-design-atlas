@@ -136,7 +136,7 @@ const primitives: Entry[] = [
         <Row label="Tags, pending"><Tag>Free plan</Tag><Tag>EVM</Tag><PendingMark label="Activating" /></Row>
       </Stack>
     ) },
-  { id: "segmented", name: "Segmented", source: "ui/aomi/segmented.tsx", kind: "mirror", use: "One choice of two to four, applied at once. Arrow keys move it.",
+  { id: "segmented", name: "Segmented", source: "ui/aomi/segmented.tsx", kind: "extended", use: "One choice of two to four, applied at once. Arrow keys move it.", note: "The choice becomes a dark ink pill. Production marks it with a pale raised tile.",
     Demo: () => { const [value, set] = useState("light"); return <Row><Segmented label="Theme example" value={value} onChange={set} options={[{ value: "dark", label: "Dark" }, { value: "light", label: "Light" }, { value: "system", label: "System" }]} /><Segmented size="sm" label="Range" value="30" onChange={() => undefined} options={[{ value: "1", label: "1D" }, { value: "7", label: "7D" }, { value: "30", label: "30D" }]} /></Row>; } },
   { id: "switch", name: "Switch", source: "ui/aomi/switch.tsx", kind: "mirror", use: "A setting that is on or off, and takes effect immediately.",
     Demo: () => { const [on, set] = useState(true); return <Row><Switch aria-label="Notifications" checked={on} onCheckedChange={set} /><Switch aria-label="Off" checked={!on} onCheckedChange={() => set(!on)} /><Switch aria-label="Disabled" checked disabled onCheckedChange={() => undefined} /></Row>; } },
@@ -198,7 +198,7 @@ const conversation: Entry[] = [
   { id: "flow", name: "ReplyFlow", source: "thread/reply-flow/index.tsx", kind: "extended", motif: "orbit", use: "A quoted route: what goes in, which venues, what comes out.", note: "Amounts move to the data face.",
     Demo: () => <ReplyFlow body={'flowchart LR\nA["{{out:q1/in}}"] -->|{{package:aomi/uniswap}} · 65%| B["{{out:q1/out}}"]\nA -->|{{package:aomi/aerodrome}} · 35%| B'} label={label} resolve={resolve} fallback={<p>Route unavailable</p>} /> },
   { id: "reference", name: "TokenDetail", source: "thread/reference-preview/identity.tsx", kind: "mirror", use: "The card behind a token’s name: which token, on which network, at which address.",
-    Demo: () => <div className="border-aomi-border bg-aomi-raised rounded-card shadow-popover w-72 border p-4"><TokenDetail symbol="USDC" name="USD Coin" Icon={CoinsIcon} deployment={{ chain: "eip155:8453", address: USDC }} /></div> },
+    Demo: () => <div className="border-aomi-border bg-aomi-raised rounded-card shadow-popover w-72 max-w-full border p-4"><TokenDetail symbol="USDC" name="USD Coin" Icon={CoinsIcon} deployment={{ chain: "eip155:8453", address: USDC }} /></div> },
   { id: "question", name: "QuestionDock", source: "composer/question/question-dock.tsx", kind: "mirror", use: "Aomi asks inside the composer, one question at a time. You can always answer in words.", tall: 520,
     Demo: () => <Frame thread="registry-question"><AomiFrame.Composer /></Frame> },
   { id: "controls", name: "SafetySelect, NetworkSelect, ModelSelect", source: "controls/safety-select.tsx", also: ["controls/network-select.tsx", "controls/model-select.tsx"], kind: "extended", motif: "veil", use: "How far this chat may go, where it looks, and which model answers.", note: "Strict, Balanced and Yolo are drawn as three, two and no layers of veil.", tall: 120,

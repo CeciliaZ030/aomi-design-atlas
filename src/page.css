@@ -1,4 +1,47 @@
 html,body{height:100%;margin:0}
-/* The registry's own heading and figures; everything else is Aomi's. */
-.atlas-display{font-size:clamp(2.25rem,5vw,3.5rem);line-height:1.04;font-weight:400;letter-spacing:-.03em;text-wrap:balance}
-.atlas-figure{font-family:"Geist Mono",ui-monospace,monospace;font-size:1.5rem;line-height:2rem;letter-spacing:-.05em}
+/* The Atlas's page furniture: warm paper, ink pills, typewriter captions and
+   grainy plates. Its colors are its own, so they hold still while the
+   components on show switch between production and Atlas v2. */
+:root{--a-paper:#faf6ee;--a-panel:#f1eade;--a-ink:#1c171d;--a-soft:#534e50;--a-line:#29212a33;--a-coral:#e87868;--a-num:#9b493b;--a-pad:clamp(20px,5.1vw,88px);--a-rail:64px}
+:root.dark{--a-paper:#1c171d;--a-panel:#28212b;--a-ink:#f6eadf;--a-soft:#bfb0ae;--a-line:#f6eadf2e;--a-num:#f0a294}
+.a-page{background:var(--a-paper);color:var(--a-ink);font:16px/1.55 Geist,Arial,sans-serif;min-height:100dvh}
+.a-page a:focus-visible,.a-page summary:focus-visible,.a-bar a:focus-visible{outline:3px solid var(--a-coral);outline-offset:3px}
+.a-mono{display:flex;align-items:center;gap:12px;font:12px/1.4 "Geist Mono",monospace;letter-spacing:.095em;text-transform:uppercase}
+.a-star{flex:none;color:#df6048;width:20px;height:20px;border-radius:50%;background:repeating-conic-gradient(currentColor 0deg 12deg,transparent 12deg 30deg)}
+.a-top{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;padding:24px var(--a-pad)}
+.a-top nav{display:flex;gap:26px;font-size:14px;font-weight:500}.a-top nav a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--a-coral);text-decoration-thickness:2px}
+.a-tools{display:flex;flex-wrap:wrap;gap:10px 22px;margin-left:auto}
+.a-pills{display:flex;flex-wrap:wrap;gap:6px;border:0;margin:0;padding:0;min-width:0}
+.a-pills label{position:relative;cursor:pointer;display:block}.a-pills input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.a-pills span{display:block;border:1px solid var(--a-line);font-size:13px;line-height:1.4;padding:6px 14px;border-radius:26px;white-space:nowrap}
+.a-pills input:checked+span,.a-button.is-ink{background:var(--a-ink);border-color:var(--a-ink);color:var(--a-paper)}.a-pills input:focus-visible+span{outline:3px solid var(--a-coral);outline-offset:2px}
+.a-button{display:inline-flex;gap:12px;align-items:center;border:1px solid var(--a-line);border-radius:48px;padding:11px 21px;font-size:14px;font-weight:500;cursor:pointer}.a-button:hover{opacity:.78}.a-button:focus-visible{outline:3px solid var(--a-coral);outline-offset:3px}
+.a-page h1,.a-page h2,.a-page .a-name{font-family:"PT Serif",serif;font-weight:400;letter-spacing:-.06em;line-height:1;margin:0}
+.a-page h1{font-size:clamp(58px,9vw,150px);line-height:.88;letter-spacing:-.075em;margin:24px 0 0;padding-right:.1em}.a-page h1 em{padding-right:.12em}
+.a-page h2{font-size:clamp(46px,6.4vw,108px);margin-top:18px;text-wrap:balance}
+.a-cover{padding:clamp(26px,4vw,60px) var(--a-pad) 64px}
+.a-head{display:grid;grid-template-columns:1fr 1fr;gap:20px 36px;align-items:end;margin-bottom:44px}.a-head>p{margin:0;color:var(--a-soft);font-size:clamp(16px,1.35vw,21px);line-height:1.45;letter-spacing:-.02em;max-width:50ch}
+.a-duo{display:grid;grid-template-columns:1.45fr 1fr}
+.a-picture{position:relative;min-height:400px;color:#fff9ed;background:linear-gradient(160deg,#141a32,#345887 63%,#e6b7ae);display:grid;grid-template-columns:repeat(3,1fr);align-content:center;gap:42px 12px;padding:44px 24px 72px;isolation:isolate}
+.a-picture:after{content:"";position:absolute;inset:0;background:var(--a-grain);opacity:.57;pointer-events:none}
+.a-picture figure{margin:0;display:grid;justify-items:center;gap:14px;font:12px "Geist Mono",monospace}.a-picture figure svg{width:clamp(48px,5.6vw,86px);height:auto;stroke-width:.55}
+.a-picture>small{position:absolute;left:24px;bottom:22px}
+.a-side{background:var(--a-panel);padding:clamp(22px,3vw,52px);display:flex;flex-direction:column;align-items:start;gap:18px;min-width:0}.a-side p{margin:0;color:var(--a-soft);font-size:15px;max-width:52ch}
+.a-rules{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,3vw,48px);margin:40px 0 0}.a-rules>div{border-top:1px solid var(--a-line);padding-top:16px}.a-rules dd{margin:8px 0 0;font:400 34px/1 "PT Serif",serif;letter-spacing:-.04em}
+.a-rail{position:sticky;top:0;z-index:40;display:flex;height:var(--a-rail);background:var(--a-paper);border-block:1px solid var(--a-line);padding:0 calc(var(--a-pad) - 12px);overflow-x:auto;scrollbar-width:none}
+.a-rail a{flex:1;min-width:max-content;display:flex;gap:10px;align-items:center;justify-content:center;padding:0 16px;font-size:15px;letter-spacing:-.02em;position:relative}.a-rail a span{font:11px "Geist Mono",monospace;color:var(--a-num)}.a-rail a+a:before{content:"";position:absolute;left:0;height:24px;width:1px;background:var(--a-line)}.a-rail a[aria-current]{box-shadow:inset 0 3px var(--a-coral)}
+.a-chapter{scroll-margin-top:var(--a-rail);padding:68px var(--a-pad) 80px;border-bottom:1px solid var(--a-line)}
+.a-index{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 34px;padding:0;list-style:none}.a-index a{display:block;border:1px solid var(--a-line);border-radius:26px;font-size:13px;line-height:1.4;padding:6px 14px}.a-index a:hover{background:var(--a-panel)}
+.a-specimen{scroll-margin-top:calc(var(--a-rail) + 16px);margin-bottom:34px}.a-specimen .a-duo{grid-template-columns:minmax(0,2.1fr) minmax(0,1fr)}
+.a-stage{position:relative;min-width:0;min-height:230px;border:1px solid var(--a-line);border-right:0;padding:clamp(16px,2.6vw,38px) clamp(14px,2.6vw,38px) 58px;display:grid;align-content:center}
+.a-stage.is-tall{padding:0 0 44px}.a-stage>small{position:absolute;left:20px;bottom:16px;font-size:11px;color:var(--a-soft)}.a-stage>div{min-width:0}
+.a-page .a-name{font-size:clamp(25px,2.2vw,36px);letter-spacing:-.04em;line-height:1.08;overflow-wrap:anywhere}
+.a-kind:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--a-soft)}.a-kind.is-extended:before{background:#416ca3}.a-kind.is-proposed:before{background:var(--a-coral)}
+.a-tag{color:var(--a-num);display:flex;align-items:center;gap:8px;font:12px "Geist Mono",monospace}
+.a-facts{border:1px solid var(--a-line);border-top:0}.a-facts>summary{list-style:none;cursor:pointer;padding:13px 20px;font-size:14px}.a-facts>summary:after{content:"+";float:right;font:16px "Geist Mono",monospace}.a-facts[open]>summary:after{content:"−"}
+.is-narrow .a-duo{grid-template-columns:390px minmax(0,1fr)}
+.a-sheet{border:1px solid var(--a-line);padding:clamp(16px,2.6vw,38px)}
+.a-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:9px 16px;background:var(--a-paper);color:var(--a-ink);border-bottom:1px solid var(--a-line);font:14px/1.4 Geist,Arial,sans-serif}.a-bar .a-mono{font-size:11px}.a-bar .a-star{width:16px;height:16px}.a-bar .a-pills span{font-size:12px;padding:4px 11px}.a-bar p{margin:0;flex:1;min-width:0;color:var(--a-soft)}
+@media(max-width:1023px){.a-duo,.a-specimen .a-duo,.is-narrow .a-duo{grid-template-columns:minmax(0,1fr)}.a-stage{border-right:1px solid var(--a-line)}.a-rules{grid-template-columns:1fr 1fr}}
+@media(max-width:739px){:root{--a-rail:54px}.a-head{grid-template-columns:minmax(0,1fr);margin-bottom:28px}.a-tools{margin-left:0}.a-chapter{padding-block:46px 52px}.a-picture{min-height:310px;gap:30px 8px}.a-top nav{gap:18px}.a-specimen{margin-bottom:26px}}
+.a-sheet h3.a-name{margin:72px 0 16px}.a-sheet h3.a-name:first-child{margin-top:0}

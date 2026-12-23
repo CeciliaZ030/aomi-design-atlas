@@ -4,10 +4,10 @@ import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (file) => readFileSync(join(ROOT, file), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
-const themeCss = read("vendor/aomi/packages/widget/src/themes/default.css");
 const block = (css, head) => css.slice(css.indexOf(head)).split("}")[0];
 const vars = (text) => Object.fromEntries([...text.matchAll(/--aomi-([\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].replace(/\s+/g, " ").replace(/\( /g, "(").replace(/ \)/g, ")").trim()]));
-const roles = vars(themeCss.slice(themeCss.search(/\.light,\s*\.dark \{/)).split("}")[0]);
+const rolesOf = (path) => { const css = read(path); return vars(css.slice(css.search(/\.light,\s*\.dark \{/)).split("}")[0]); };
+const THEME = "packages/widget/src/themes/default.css";
 const split = (text) => { const out = [""]; let depth = 0; for (const c of text) { if (c === "(") depth++; if (c === ")") depth--; if (c === "," && !depth) out.push(""); else out[out.length - 1] += c; } return out.map((s) => s.trim()); };
 /** Resolves a value to [r, g, b, a] with 0-255 channels. */
 export function resolve(value, scope) {
@@ -29,7 +29,7 @@ const lum = (c) => c.slice(0, 3).map((v) => { v /= 255; return v <= 0.04045 ? v 
 export const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 export const hex = (c) => "#" + c.slice(0, 3).map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
 export function scopes(file) {
-  const css = read(file), light = { ...vars(block(css, ":root,")), ...roles };
+  const css = read(file), roles = rolesOf(`${file.startsWith("vendor") ? "vendor/aomi" : "overlay"}/${THEME}`), light = { ...vars(block(css, ":root,")), ...roles };
   return { light, dark: { ...light, ...vars(block(css, ".dark {")), ...roles } };
 }
 // [ink, ground, what it is, minimum, what the ground sits on]

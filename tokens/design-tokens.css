@@ -18,23 +18,23 @@
 
 :root,
 .light {
-  /* Neutrals, ivory paper and graphite ink: g0 recessed, g1 every fill,
+  /* Neutrals, warm cream paper and cosmic black ink: g0 recessed, g1 every fill,
      g1-soft hover, g2 hover and structure, line hairline, g3 muted text,
-     g4 the primary fill (cobalt in light, pearl in dark). */
-  --aomi-paper: #fbf8f3; /* page */
-  --aomi-panel: #fffdfa; /* menus, modals, panels */
-  --aomi-ink: #241e20; /* body text */
-  --aomi-g0: #f6f0e9;
-  --aomi-g1: #efe7df;
-  --aomi-g1-soft: #f5eee7; /* the light hover on rows and icon buttons */
-  --aomi-g2: #e5dad1;
-  --aomi-line: #ddd3ca;
-  --aomi-g3: #665a5c;
-  --aomi-g4: #233d69;
-  --aomi-g4-hover: #303f60;
+     g4 the primary fill (ink in light, pearl in dark). */
+  --aomi-paper: #faf6ee; /* page */
+  --aomi-panel: #fffdf9; /* menus, modals, panels */
+  --aomi-ink: #1c171d; /* body text */
+  --aomi-g0: #f6f0e5;
+  --aomi-g1: #f1eade;
+  --aomi-g1-soft: #f6f0e5; /* the light hover on rows and icon buttons */
+  --aomi-g2: #e7dccb;
+  --aomi-line: #ddd3c4;
+  --aomi-g3: #5e5557;
+  --aomi-g4: #1c171d;
+  --aomi-g4-hover: #3a3238;
   /* The selected segment on its g1 track: panel in light; in dark one clear
      step above the g2 hover, so selected never looks like hovered. */
-  --aomi-segment-fill: #fffdfa;
+  --aomi-segment-fill: #fffdf9;
   /* The tooltip fill: production's own grey under white ink; in dark one step
      above the g2 structure tone, so it lifts off panels without glaring. */
   --aomi-tip: #333333;
@@ -43,7 +43,7 @@
 
   /* Blues: b2 selection, b3 bands, sky for progress, strong blue
      for links, verification, selected text and keyboard focus. */
-  --aomi-b2: #e4ebf3;
+  --aomi-b2: #e6e9ea;
   --aomi-b3: #416ca3;
   --aomi-brand-blue: #233d69;
   --aomi-sky: #416ca3;
@@ -70,9 +70,9 @@
   --aomi-radius-pill: 9999px;
 
   /* Elevation: lift (resting controls), popover (menus), modal (sheets). */
-  --aomi-shadow-lift: 0 1px 2px rgb(36 30 32 / 0.05), 0 4px 14px rgb(36 30 32 / 0.05);
-  --aomi-shadow-popover: 0 6px 20px rgb(36 30 32 / 0.12);
-  --aomi-shadow-modal: 0 24px 70px rgb(36 30 32 / 0.18);
+  --aomi-shadow-lift: 0 1px 2px rgb(28 23 29 / 0.05), 0 4px 14px rgb(28 23 29 / 0.05);
+  --aomi-shadow-popover: 0 6px 20px rgb(28 23 29 / 0.12);
+  --aomi-shadow-modal: 0 24px 70px rgb(28 23 29 / 0.18);
 
   /* Layers, one scale: windows (Settings, Library, full pages), then dialogs
      and sheets opened over them, then menus and tooltips, then toasts.
@@ -84,7 +84,7 @@
   --aomi-z-popover: 90;
   --aomi-z-toast: 100;
   /* The dim (and slight blur) behind every modal, sheet and drawer. */
-  --aomi-backdrop: rgb(36 30 32 / 0.36);
+  --aomi-backdrop: rgb(28 23 29 / 0.36);
   --aomi-backdrop-blur: 3px;
 
   /* Focus: one ring. */

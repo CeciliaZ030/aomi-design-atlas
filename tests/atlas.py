@@ -14,13 +14,13 @@ def everything_works():
             with page.expect_download() as got: page.click(f"dialog [data-file={kind}]")
             assert got.value.suggested_filename == name and got.value.path().stat().st_size > 400, name
             if kind == "json": assert json.loads(got.value.path().read_text())["palette"]["original"]["orbital-blue"] == "#416CA3"
-            if kind == "product": assert "--aomi-paper: #fbf8f3" in got.value.path().read_text()
+            if kind == "product": assert "--aomi-paper: #faf6ee" in got.value.path().read_text()
         page.keyboard.press("Escape")
-        page.click("#palette button:last-child"); assert "303F60" in page.inner_text("#swatches")
-        page.click("#theme button:last-child"); assert "to 1" in page.inner_text("#contrast")
+        page.click("#palette button:last-child"); assert "303f60" in page.inner_html("#swatches").lower()
+        page.click("#theme button:last-child"); assert ":1" in page.inner_text("#contrast")
         for key in ("lens", "family", "matter", "forms", "moves", "tone", "direction"):
             for el in page.locator(f"#{key} button").all(): el.click()
-        page.click("#play"); page.locator("#size").fill("40"); page.click("#reset")
+        page.locator("#size").fill("40"); page.click("#reset")
         page.fill("form input", "250"); page.click("form button"); assert "249.00" in page.inner_text(".window")
         for el in ("#detail", "#expire", "#next", "#next", "#back", "#next", "#next", "#next", "#next", "#next"): page.click(el)
         assert page.locator("form").count()

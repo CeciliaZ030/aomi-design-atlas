@@ -12903,7 +12903,19 @@
    ],
    "sha256": "139e92916cc3b9f5",
    "status": "shown",
-   "changed": false,
+   "changed": true,
+   "v2Roles": [
+    "bg-aomi-fill-hover",
+    "bg-aomi-segment",
+    "bg-aomi-surface-2",
+    "rounded-pill",
+    "text-aomi-fg",
+    "text-aomi-muted",
+    "text-aomi-on-segment"
+   ],
+   "v2Type": [
+    "type-control"
+   ],
    "components": [
     {
      "name": "Segmented",

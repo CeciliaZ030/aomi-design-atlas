@@ -3,17 +3,18 @@ import json
 from common import ROOT, axe, expect, fits, opened, run, shot
 
 def warm(page):
-    """Scroll once so every lazy specimen mounts."""
-    height, y = page.evaluate("document.documentElement.scrollHeight"), 0
-    while y < height: page.evaluate(f"scrollTo(0,{y})"); page.wait_for_timeout(90); y += 700
-    page.wait_for_timeout(1800); page.evaluate("scrollTo(0,0)")
+    """Bring every lazy specimen near the screen and wait until it has mounted."""
+    for stage in page.locator(".a-stage.is-tall").all():
+        stage.scroll_into_view_if_needed(); expect(stage.locator("> div > div > *").first).to_be_attached(timeout=15000)
+    expect(page.locator("#question").get_by_text("How much USDC should I supply?")).to_be_visible(timeout=20000)
+    page.wait_for_timeout(1200); page.evaluate("scrollTo(0,0)")
 
 def every_specimen():
     for query in ("?theme=light", "?theme=dark&set=production"):
         with opened("registry.html", query) as page:
             warm(page)
             assert not page.get_by_text("This demo stopped").count(), query
-            blank = page.evaluate("[...document.querySelectorAll('article')].filter(a => a.querySelector('.rounded-card').innerText.trim().length < 26 && !a.querySelector('.rounded-card svg, .rounded-card input, .rounded-card button')).map(a => a.id)")
+            blank = page.evaluate("[...document.querySelectorAll('article')].filter(a => a.querySelector('.a-stage').innerText.trim().length < 26 && !a.querySelector('.a-stage svg, .a-stage input, .a-stage button')).map(a => a.id)")
             assert not blank, blank
 
 def entries_match_source():

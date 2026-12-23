@@ -15,7 +15,7 @@ const themeCss = readFileSync(join(VENDOR, "widget/src/themes/default.css"), "ut
 const sources = {
   production: [sets(readFileSync(join(VENDOR, "widget/design-tokens.css"), "utf8")), roles(themeCss)],
   draft: [sets(git("design-tokens.css")), roles(git("src/themes/default.css"))],
-  v2: [sets(readFileSync(join(ROOT, "tokens/design-tokens.css"), "utf8")), roles(themeCss)],
+  v2: [sets(readFileSync(join(ROOT, "tokens/design-tokens.css"), "utf8")), roles(readFileSync(join(ROOT, "overlay/packages/widget/src/themes/default.css"), "utf8"))],
 };
 const colour = (value) => /^(#|color-mix|var\()/.test(value);
 const show = (name, [primitives, map], theme) => {

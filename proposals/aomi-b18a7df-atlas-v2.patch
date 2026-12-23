@@ -1,5 +1,5 @@
 diff --git a/packages/widget/design-tokens.css b/packages/widget/design-tokens.css
-index d533879..4976b94 100644
+index d533879..20d4907 100644
 --- a/packages/widget/design-tokens.css
 +++ b/packages/widget/design-tokens.css
 @@ -1,4 +1,10 @@
@@ -19,7 +19,7 @@ index d533879..4976b94 100644
  :root,
  .light {
 -  /* Neutrals, pure grey with no blue tint: g0 recessed, g1 every fill,
-+  /* Neutrals, ivory paper and graphite ink: g0 recessed, g1 every fill,
++  /* Neutrals, warm cream paper and cosmic black ink: g0 recessed, g1 every fill,
       g1-soft hover, g2 hover and structure, line hairline, g3 muted text,
 -     g4 the near-black primary fill. */
 -  --aomi-paper: #ffffff; /* page */
@@ -34,24 +34,24 @@ index d533879..4976b94 100644
 -  --aomi-g4: #191919;
 -  --aomi-g4-hover: #333333;
 -  /* The selected segment on its g1 track: white in light; in dark one clear
-+     g4 the primary fill (cobalt in light, pearl in dark). */
-+  --aomi-paper: #fbf8f3; /* page */
-+  --aomi-panel: #fffdfa; /* menus, modals, panels */
-+  --aomi-ink: #241e20; /* body text */
-+  --aomi-g0: #f6f0e9;
-+  --aomi-g1: #efe7df;
-+  --aomi-g1-soft: #f5eee7; /* the light hover on rows and icon buttons */
-+  --aomi-g2: #e5dad1;
-+  --aomi-line: #ddd3ca;
-+  --aomi-g3: #665a5c;
-+  --aomi-g4: #233d69;
-+  --aomi-g4-hover: #303f60;
++     g4 the primary fill (ink in light, pearl in dark). */
++  --aomi-paper: #faf6ee; /* page */
++  --aomi-panel: #fffdf9; /* menus, modals, panels */
++  --aomi-ink: #1c171d; /* body text */
++  --aomi-g0: #f6f0e5;
++  --aomi-g1: #f1eade;
++  --aomi-g1-soft: #f6f0e5; /* the light hover on rows and icon buttons */
++  --aomi-g2: #e7dccb;
++  --aomi-line: #ddd3c4;
++  --aomi-g3: #5e5557;
++  --aomi-g4: #1c171d;
++  --aomi-g4-hover: #3a3238;
 +  /* The selected segment on its g1 track: panel in light; in dark one clear
       step above the g2 hover, so selected never looks like hovered. */
 -  --aomi-segment-fill: #ffffff;
 -  /* The tooltip fill: a dark grey under white ink in light; in dark one step
 -     above the g2 structure grey, so it lifts off panels without glaring. */
-+  --aomi-segment-fill: #fffdfa;
++  --aomi-segment-fill: #fffdf9;
 +  /* The tooltip fill: production's own grey under white ink; in dark one step
 +     above the g2 structure tone, so it lifts off panels without glaring. */
    --aomi-tip: #333333;
@@ -65,7 +65,7 @@ index d533879..4976b94 100644
 -  --aomi-brand-blue: #416cac;
 -  --aomi-sky: #5288c2;
 -  --aomi-sky-strong: #416cac;
-+  --aomi-b2: #e4ebf3;
++  --aomi-b2: #e6e9ea;
 +  --aomi-b3: #416ca3;
 +  --aomi-brand-blue: #233d69;
 +  --aomi-sky: #416ca3;
@@ -98,9 +98,9 @@ index d533879..4976b94 100644
 -  --aomi-shadow-lift: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 14px rgb(0 0 0 / 0.04);
 -  --aomi-shadow-popover: 0 4px 14px rgb(0 0 0 / 0.08);
 -  --aomi-shadow-modal: 0 24px 70px rgb(0 0 0 / 0.08);
-+  --aomi-shadow-lift: 0 1px 2px rgb(36 30 32 / 0.05), 0 4px 14px rgb(36 30 32 / 0.05);
-+  --aomi-shadow-popover: 0 6px 20px rgb(36 30 32 / 0.12);
-+  --aomi-shadow-modal: 0 24px 70px rgb(36 30 32 / 0.18);
++  --aomi-shadow-lift: 0 1px 2px rgb(28 23 29 / 0.05), 0 4px 14px rgb(28 23 29 / 0.05);
++  --aomi-shadow-popover: 0 6px 20px rgb(28 23 29 / 0.12);
++  --aomi-shadow-modal: 0 24px 70px rgb(28 23 29 / 0.18);
  
    /* Layers, one scale: windows (Settings, Library, full pages), then dialogs
       and sheets opened over them, then menus and tooltips, then toasts.
@@ -109,7 +109,7 @@ index d533879..4976b94 100644
    --aomi-z-toast: 100;
    /* The dim (and slight blur) behind every modal, sheet and drawer. */
 -  --aomi-backdrop: rgb(0 0 0 / 0.3);
-+  --aomi-backdrop: rgb(36 30 32 / 0.36);
++  --aomi-backdrop: rgb(28 23 29 / 0.36);
    --aomi-backdrop-blur: 3px;
  
    /* Focus: one ring. */
@@ -660,7 +660,7 @@ index b01b994..309de48 100644
            )}
            title={groupedExact(exact)}
 diff --git a/packages/widget/src/themes/default.css b/packages/widget/src/themes/default.css
-index ccbe6cc..9932c2b 100644
+index ccbe6cc..e8252de 100644
 --- a/packages/widget/src/themes/default.css
 +++ b/packages/widget/src/themes/default.css
 @@ -319,26 +319,37 @@
@@ -707,6 +707,17 @@ index ccbe6cc..9932c2b 100644
  }
  
  @utility type-section-page {
+@@ -567,8 +578,8 @@
+   /* controls */
+   --aomi-tag: var(--aomi-g1); /* borderless tags */
+   --aomi-tag-ink: var(--aomi-g3);
+-  --aomi-segment: var(--aomi-segment-fill); /* the selected segment on its track */
+-  --aomi-on-segment: var(--aomi-fg);
++  --aomi-segment: var(--aomi-g4); /* the selected segment: an ink pill */
++  --aomi-on-segment: var(--aomi-paper);
+   --aomi-on-band: var(--aomi-white); /* white on a blue band */
+   --aomi-on-band-ink: var(--aomi-black);
+   --aomi-tooltip: var(--aomi-tip); /* neutral grey, never blue */
 @@ -828,6 +839,66 @@
    transform-origin: center;
  }
@@ -774,6 +785,17 @@ index ccbe6cc..9932c2b 100644
  .aui-working-cog {
    animation: aui-working-turn 3s linear infinite;
    transform-origin: center;
+@@ -874,8 +945,8 @@
+   .aui-working-shimmer {
+     animation: none;
+     background-image: none;
+-    color: var(--muted-foreground);
+-    -webkit-text-fill-color: var(--muted-foreground);
++    color: var(--aomi-muted, var(--muted-foreground));
++    -webkit-text-fill-color: var(--aomi-muted, var(--muted-foreground));
+   }
+ 
+   .aui-thinking-bulb,
 diff --git a/packages/widget/src/thread/reply-chart/bars.tsx b/packages/widget/src/thread/reply-chart/bars.tsx
 index ef10ad0..4db119a 100644
 --- a/packages/widget/src/thread/reply-chart/bars.tsx
@@ -1210,6 +1232,28 @@ index 0000000..f3f404d
 +    </p>
 +  );
 +}
+diff --git a/packages/widget/src/ui/aomi/segmented.tsx b/packages/widget/src/ui/aomi/segmented.tsx
+index 14f7338..ccc0492 100644
+--- a/packages/widget/src/ui/aomi/segmented.tsx
++++ b/packages/widget/src/ui/aomi/segmented.tsx
+@@ -85,7 +85,7 @@ export function Segmented<T extends string>({
+       aria-label={label}
+       aria-disabled={disabled || undefined}
+       className={cn(
+-        "rounded-control bg-aomi-surface-2 gap-0.5 p-[3px]",
++        "rounded-pill bg-aomi-surface-2 gap-0.5 p-[3px]",
+         fullWidth ? "flex w-full" : "inline-flex",
+         className,
+       )}
+@@ -107,7 +107,7 @@ export function Segmented<T extends string>({
+             onClick={() => select(index)}
+             onKeyDown={(event) => onKeyDown(event, index)}
+             className={cn(
+-              "flex items-center justify-center whitespace-nowrap rounded-segment type-control px-[11px] font-medium leading-none transition-colors disabled:cursor-not-allowed disabled:opacity-40",
++              "flex items-center justify-center whitespace-nowrap rounded-pill type-control px-[11px] font-medium leading-none transition-colors disabled:cursor-not-allowed disabled:opacity-40",
+               size === "sm" ? "h-[22px]" : "h-[26px]",
+               fullWidth && "flex-1",
+               checked
 diff --git a/packages/widget/src/ui/aomi/status-pill.tsx b/packages/widget/src/ui/aomi/status-pill.tsx
 index fce9eca..e832133 100644
 --- a/packages/widget/src/ui/aomi/status-pill.tsx

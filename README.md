@@ -20,7 +20,7 @@ The registry tags each component:
 
 Draft pull request #1092 on `aomi-labs/aomi` is open and unmerged. It appears only as a comparison column in the token table.
 
-[docs/MAPPING.md](docs/MAPPING.md) explains the design decisions, [docs/COMPONENTS.md](docs/COMPONENTS.md) lists every component, and [docs/TOKENS.md](docs/TOKENS.md) lists every token. Screenshots and before and after comparisons are in [docs/shots](docs/shots).
+[docs/MAPPING.md](docs/MAPPING.md) explains the design decisions, [docs/COMPONENTS.md](docs/COMPONENTS.md) lists every component, and [docs/TOKENS.md](docs/TOKENS.md) lists every token. Screenshots are in [docs/shots](docs/shots).
 
 ## Use the pages
 
@@ -58,7 +58,6 @@ node scripts/sync.mjs         # copies the production files the pages use
 node scripts/contrast.mjs     # measures every color pair
 node scripts/tokens.mjs       # token inventory
 node scripts/inventory.mjs    # component inventory
-node scripts/glyphs.mjs       # the six motifs, for the Atlas
 node scripts/build.mjs
 python3 scripts/stills.py     # pictures of the two pages, for the Atlas
 python3 build.py
@@ -68,7 +67,7 @@ node scripts/patch.mjs
 
 `stills.py` and the tests need Python Playwright and Chrome or Chromium. Set `CHROME` if it is not on your path.
 
-`python3 scripts/dist.py` writes `dist/`, the copy to publish as a private artifact.
+`python3 scripts/dist.py` writes `dist/`, a smaller copy for private hosting. Pictures and the production build load only when a page needs them. `python3 scripts/serve.py --bind <private address> --port 8787` serves that folder compressed.
 
 ## Test
 
@@ -86,4 +85,4 @@ Add check names to run only those. Each check opens the built file, and fails on
 
 ## Assets
 
-The Aomi mark, the photographs and the PT Serif, Geist and Geist Mono fonts come from Aomi's own landing and design assets. Source Serif 4 is the production wordmark face. Each font's license is included. The Observatory, Pool and Cathedral pictures are stills from After Sleep PHASE.
+The Aomi mark and the PT Serif, Geist and Geist Mono fonts come from Aomi's own landing and design assets. Source Serif 4 is the production wordmark face. Each font's license is included. The Observatory, Pool and Cathedral pictures are stills from After Sleep PHASE.
