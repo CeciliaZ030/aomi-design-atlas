@@ -39,7 +39,7 @@ const connections = [
   { key: "portal", kind: "portal", name: "Aomi", detail: null, telegram: null, agent: null, ask_only: true, wallets: [], last_used_at: at, connected_at: at - 9e6, removable: false },
   { key: "oauth:synthetic", kind: "ai", name: "Desktop assistant", detail: "Aomi MCP", telegram: null, agent: null, ask_only: false, wallets: [], last_used_at: at - 7200, connected_at: at - 6e5, removable: true },
 ];
-/** Sample packages. None has an icon of its own, so each shows the mark drawn from its id. */
+/** Sample packages. A real protocol keeps its own icon. The made-up ones have none, so they show the mark drawn from their id. */
 const pack = (package_id: number, name: string, description: string, extra: Partial<AomiPackage> = {}) => packageRow({ package_id, id: `aomi/${name.toLowerCase()}`, display_name: name, description, chains: ["ethereum", "base"], prepares: ["evm"], tags: [], skills: [{ id: name.toLowerCase(), description }], ...extra });
 export const PACKAGES: AomiPackage[] = [
   pack(1, "Aave", "Lend, borrow and repay on Aave.", { agent_listed: true, reason: "agent_listed" }),
@@ -49,7 +49,7 @@ export const PACKAGES: AomiPackage[] = [
   pack(5, "Calendar", "Vote dates, unlocks and other deadlines.", { prepares: [], chains: [], enabled: false, reason: "off_by_default" }),
   pack(6, "Vault notes", "Explains a vault’s risk before you deposit.", { id: "sample/vault-notes", verified: false, enabled: false, reason: "off_by_default", prepares: [] }),
   pack(7, "Odds", "Prices and positions in prediction markets.", { id: "sample/odds", chains: ["polygon"], prepares: [], slots: [{ name: "ODDS_KEY", owner: "person", description: "Your own key", required: true, status: "missing" }] }),
-];
+].map((row) => (mark(row.id) ? { ...row, icon_url: `/api/packages/${encodeURIComponent(row.id)}/icon` } : row));
 /** Production's own test holdings, answered for the synthetic wallet. */
 const HOLDINGS = { wallets: [{ ...holdings.wallets[0]!, wallet: WALLET, updated_at: at }] };
 export const MODELS = ["claude-opus-4-6", "claude-sonnet-4-6", "gpt-5.4"];

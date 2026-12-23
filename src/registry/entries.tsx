@@ -507,7 +507,7 @@ const signals: Entry[] = [
 ];
 
 export const GROUPS: Group[] = [
-  { id: "icons", title: "Icons and marks", intro: "Icons name a place or an action, and mean the same thing everywhere. Marks name someone’s agent or package, and no two in a list look alike.", entries: icons },
+  { id: "icons", title: "Icons and marks", intro: "Icons name a place or an action, and mean the same thing everywhere. Marks name someone’s agent or package, and make a list easy to scan.", entries: icons },
   { id: "ask", title: "Ask you", intro: "Aomi stops and asks when it can’t continue without a choice. The question takes the place of the message box, and the answer stays in the chat. One component covers every shape below: it picks the control from the field.", entries: ask },
   { id: "sign", title: "Review and sign", intro: "The runtime draws these from the transaction itself. The model can’t write, skip or restyle them, so what you read is what you sign.", entries: signing },
   { id: "answers", title: "Answers", intro: "What Aomi can put inside a reply. It names the data and these components draw it, so a figure in a chart is always the figure the tool returned.", entries: answers },

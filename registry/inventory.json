@@ -19756,7 +19756,7 @@
    "components": [
     {
      "name": "IdentityMark",
-     "doc": "The mark of something a builder named: round lace for an agent, a square of weave for a package. It is drawn from the id, so it never changes and a list of them is not a column of one glyph. It says which one, never how it is doing: state stays in the status pill. It is one color, the text's own.",
+     "doc": "The mark of something a builder named that has no icon of its own: one or two round shapes for an agent, a square of two or four parts for a package. It is drawn from the id, so it never changes and a list is not a column of one glyph. It says which one, never how it is doing: state stays in the status pill. It is one color, the text's own, and the same drawing at every size.",
      "props": [
       {
        "name": "id",
@@ -19793,7 +19793,7 @@
    ],
    "type": [],
    "states": [],
-   "sha256": "d276ad2da0b0e7d3"
+   "sha256": "88ea9d1584c18595"
   },
   {
    "path": "ui/aomi/detail-level.ts",
