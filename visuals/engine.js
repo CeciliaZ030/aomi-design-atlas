@@ -1,5 +1,5 @@
 // One graphics context draws every picture. Each canvas on the page gets a copy, then lines and pearls on top.
-const STORE='aomi-visuals-2',copyOf=x=>JSON.parse(JSON.stringify(x)),byId=Object.fromEntries(ELEMENTS.map(e=>[e.id,e]))
+const STORE='aomi-visuals-3',copyOf=x=>JSON.parse(JSON.stringify(x)),byId=Object.fromEntries(ELEMENTS.map(e=>[e.id,e]))
 const fresh=e=>({...SHARED,p:e.s[0],mode:e.s[1],k:[...e.s[2]],own:{day:null,night:null},...(e.s[3]||{})})
 let state=Object.fromEntries(ELEMENTS.map(e=>[e.id,fresh(e)]))
 const colorsOf=(s,mode=s.mode)=>s.own[mode]||PALETTES[s.p][mode]
@@ -19,7 +19,7 @@ function drop(el){views.delete(el);seen.delete(el);watch.unobserve(el);sizes.uno
 function render(el,v){
  const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;const s=state[v.id],most=v.slot.small?1.5:2,r=min(most,devicePixelRatio||1,1900/w)*(paused?1:sharp),W=Math.round(w*r),H=Math.round(h*r),c=v.c,t=clock[v.id]
  if(el.width!==W||el.height!==H){el.width=W;el.height=H}v.dirty=false
- const mode=s.mode,a=colorsOf(s),b=s.own[mode]?colorsOf(s,mode==='day'?'night':'day'):PALETTES[s.p][mode==='day'?'night':'day'],night=mode==='night',size=s.size*(v.slot.size||1),x=s.x+(v.slot.x||0)*(w/min(h,w*.92)),y=s.y+(v.slot.y||0),lit=s.light*TAU,name=SHADERS[v.id]?v.id:'ground'
+ const mode=s.mode,a=colorsOf(s),b=s.own[mode]?colorsOf(s,mode==='day'?'night':'day'):PALETTES[s.p][mode==='day'?'night':'day'],night=mode==='night',tall=v.slot.words&&w<h*.85,size=s.size*(tall?v.slot.tall||.9:v.slot.size||1),x=s.x+(v.slot.x||0)*(tall?.12:1)*(w/min(h,w*.92)),y=s.y+(tall?-.19*h/(w*.92):v.slot.y||0),lit=s.light*TAU,name=SHADERS[v.id]?v.id:'ground'
  if(gl){
   if(glc.width<W||glc.height<H){glc.width=max(glc.width,W);glc.height=max(glc.height,H)}
   const{p,u}=program(name);gl.viewport(0,0,W,H);gl.useProgram(p);gl.uniform2f(u.R,W,H);gl.uniform2f(u.at,x,y);gl.uniform1f(u.t,t);gl.uniform1f(u.lit,lit);gl.uniform1f(u.grain,s.grain);gl.uniform1f(u.glow,s.glow);gl.uniform1f(u.size,size);gl.uniform1f(u.night,+night);gl.uniform1f(u.show,1/r);gl.uniform3fv(u.k,s.k)
@@ -33,7 +33,7 @@ const probe=document.createElement('canvas');probe.width=probe.height=12;const p
 function readable(el,v,W,H){
  const now=performance.now();if(now-(v.read||0)<700)return;v.read=now;const box=el.getBoundingClientRect(),q=el.parentNode.querySelector('[data-words]');if(!q||!box.width)return;const b=q.getBoundingClientRect(),k=W/box.width
  pc.drawImage(el,max(0,(b.left-box.left)*k),max(0,(b.top-box.top)*k),max(1,b.width*k),max(1,b.height*k),0,0,12,12);const d=pc.getImageData(0,0,12,12).data;let s=[0,0,0];for(let i=0;i<d.length;i+=4)for(let j=0;j<3;j++)s[j]+=d[i+j]/144
- const l=s.map(x=>(x/255)**2.2),Y=.2126*l[0]+.7152*l[1]+.0722*l[2],on=Y>.34?'light':'dark';el.parentNode.dataset.on=on;el.parentNode.style.setProperty('--behind',on==='light'?s.map(x=>Math.round(mix(x,255,.45))).join(' '):s.map(x=>Math.round(x*.45)).join(' '));el.parentNode.style.setProperty('--veil',on==='light'?clamp(1.05-Y).toFixed(2):min(.85,.3+Y*1.7).toFixed(2))}
+ const l=s.map(x=>(x/255)**2.2),Y=.2126*l[0]+.7152*l[1]+.0722*l[2],on=Y>.34?'light':'dark';el.parentNode.dataset.on=on;el.parentNode.style.setProperty('--behind',on==='light'?s.map(x=>Math.round(mix(x,255,.45))).join(' '):s.map(x=>Math.round(x*.55)).join(' '));el.parentNode.style.setProperty('--veil',on==='light'?clamp(1.05-Y).toFixed(2):min(.85,clamp((Y-.09)*3.2)).toFixed(2))}
 // If frames arrive late, draw fewer pixels. The grain keeps its size.
 let sharp=1,late=0,count=0,before=0
 function pace(now){const gap=now-before;before=now;if(paused||gap>400)return;late+=(gap-late)*.08;if(++count>40&&late>30&&sharp>.5){sharp=max(.5,sharp*.82);count=0;late=0}}

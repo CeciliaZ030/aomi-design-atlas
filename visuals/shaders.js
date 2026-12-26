@@ -33,26 +33,26 @@ vec3 stars(vec2 p,float amount){
  if(h<lim)continue;float m=(h-lim)/(1.-lim),e=hash(j+7.);vec2 o=(vec2(hash(j+3.),hash(j+5.))-.5)*.6;
  s+=(.25+1.9*pow(m,4.))*smoothstep(.02+.09*m,.0,length(f-o))*(.7+.3*sin(t*(.6+2.*e)+e*90.))*mix(LIGHT,e<.15?ACCENT:AIR,.35);}
  return s*amount;}
-vec3 cloud(vec3 c[6],vec3 base,vec2 p,float much){
- vec2 x=vec2(p.x,p.y*2.6)*1.5+vec2(t*.012,0.);float f=fbm(x+fbm(x*1.7+3.)*.7),th=mix(.74,.42,much),a=smoothstep(th,th+.16,f);
- float l=smoothstep(-.12,.2,f-fbm(x+toward()*.16+fbm(x*1.7+3.)*.7));return mix(base,mix(mix(c[1],c[3],.45),c[5],l),a*.9);}
 // The pearl from the Atlas cover, by the same recipe as art.js. Its colors drift. Changing the palette shifts them from there.
 float film=1.;
 vec3 pearl(vec2 e,float drift){
- film=.3;vec2 p=turn(e,lit-2.16);float x=p.x,y=-p.y,z=sqrt(max(0.,1.-dot(e,e))),d=.75*sin(drift); // It sways around the original and always comes back.
+ film=.4;vec2 p=turn(e,lit-2.16);float x=p.x,y=-p.y,z=sqrt(max(0.,1.-dot(e,e))),d=.75*sin(drift); // It sways around the original and always comes back.
  
  float l=clamp(.62+.79*(-.56*x-.73*y+.36*z),0.,1.),b=.6*x+.8*y+.07*sin(d+x*2.),edge=sq(1.-z);
  float shine=exp(-(sq(x+.36)+sq(y+.54))*12.),hot=exp(-(sq(x+.39)+sq(y+.54))*155.);
  float band=.5+.5*sin(z*12.+x*3.+y*4.+d),f=sin(6.*z+3.*y+2.*x-d*.7),caustic=exp(-sq(y-.65+x*.32+.05*sin(d*.8+x*2.))*28.)*(.4+.6*z);
- vec3 warm=(WARM-vec3(.902,.718,.682))*.6,acc=(ACCENT-vec3(.910,.471,.408))*.8,cool=(MID-mix(vec3(.255,.424,.639),vec3(.137,.239,.412),night))*.45;
+ vec3 warm=(WARM-mix(vec3(0.761,0.612,0.624),vec3(0.737,0.592,0.616),night))*.6,acc=(ACCENT-vec3(0.788,0.561,0.533))*.8,cool=(MID-mix(vec3(0.290,0.455,0.651),vec3(0.247,0.404,0.600),night))*.45;
  vec3 c=vec3(49.+194.*l,82.+149.*l,139.+71.*l)/255.+vec3(17,18,29)/255.*band+vec3(21,-6,-13)/255.*f+cool*(1.-l);
  c=mix(c,vec3(1.,.620,.502)+acc,caustic*.82);c=mix(c,vec3(.976,.808,.800)+warm,exp(-sq(b-.25)*19.)*.68);
  c=mix(c,vec3(.682,.859,.957)+cool,exp(-sq(y+.2-x*.34+.05*sin(d*.6))*29.)*.37);c=mix(c,vec3(1.,.945,.827),edge*.98);
  return c+shine*.19+hot*.67+exp(-(sq(x-.68)+sq(y-.54))*90.)*.157;}
-// Quiet ground for the line figures. Night is a glow at the center. Day is a slope of blue with blush in one corner.
+// Ground for the line figures. Evening blue, with dusty coral low at one side by day and along the foot by night.
+void lamp(inout vec3 c,vec3 col,vec2 uv,vec2 p,float r,float o){c=mix(c,col,o*(1.-smoothstep(0.,1.,length((uv-p)*vec2(1.,.8))/r)));}
 vec3 ground(vec2 uv,vec2 P){
- float a=dot(P,-toward())*.62+.42;vec3 day=mix(mix(DEEP,MID,.35),MID,smoothstep(-.2,.38,a));day=mix(day,mix(AIR,WARM,.55)+vec3(.03,-.02,.07),smoothstep(.36,.92,a)*.85);day=mix(day,mix(WARM,LIGHT,.15),smoothstep(.62,1.12,a));
- vec3 dark=mix(mix(MID,DEEP,.10),DEEP*.78,smoothstep(.0,.85,length(P*vec2(.8,1.)+toward()*-.06)));return mix(day,dark,night)+AIR*exp(-dot(P,P)*7.)*.10*glow;}
+ uv+=(toward()-vec2(-.556,.831))*.16;vec3 a=MID,b=MID;
+ lamp(a,DEEP,uv,vec2(-.05,.9),.75,1.);lamp(a,mix(WARM,MID,.12),uv,vec2(1.02,.34),.64,.85);lamp(a,ACCENT,uv,vec2(1.16,.16),.48,.8);
+ lamp(b,DEEP,uv,vec2(.5,1.25),.80,1.);lamp(b,mix(WARM,MID,.12),uv,vec2(.5,.0),.76,.85);lamp(b,ACCENT,uv,vec2(.5,-.18),.56,.85);lamp(b,mix(WARM,LIGHT,.35),uv,vec2(.5,-.24),.38,.6);
+ return mix(a,b,night)+AIR*exp(-dot(P,P)*7.)*.07*glow;}
 // Water that keeps a sky. y runs down from the horizon.
 vec3 water(vec3 c[6],vec2 p,float y,float chop,float sunx){
  float d=1./(y+.035),a=fbm(vec2(p.x*d*.9,d*2.1-t*.35)),b=noise(vec2(p.x*d*2.6+9.,d*6.-t*.8));
@@ -68,7 +68,7 @@ void main(){float s=min(R.y,R.x*.92);vec2 uv=gl_FragCoord.xy/R,P=(gl_FragCoord.x
  // Film: a soft shoulder, then grain that is strongest in the middle tones and shows the same at every size.
  c=mix(c,1.-exp(-c*1.75),smoothstep(.72,1.35,max(c.r,max(c.g,c.b)))*.6);
  float l=clamp(dot(c,vec3(.3,.6,.1)),0.,1.),g=hash(floor(gl_FragCoord.xy*max(show,.67))+floor(t*12.)*17.)-.5;
- c+=g*grain*film*.085*(.45+2.2*l*(1.-l));result=vec4(c,1.);}`
+ c+=g*grain*film*.135*(.45+2.2*l*(1.-l));result=vec4(c,1.);}`
 const SHADERS={
 planet:`vec3 img(vec2 uv,vec2 P,vec2 q){
  float a=clamp((uv.x-.1)*1.1+(uv.y-.5)*.45,0.,1.);vec3 c=mix(LIGHT,mix(LIGHT,WARM,.75),smoothstep(0.,.42,a));c=mix(c,mix(AIR,WARM,.35),smoothstep(.25,.62,a));c=mix(c,MID,smoothstep(.45,.85,a));c=mix(c,DEEP,smoothstep(.72,1.15,a));
@@ -79,13 +79,13 @@ planet:`vec3 img(vec2 uv,vec2 P,vec2 q){
  return mix(c,pearl(q/.25,t*.22*(.2+k.x*2.)),disc((d-1.)*.25));}`,
 tidepearl:`vec3 img(vec2 uv,vec2 P,vec2 q){
  float h=.36,sc=R.y/min(R.y,R.x*.92);vec2 v=vec2(P.x-at.x,(uv.y-h)*sc);float r=.37*size,cy=mix(r*.85,-r*.35,k.x);
- if(v.y>0.){vec3 c=cloud(C,air(C,(uv.y-h)/(1.-h)*.95),v+5.,.36);c+=stars(P,night*1.1)*smoothstep(.1,.4,v.y);vec2 e=(v-vec2(0.,cy))/r;float d=length(e);c+=mix(WARM,LIGHT,.55)*exp(-max(d-1.,0.)*3.)*.24*glow;
+ if(v.y>0.){vec3 c=air(C,(uv.y-h)/(1.-h)*.95);c+=stars(P,night*1.1)*smoothstep(.1,.4,v.y);vec2 e=(v-vec2(0.,cy))/r;float d=length(e);c+=mix(WARM,LIGHT,.55)*exp(-max(d-1.,0.)*3.)*.24*glow;
   return mix(c,mix(pearl(e,t*.22*(.2+k.y*2.)),WARM,.22*exp(-v.y*11.)),disc((d-1.)*r));}
  float w=-v.y,z=1./(w+.05),n=fbm(vec2(P.x*z*.7,z*1.6-t*.3))-.47,b=noise(vec2(P.x*z*2.,z*5.-t*.7))-.5;float bend=(n*.16+b*.10)*(.25+1.6*k.z);
  vec3 c=water(C,P,w/(h*sc),.25+.8*k.z,at.x);vec2 e=(vec2(v.x+bend*.35*(w+.12),w*1.12+bend*w)-vec2(0.,cy))/r;float d=length(e);
  c=mix(c,mix(pearl(e,t*.22*(.2+k.y*2.)),MID,.28+.3*w),(1.-smoothstep(.96,1.03,d))*.86*exp(-w*1.9));return c+LIGHT*exp(-w*130.)*.5;}`,
 drop:`vec3 img(vec2 uv,vec2 P,vec2 q){
- vec3 c=mix(WARM,ACCENT,smoothstep(.1,1.,uv.y));c=mix(c,air(C,uv.y*.9),.18+.62*night);c=mix(c,LIGHT,exp(-sq((uv.y-.24)*6.))*.42);float hz=.17;
+ vec3 c=air(C,uv.y*.95);c=mix(c,LIGHT,exp(-sq((uv.y-.20)*7.))*.22);float hz=.17;
  float sd=length(P-vec2(at.x+.34,-.18));c+=LIGHT*(exp(-sd*8.)*.36*glow);c=mix(c,LIGHT,disc(sd-.055)*(1.-night*.35));
  if(uv.y<hz)c=mix(c,water(C,P,(hz-uv.y)/hz,.5,at.x+.34),.92);
  q=turn(q-vec2(0.,.62),.035*sin(t*.7)*(.3+k.z*1.5))+vec2(0.,.62);
@@ -93,12 +93,12 @@ drop:`vec3 img(vec2 uv,vec2 P,vec2 q){
  vec2 e=q-vec2(0.,-.06);float neck=mix(.55,1.25,k.x),y=e.y/.21,w=y<0.?sqrt(max(0.,1.-y*y)):pow(max(0.,1.-y/(1.5*neck)),1.55)*(1.+1.55*y/(1.5*neck));w*=.21;
  float inside=smoothstep(.002,-.002,abs(e.x)-w)*step(-.21,e.y)*step(e.y,.315*neck);
  if(inside>0.){float x=e.x/max(w,1e-3),z=sqrt(max(0.,1.-x*x)),yy=clamp(y,-1.,1.4);vec2 b=vec2(x*(1.1-.5*z)*.8,-yy*.62);float lens=.5+b.y*.72+.04*sin(x*3.+t*.6);
-  vec3 g=lens>.5?cloud(D,air(D,(lens-.5)*2.),b*1.4+2.,.5):water(D,b,(.5-lens)*2.,.5,.1);g+=stars(b*1.3+1.,1.-night)*step(.52,lens);g+=LIGHT*exp(-abs(lens-.5)*40.)*.5;
+  vec3 g=lens>.5?air(D,(lens-.5)*2.):water(D,b,(.5-lens)*2.,.5,.1);g+=stars(b*1.3+1.,1.-night)*step(.52,lens);g+=LIGHT*exp(-abs(lens-.5)*40.)*.5;
   float rim=pow(1.-z*sqrt(max(0.,1.-sq(min(yy,0.)))),1.6);g=mix(g,g*.55+DEEP*.25,rim*.7);g+=AIR*pow(rim,3.)*.8;vec2 hl=vec2(x,yy)-toward()*vec2(.62,.5);g+=LIGHT*(exp(-dot(hl,hl)*26.)*.9+exp(-dot(hl,hl)*5.)*.18);
   c=mix(c,g,inside);}
  return c;}`,
 giant:`vec3 img(vec2 uv,vec2 P,vec2 q){
- vec3 c=mix(air(C,uv.y*.95+.05),DEEP,.15);c=cloud(C,c,P+vec2(0.,.8),.22);c+=stars(P+2.,.25+night);
+ vec3 c=mix(air(C,uv.y*.95+.05),DEEP,.15);c+=stars(P+2.,.25+night);
  q=turn(q,mix(-.55,.55,k.z));float r=.235,squash=mix(.09,.42,k.x),d=length(q)/r;vec2 l=turn(toward(),mix(-.55,.55,k.z));
  vec2 g=vec2(q.x,q.y/squash);float rr=length(g)/r,band=smoothstep(1.28,1.31,rr)*(1.-smoothstep(2.25,2.28,rr));
  float gaps=(.42+.58*noise(vec2(rr*34.,1.)))*(.55+.45*noise(vec2(rr*90.,5.)))*smoothstep(.0,.02,abs(rr-1.93)-.02);float ang=atan(g.y,g.x);
@@ -114,10 +114,15 @@ pearl:`vec3 img(vec2 uv,vec2 P,vec2 q){vec3 c=ground(uv,P);float d=length(q)/.21
 chrome:`vec3 img(vec2 uv,vec2 P,vec2 q){
  vec3 c=ground(uv,P);float r=.31,d=length(q)/r;if(d>1.02)return c;vec2 e=turn(q/r,mix(-.5,.5,k.y)+.045*sin(t*.23));
  // A whole landscape in a circle: sky, one bright line, sea. The line is the only sharp thing inside.
- float h=mix(-.5,.62,k.x)+.035*sin(t*.31),y=e.y+(k.z-.5)*.7*sq(e.x)-h,up=y/(1.-h),dn=-y/(1.+h);vec3 ink=mix(vec3(.11,.09,.114),DEEP,.25),mid=mix(MID,AIR,night*.35),air_=mix(AIR,mix(AIR,LIGHT,.45),night);
+ float h=mix(-.5,.62,k.x)+.035*sin(t*.31),y=e.y+(k.z-.5)*.7*sq(e.x)-h,up=y/(1.-h),dn=-y/(1.+h);vec3 ink=mix(vec3(.11,.09,.114),DEEP,.25),mid=mix(MID,AIR,.30),air_=mix(AIR,mix(AIR,LIGHT,.45),night);
  vec3 sky=mix(vec3(1.),mix(WARM,LIGHT,.72),smoothstep(.0,.05,up));sky=mix(sky,air_,smoothstep(.04,.20,up));sky=mix(sky,mid,smoothstep(.18,.55,up));sky=mix(sky,ink,smoothstep(.52,1.05,up)*.85);
  vec3 sea=mix(ink,mix(DEEP,MID,.25),smoothstep(.0,.22,dn));sea=mix(sea,mid,smoothstep(.2,.54,dn));sea=mix(sea,WARM,smoothstep(.5,.9,dn));sea=mix(sea,LIGHT,smoothstep(.86,1.02,dn));
- vec3 s=mix(sea,sky,smoothstep(-1.,1.,y/fwidth(y)));vec3 sheen=pearl(q/r,t*.12);vec2 g=turn(q/r,lit-2.16);sheen-=.19*exp(-dot(g-vec2(-.36,.54),g-vec2(-.36,.54))*12.)+.67*exp(-dot(g-vec2(-.39,.54),g-vec2(-.39,.54))*155.);s=mix(s,sheen,.20);film=.5;s+=LIGHT*exp(-abs(y)*60.)*.10*glow;return mix(c,s,disc((d-1.)*r));}`,
+ vec3 s=mix(sea,sky,smoothstep(-1.,1.,y/fwidth(y)));vec3 sheen=pearl(q/r,t*.12);vec2 g=turn(q/r,lit-2.16);sheen-=.19*exp(-dot(g-vec2(-.36,.54),g-vec2(-.36,.54))*12.)+.67*exp(-dot(g-vec2(-.39,.54),g-vec2(-.39,.54))*155.);s=mix(s,sheen,.20);film=.55;s+=LIGHT*exp(-abs(y)*60.)*.10*glow;return mix(c,s,disc((d-1.)*r));}`,
 orbit:`vec3 img(vec2 uv,vec2 P,vec2 q){vec3 c=ground(uv,P);float d=length(q)/.135;return d>1.02?c:mix(c,pearl(q/.135,t*.2),disc((d-1.)*.135));}`,
+// The pearl shows only where every disc overlaps. vectors.js draws the same discs with the same numbers.
+agree:`vec3 img(vec2 uv,vec2 P,vec2 q){
+ vec3 c=ground(uv,P);int n=3+int(floor(k.x*8.+.5));float g=.5+.5*cos(t*.32),far=.02+.375*k.y*pow(1.-g,1.2),r=.17+.22*k.z,all=1.;vec2 m=vec2(0.);
+ for(int j=0;j<n;j++){float f=float(j),a=f/float(n)*TAU+t*(mod(f,2.)>.5?.11:.17),w=far*(.72+.28*sin(t*.4+f*2.1));vec2 o=w*vec2(cos(a)*1.25,-sin(a));m+=o/float(n);all*=disc((length(q-o)/r-1.)*r);}
+ if(all<=0.)return c;return mix(c,pearl((q-m)/(r*1.01),t*.2),all);}`,
 ground:`vec3 img(vec2 uv,vec2 P,vec2 q){return ground(uv,P);}`,
 }

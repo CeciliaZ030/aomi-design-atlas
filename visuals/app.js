@@ -5,9 +5,9 @@ const ROLES=['Deep','Mid','Air','Warm','Accent','Light']
 const COMMON=[['size','Size',.5,1.8],['x','Left and right',-.7,.7],['y','Up and down',-.4,.4],['speed','Speed',0,3],['light','Light angle',0,1],['glow','Glow',0,1.5],['grain','Grain',0,1.2]]
 // Ready-made pages. Each entry is a section kind and the element in it.
 const PAGES={
- Chrome:[['hero','chrome'],['proof'],['path','wave'],['split','sphere'],['audience','orbit'],['close','tidepearl']],
- Planet:[['hero','planet'],['proof'],['split','orbit'],['seam','tidepearl'],['path','wave'],['close','chrome']],
- Line:[['hero','wave'],['proof'],['trio',['sphere','infinity','ripple']],['split','pearl'],['install','glass'],['close','giant']],
+ Chrome:[['hero','chrome'],['proof'],['path','wave'],['split','sphere'],['audience','agree'],['close','tidepearl']],
+ Planet:[['hero','planet'],['proof'],['split','turning'],['seam','tidepearl'],['path','wave'],['close','chrome']],
+ Line:[['hero','infinity'],['proof'],['trio',['sphere','point','crossed']],['split','pearl'],['install','glass'],['close','agree']],
 }
 page=copyOf(PAGES.Chrome)
 try{const s=JSON.parse(localStorage.getItem(STORE));if(s){for(const id in s.state||{})if(byId[id])state[id]={...state[id],...s.state[id]};if(Array.isArray(s.page)&&s.page.every(x=>KINDS[x[0]]))page=s.page;if(byId[s.now])now=s.now}}catch{}
