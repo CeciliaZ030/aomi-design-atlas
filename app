@@ -19,7 +19,7 @@ function draw(el,fn){
 draw(cosmos,cover)
 // Pages reached from here open in the reader's own light or dark choice.
 const chosen=new URLSearchParams(location.search).get('theme')
-if(/^(light|dark)$/.test(chosen))addEventListener('click',e=>{let a=e.target.closest('a[href^="registry.html"],a[href^="chat.html"]');if(a){let u=new URL(a.href);u.searchParams.set('theme',chosen);a.href=u.href}},true)
+if(/^(light|dark)$/.test(chosen))addEventListener('click',e=>{let a=e.target.closest('a[href^="registry.html"],a[href^="chat.html"],a[href^="visuals.html"]');if(a){let u=new URL(a.href);u.searchParams.set('theme',chosen);a.href=u.href}},true)
 // The sentence on the cover. Its pearl leaves the words, joins the ring, stops at Check and at Sign, settles, and the same conversation opens.
 const ask=$('#ask'),bead=$('#pearl'),small=paint(112,112,(c,w)=>c.drawImage(pearls[0],0,0,w,w)).toDataURL()
 for(let e of [bead,$('.seed')])e.style.backgroundImage='url('+small+')'
@@ -114,8 +114,8 @@ const gcopy=['Intent · One point marks the decision that belongs to the user.',
 function lab(key,arr,i,desc,slider){
  chapter(i,desc,`<div class="lab"><div class="study"><canvas id="${key}Art"></canvas><small><span></span></small><button aria-label="Pause motion" class="pause"></button></div><div class="panel">${tabs(key,arr)}<h3></h3><p></p><label>${slider}<input type="range" min="0" max="100" value="55" aria-label="${slider}"></label></div></div>`)
 }
-lab('matter',materials,3,'Borrow the sheen of a pearl, the open spaces of lace and the warmth of paper. These are interactive studies in how light changes a surface.','Light angle')
-lab('forms',primitives,4,'Six forms connect the cinematic world to the product. Reduce each to a clear silhouette before adding depth, color or movement.','Spread')
+lab('matter',materials,3,'Borrow the sheen of a pearl, the open spaces of lace and the warmth of paper. These are interactive studies in how light changes a surface. <a href="visuals.html#silk"><u>See more in Visuals</u></a>.','Light angle')
+lab('forms',primitives,4,'Six forms connect the cinematic world to the product. Reduce each to a clear silhouette before adding depth, color or movement. <a href="visuals.html#armillary"><u>See more in Visuals</u></a>.','Spread')
 function weave(c,t,v,k){
  for(let j=0;j<k;j++){
  c.beginPath()
@@ -217,7 +217,7 @@ draw($('#waves'),(c,w,h,t)=>{
  }
 })
 all('[data-plate]').forEach(b=>b.onclick=()=>{let img=b.querySelector('img');$('#plate img').src=img.src;$('#plate img').alt=img.alt;$('#plate p').textContent=['The Observatory. Tilt the rings and keep one horizon level to anchor the scene.','The Pool. Reflect the pearl in moving water to make weightlessness visible.','The Cathedral. Repeat a tiny lace motif at architectural scale.'][+b.dataset.plate];$('#plate').showModal()})
-$('#contents .list').innerHTML='<a href="#cover">Cover</a>'+names.map((n,i)=>'<a href="#'+id(i)+'">'+n+'</a>').join('')+'<a href="registry.html">Component registry</a><a href="chat.html">Mock Chat</a>'
+$('#contents .list').innerHTML='<a href="#cover">Cover</a>'+names.map((n,i)=>'<a href="#'+id(i)+'">'+n+'</a>').join('')+'<a href="visuals.html">Visuals</a><a href="registry.html">Component registry</a><a href="chat.html">Mock Chat</a>'
 all('[data-open]').forEach(b=>b.onclick=()=>$('#'+b.dataset.open).showModal())
 all('dialog').forEach(d=>{d.onclick=e=>{if(e.target===d||e.target.closest('.close,a'))d.close()}})
 let timer

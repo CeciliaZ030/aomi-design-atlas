@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Aomi visuals</title><meta name="claude:search" content="A studio for Aomi’s moving brand pictures. Tune the color, light and motion of 22 elements, such as a pearl planet, silk, a moon gate and a wave of keys, by day or by night. A second tab builds a mock landing page from them, with sections to add, move and swap. Also a motion library, shader gallery or visual motif playground.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><style>STYLE</style></head><body>
+<header><a class="identity" href="index.html#cover" aria-label="Aomi Design Atlas">LOGO<span>aomi</span></a><nav id="views" aria-label="Visuals"><a href="#elements" aria-current="page">Elements</a><a href="#page">Mock page</a></nav><nav aria-label="Atlas"><a class="quiet" href="index.html">Atlas</a><a class="quiet" href="registry.html">Registry</a><a class="quiet" href="chat.html">Chat</a></nav></header>
+<main id="elements">
+<div class="title"><h1>Visuals</h1><p>Twenty-two moving pieces from the Atlas cover and After Sleep. Pick one, then tune its color, light and motion. The mock page uses the same settings.</p></div>
+<div id="studio"><div id="stage"><canvas></canvas><span id="caption"></span><button id="leave" class="outline">Exit full view</button><button id="pause" class="pause"></button></div>
+<div id="panel"><h2 id="name"></h2><p id="text"></p>
+<div class="row"><div class="tabs" id="mode" role="group" aria-label="Hour"><button value="day">Day</button><button value="night">Night</button></div><button class="quiet" id="alone">Full view</button></div>
+<div id="shores" class="shores" hidden></div>
+<div class="palette"><h4>Color</h4><div id="palettes"></div><div id="colors"></div></div>
+<h4>This element</h4><div id="own"></div><h4>Placement, light and film</h4><div id="shared"></div>
+<div class="row"><button class="outline" id="reset">Reset</button><button class="outline" id="undo" disabled>Undo</button><button class="outline" id="spread">Match all to this</button></div>
+<dl><div><dt>From</dt><dd id="from"></dd></div><div><dt>Fits</dt><dd id="fits"></dd></div></dl></div></div>
+<div class="bar"><h2>All elements</h2><div><button class="outline" data-all="mixed">Mixed hours</button><button class="outline" data-all="day">All day</button><button class="outline" data-all="night">All night</button><button class="outline" id="settings">Settings as text</button></div></div>
+<div id="sheet"></div>
+</main>
+<main id="page" hidden>
+<div class="title small"><h1>Mock page</h1><p>A landing page made from the elements. Swap a picture, move a section or add another. The words come from the Atlas and today’s site, and the request is a sample.</p></div>
+<div class="bar stick"><div><div class="tabs" id="presets" role="group" aria-label="Composition"></div><select id="add" aria-label="Add a section"></select></div><div><div class="tabs" id="width" role="group" aria-label="Width"><button value="desktop" aria-pressed="true">Desktop</button><button value="phone" aria-pressed="false">Phone</button></div><button class="outline" data-all="mixed">Mixed</button><button class="outline" data-all="day">Day</button><button class="outline" data-all="night">Night</button><button class="outline" id="tools">Hide tools</button></div></div>
+<div id="mock" class="desktop"></div>
+</main>
+<dialog id="trade" aria-label="Settings as text"><button class="close" aria-label="Close">×</button><h2>Settings as text</h2><p>Copy this to keep or send a tuned set. Paste another one here to use it.</p><textarea id="code" spellcheck="false" aria-label="Settings"></textarea><div class="row"><button class="primary" id="copy">Copy</button><button class="outline" id="apply">Apply this text</button></div></dialog>
+<div id="notice" role="status"></div>
+<script>
+{
+CODE
+}
+</script></body></html>

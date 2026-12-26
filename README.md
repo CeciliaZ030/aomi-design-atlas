@@ -1,11 +1,12 @@
 # Aomi Design Atlas
 
-Three self-contained pages. Open any of them in a browser. They need no network, sign-in or wallet.
+Four self-contained pages. Open any of them in a browser. They need no network, sign-in or wallet.
 
 | Page | What it is |
 | --- | --- |
 | `atlas.html` | The brand atlas. Eight chapters, from Philosophy to Applications, with working specimens and downloads. |
 | `registry.html` | The component registry. 55 entries, each with the component running live, when it shows up and its ideal shape, in production's design or in Atlas v2. Tokens are at the end. |
+| `visuals.html` | The moving pictures. 22 elements from the Atlas cover and After Sleep, each with color, light and motion controls, and a mock landing page built from them. |
 | `chat.html` | A mock Chat built from those same components. All data is synthetic. |
 
 Nothing here moves funds. The pages block every network request, and the payment and chain SDKs are replaced by stubs.
@@ -48,6 +49,7 @@ You need Node 24 and Python 3.10 or newer.
 npm install
 node scripts/build.mjs        # registry.html and chat.html
 python3 build.py              # atlas.html
+python3 scripts/visuals.py    # visuals.html, from visuals/
 ```
 
 To move to a newer production commit, check it out and regenerate everything:
@@ -68,7 +70,7 @@ node scripts/patch.mjs
 
 `stills.py` and the tests need Python Playwright and Chrome or Chromium. Set `CHROME` if it is not on your path.
 
-`python3 scripts/dist.py` writes `dist/`, a smaller copy for private hosting. Pictures and the production build load only when a page needs them. `python3 scripts/serve.py --bind <private address> --port 8787` serves that folder compressed.
+`python3 scripts/dist.py`, then `python3 scripts/visuals.py`, write `dist/`, a smaller copy for private hosting. Pictures and the production build load only when a page needs them. `python3 scripts/serve.py --bind <private address> --port 8787` serves that folder compressed.
 
 ## Test
 

@@ -119,7 +119,7 @@ In a checkout at the pinned commit, with the patch applied, the type checks for 
 
 ## With After Sleep
 
-The game's scenes and these forms share a vocabulary. Rings around a body are Orbit, circles on water are Ripple, woven light is Thread. The Atlas shows three stills from the game. Neither project imports code or assets from the other at build time.
+The game's scenes and these forms share a vocabulary. Rings around a body are Orbit, circles on water are Ripple, woven light is Thread. The Atlas shows three stills from the game. `visuals.html` redraws the game's forms as single elements and carries sixteen of its stills, eight shores by day and by night. Neither project imports code or assets from the other at build time.
 
 ## Left out
 

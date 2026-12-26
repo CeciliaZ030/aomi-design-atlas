@@ -3,7 +3,7 @@
 <style>STYLE</style>
 <body>
 <a class="skip" href="#philosophy">Skip to the first chapter</a>
-<header><a href="#cover" class="identity" aria-label="Aomi cover">LOGOaomi</a><div class="tools"><a class="quiet" href="registry.html">Registry</a><a class="quiet" href="chat.html">Chat</a><button class="quiet" data-open="contents">Index</button><button class="outline" data-open="downloads">Downloads</button></div></header>
+<header><a href="#cover" class="identity" aria-label="Aomi cover">LOGOaomi</a><div class="tools"><a class="quiet" href="visuals.html">Visuals</a><a class="quiet" href="registry.html">Registry</a><a class="quiet" href="chat.html">Chat</a><button class="quiet" data-open="contents">Index</button><button class="outline" data-open="downloads">Downloads</button></div></header>
 <main>
 <div id="cover">
 <canvas id="cosmos" role="img" aria-label="Pearl system. Drag to rotate"></canvas>
