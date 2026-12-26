@@ -1,4 +1,4 @@
-"""Builds visuals.html (one file, works offline) and dist/visuals.html with its stills in dist/assets/."""
+"""Builds visuals.html, one file that works offline, and copies it to dist/."""
 import base64, re
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent; V = ROOT / "visuals"
@@ -8,13 +8,9 @@ fonts = "".join("@font-face{font-family:%s;src:url(%s);font-display:swap;%s}" % 
 logo = (ROOT / "aomi-logo.svg").read_text()
 code = "\n".join((V / f"{n}.js").read_text() for n in ("palettes", "vectors", "shaders", "catalog", "engine", "sections", "app")).replace("LOGO", re.sub(r"\s*\n\s*", " ", logo).strip().replace("`", ""))
 page = (V / "page.html").read_text().replace("LOGO", logo).replace("STYLE", fonts + (V / "style.css").read_text())
-stills = sorted((V / "stills").glob("*.webp"))
-def write(out, url):
-    pics = "const PICS={" + ",".join(f'"{f.stem}":"{url(f)}"' for f in stills) + "}\n"
-    out.write_text(page.replace("CODE", pics + code))
 licenses = "\n".join(f.read_text() for f in sorted(ROOT.glob("*LICENSE.txt")))
 page = page.replace("</html>", "<!--\n" + licenses + "\n--></html>")
-write(ROOT / "visuals.html", lambda f: data(f, "image/webp"))
-assets = ROOT / "dist" / "assets"; assets.mkdir(parents=True, exist_ok=True)
-for f in stills: (assets / f"scene-{f.name}").write_bytes(f.read_bytes())
-write(ROOT / "dist" / "visuals.html", lambda f: f"assets/scene-{f.name}")
+html = page.replace("CODE", code)
+(ROOT / "dist").mkdir(exist_ok=True)
+for out in (ROOT / "visuals.html", ROOT / "dist" / "visuals.html"):
+    out.write_text(html)

@@ -6,7 +6,7 @@ Four self-contained pages. Open any of them in a browser. They need no network, 
 | --- | --- |
 | `atlas.html` | The brand atlas. Eight chapters, from Philosophy to Applications, with working specimens and downloads. |
 | `registry.html` | The component registry. 55 entries, each with the component running live, when it shows up and its ideal shape, in production's design or in Atlas v2. Tokens are at the end. |
-| `visuals.html` | The moving pictures. 22 elements from the Atlas cover and After Sleep, each with color, light and motion controls, and a mock landing page built from them. |
+| `visuals.html` | The moving pictures. 12 elements grown from the Material and Geometry chapters, the cover and After Sleep, each with color, light and motion controls, and a mock landing page built from them. |
 | `chat.html` | A mock Chat built from those same components. All data is synthetic. |
 
 Nothing here moves funds. The pages block every network request, and the payment and chain SDKs are replaced by stubs.

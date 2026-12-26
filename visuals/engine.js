@@ -1,6 +1,6 @@
 // One graphics context draws every picture. Each canvas on the page gets a copy, then lines and pearls on top.
-const STORE='aomi-visuals-1',copyOf=x=>JSON.parse(JSON.stringify(x)),byId=Object.fromEntries(ELEMENTS.map(e=>[e.id,e]))
-const fresh=e=>({...SHARED,p:e.s[0],mode:e.s[1],k:[...e.s[2]],own:{day:null,night:null},...(e.id==='scene'?{shore:5}:{}),...(e.s[3]||{})})
+const STORE='aomi-visuals-2',copyOf=x=>JSON.parse(JSON.stringify(x)),byId=Object.fromEntries(ELEMENTS.map(e=>[e.id,e]))
+const fresh=e=>({...SHARED,p:e.s[0],mode:e.s[1],k:[...e.s[2]],own:{day:null,night:null},...(e.s[3]||{})})
 let state=Object.fromEntries(ELEMENTS.map(e=>[e.id,fresh(e)]))
 const colorsOf=(s,mode=s.mode)=>s.own[mode]||PALETTES[s.p][mode]
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');let paused=reduced.matches
@@ -11,11 +11,6 @@ function program(id){
  if(!gl.getProgramParameter(p,gl.LINK_STATUS))console.error(id,gl.getShaderInfoLog(f),gl.getProgramInfoLog(p))
  return programs[id]={p,u:new Proxy({},{get:(o,n)=>n in o?o[n]:o[n]=gl.getUniformLocation(p,n)})}}
 if(gl)gl.bindVertexArray(gl.createVertexArray())
-const pics={}
-function picture(name){
- if(pics[name])return pics[name];const o=pics[name]={tex:gl.createTexture(),ready:false,r:1.6},put=x=>{gl.bindTexture(gl.TEXTURE_2D,o.tex);x()}
- put(()=>gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([65,108,163,255])))
- const im=new Image();im.onload=()=>{put(()=>{gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);for(const s of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,s,gl.CLAMP_TO_EDGE)});o.ready=true;o.r=im.width/im.height;wake()};im.src=PICS[name];return o}
 const clock=Object.fromEntries(ELEMENTS.map(e=>[e.id,7]))
 const views=new Map(),seen=new Set(),watch=new IntersectionObserver(es=>{es.forEach(e=>{e.isIntersecting?seen.add(e.target):seen.delete(e.target)});wake()},{rootMargin:'60px'}),sizes=new ResizeObserver(es=>{es.forEach(e=>{const v=views.get(e.target);if(v)v.dirty=true});wake()})
 // el shows element id. slot moves or scales it for one place without changing the element itself.
@@ -29,7 +24,6 @@ function render(el,v){
   if(glc.width<W||glc.height<H){glc.width=max(glc.width,W);glc.height=max(glc.height,H)}
   const{p,u}=program(name);gl.viewport(0,0,W,H);gl.useProgram(p);gl.uniform2f(u.R,W,H);gl.uniform2f(u.at,x,y);gl.uniform1f(u.t,t);gl.uniform1f(u.lit,lit);gl.uniform1f(u.grain,s.grain);gl.uniform1f(u.glow,s.glow);gl.uniform1f(u.size,size);gl.uniform1f(u.night,+night);gl.uniform1f(u.show,1/r);gl.uniform3fv(u.k,s.k)
   gl.uniform3fv(u['C[0]'],a.flatMap(rgb).map(n=>n/255));gl.uniform3fv(u['D[0]'],b.flatMap(rgb).map(n=>n/255))
-  if(v.id==='scene'){const A=picture(SHORES[s.shore]+'-day'),B=picture(SHORES[s.shore]+'-night');[A,B].forEach((o,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,o.tex)});gl.uniform1i(u.picA,0);gl.uniform1i(u.picB,1);gl.uniform1f(u.picR,A.r);gl.activeTexture(gl.TEXTURE0)}
   gl.drawArrays(gl.TRIANGLES,0,3);c.setTransform(1,0,0,1,0,0);c.drawImage(glc,0,glc.height-H,W,H,0,0,W,H)
  }else{const g=c.createLinearGradient(0,0,0,H);[0,1,2,3].forEach(i=>g.addColorStop(i/3,a[i]));c.setTransform(1,0,0,1,0,0);c.fillStyle=g;c.fillRect(0,0,W,H)}
  const f=VECTORS[v.id];if(f){const U=min(H,W*.92)*size,px=r/U;LIT=lit;c.setTransform(U,0,0,U,W/2+x*U/size,H/2-y*U/size);c.save();c.lineCap='round';f(c,tools(c,a,lit,px,night),a,s.k,t,px,v.m,night,W/U);c.restore()}
