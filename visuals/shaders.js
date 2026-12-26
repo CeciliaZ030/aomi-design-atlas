@@ -86,8 +86,8 @@ tidepearl:`vec3 img(vec2 uv,vec2 P,vec2 q){
  c=mix(c,mix(pearl(e,t*.22*(.2+k.y*2.)),MID,.28+.3*w),(1.-smoothstep(.96,1.03,d))*.86*exp(-w*1.9));return c+LIGHT*exp(-w*130.)*.5;}`,
 drop:`vec3 img(vec2 uv,vec2 P,vec2 q){
  vec3 c=air(C,uv.y*.95);c=mix(c,LIGHT,exp(-sq((uv.y-.20)*7.))*.22);float hz=.17;
- float sd=length(P-vec2(at.x+.34,-.18));c+=LIGHT*(exp(-sd*8.)*.36*glow);c=mix(c,LIGHT,disc(sd-.055)*(1.-night*.35));
- if(uv.y<hz)c=mix(c,water(C,P,(hz-uv.y)/hz,.5,at.x+.34),.92);
+ vec2 sun=at+vec2(-.25,.17);float sd=length(P-sun);c+=LIGHT*(exp(-sd*8.)*.36*glow);c=mix(c,LIGHT,disc(sd-.055)*(1.-night*.35));
+ if(uv.y<hz)c=mix(c,water(C,P,(hz-uv.y)/hz,.5,sun.x),.92);
  q=turn(q-vec2(0.,.62),.035*sin(t*.7)*(.3+k.z*1.5))+vec2(0.,.62);
  float str=smoothstep(.0011,.0004,abs(q.x)-.0006)*step(.24,q.y);c=mix(c,LIGHT,str*.9);
  vec2 e=q-vec2(0.,-.06);float neck=mix(.55,1.25,k.x),y=e.y/.21,w=y<0.?sqrt(max(0.,1.-y*y)):pow(max(0.,1.-y/(1.5*neck)),1.55)*(1.+1.55*y/(1.5*neck));w*=.21;
@@ -97,19 +97,6 @@ drop:`vec3 img(vec2 uv,vec2 P,vec2 q){
   float rim=pow(1.-z*sqrt(max(0.,1.-sq(min(yy,0.)))),1.6);g=mix(g,g*.55+DEEP*.25,rim*.7);g+=AIR*pow(rim,3.)*.8;vec2 hl=vec2(x,yy)-toward()*vec2(.62,.5);g+=LIGHT*(exp(-dot(hl,hl)*26.)*.9+exp(-dot(hl,hl)*5.)*.18);
   c=mix(c,g,inside);}
  return c;}`,
-giant:`vec3 img(vec2 uv,vec2 P,vec2 q){
- vec3 c=mix(air(C,uv.y*.95+.05),DEEP,.15);c+=stars(P+2.,.25+night);
- q=turn(q,mix(-.55,.55,k.z));float r=.235,squash=mix(.09,.42,k.x),d=length(q)/r;vec2 l=turn(toward(),mix(-.55,.55,k.z));
- vec2 g=vec2(q.x,q.y/squash);float rr=length(g)/r,band=smoothstep(1.28,1.31,rr)*(1.-smoothstep(2.25,2.28,rr));
- float gaps=(.42+.58*noise(vec2(rr*34.,1.)))*(.55+.45*noise(vec2(rr*90.,5.)))*smoothstep(.0,.02,abs(rr-1.93)-.02);float ang=atan(g.y,g.x);
- float dust=.86+.14*noise(vec2(ang*30.+t*.4,rr*60.));vec3 rc=mix(mix(WARM,LIGHT,.7),mix(ACCENT,WARM,.4),smoothstep(.3,.8,noise(vec2(rr*13.,3.))))*(.8+.3*dust);
- float shade=1.-.75*smoothstep(1.02,.90,length(vec2(dot(g/r,vec2(-l.y,l.x)),0.)))*step(dot(g,l),0.)*.9;float ra=band*gaps*(.62+.38*k.y);
- c=mix(c,rc*shade,ra*step(0.,q.y));
- if(d<1.02){vec2 e=q/r;float z=sqrt(max(0.,1.-dot(e,e))),lat=e.y+z*squash*.6;float lon=atan(e.x,z)+t*.06;float w=.05*sin(lon*4.+lat*9.)+.05*fbm(vec2(lon*3.,lat*9.));
-  float b=noise(vec2((lat+w)*8.,2.))*.6+noise(vec2((lat+w)*23.,lon*.4))*.4;vec3 s=mix(mix(ACCENT,WARM,.35),mix(LIGHT,WARM,.35),smoothstep(.25,.72,b));s=mix(s,mix(AIR,MID,.35),smoothstep(.60,.78,noise(vec2((lat+w)*13.,9.)))*.6);
-  float day=smoothstep(-.35,.75,dot(e,l)*.8+z*.42);s=mix(mix(DEEP,s,.2)*.75,s*1.06,day);s*=1.-.42*exp(-sq((e.y+squash*1.05+.02)*9.))*day;s+=mix(WARM,LIGHT,.4)*pow(1.-z,3.)*.55*day;
-  c=mix(c,s,disc((d-1.)*r));}
- c+=WARM*exp(-max(d-1.,0.)*4.)*.16*glow*step(1.,d);return mix(c,rc*shade,ra*step(q.y,0.));}`,
 pearl:`vec3 img(vec2 uv,vec2 P,vec2 q){vec3 c=ground(uv,P);float d=length(q)/.215;return d>1.02?c:mix(c,pearl(q/.215,t*.5*k.z),disc((d-1.)*.215));}`,
 chrome:`vec3 img(vec2 uv,vec2 P,vec2 q){
  vec3 c=ground(uv,P);float r=.31,d=length(q)/r;if(d>1.02)return c;vec2 e=turn(q/r,mix(-.5,.5,k.y)+.045*sin(t*.23));

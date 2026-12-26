@@ -1,8 +1,12 @@
 // Sections for the mock page. Words come from the Atlas and today's aomi.dev. Request details are samples.
 const art=(n=0)=>`<canvas data-n="${n}"></canvas>`,button=(t,c='')=>`<a href="#page" class="cta ${c}">${t}</a>`
 const request=`<div class="card"><small>Sample request</small><p class="ask">Supply 1,200 USDC to Aave on Base</p><dl><div><dt>You supply</dt><dd>1,200.00 USDC</dd></div><div><dt>You receive</dt><dd>1,200.00 aUSDC</dd></div><div><dt>Network fee</dt><dd>$0.02</dd></div><div><dt>Simulation</dt><dd class="ok">Passed</dd></div></dl><div class="acts">${button('Reject','no')}${button('Send')}</div></div>`
+// The same for scenes. flip turns the picture round, so the open side meets the words. tx and ty are for tall frames.
+const ASIDE={'scene/barrel':{x:.20,flip:true},'scene/meet':{x:.34,y:-.15,size:.9}}
+// The first scene that exists, or an element.
+const either=(...ids)=>ids.find(id=>SCENE[id]||byId[id])
 // Where the subject sits when words share the picture. Bodies move right, skies stay.
-const beside=id=>({words:true,...({chrome:{x:.29},pearl:{x:.24},planet:{x:.25,y:.02},tidepearl:{x:.2,tall:.68},drop:{x:.2},giant:{x:.2},wave:{y:.25,size:.92},infinity:{x:.30,size:.70},sphere:{x:.24},orbit:{x:.23},ripple:{x:.22},glass:{x:.24},turning:{x:.24},crossed:{x:.25,size:.76},agree:{x:.25,size:.92},point:{x:.24}}[id]||{})})
+const beside=id=>({words:true,...({chrome:{x:.29},pearl:{x:.24},planet:{x:.25,y:.02},tidepearl:{x:.2,tall:.68},drop:{x:.2},wave:{y:.25,size:.92},infinity:{x:.30,size:.70},sphere:{x:.24},orbit:{x:.23},glass:{x:.24},turning:{x:.24},crossed:{x:.25,size:.76},agree:{x:.25,size:.92},point:{x:.24}}[id]||{}),...(SCENE[id]?{x:.14}:{}),...(ASIDE[id]||{})})
 const KINDS={
  hero:{name:'Hero',start:'planet',slot:beside,html:()=>`<div class="hero over">${art()}<nav><b class="mark">LOGO aomi</b><span><a href="#page">Products</a><a href="#page">Solutions</a><a href="#page">Developers</a><a href="#page">Pricing</a></span>${button('Open app','soft')}</nav><div class="words" data-words><h1>Human intent.<br>Machine precision.</h1><p>Bring your preferred models and product APIs. Aomi turns intent into policy-checked onchain execution. You stay in control.</p><div class="acts">${button('Start with agents')}${button('Talk to Aomi','soft')}</div></div></div>`},
  proof:{name:'Names',html:()=>`<div class="proof"><p>Trusted by teams in production</p><ul><li>Sommelier</li><li>Para</li><li>Khalani</li><li>World Markets</li><li>Swig</li><li>Molinar</li></ul></div>`},

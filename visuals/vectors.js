@@ -79,8 +79,6 @@ orbit(c,T,a,k,t,px,m){
  const n=1+Math.round(k[0]*3),R=.135;for(let j=0;j<n;j++){const r=.395-.062*j,own=1-k[2],ax=1.22+own*(.42*sin(t*.16+j*2.1)-.55*j*.5),ay=.35+m[0]*.4,az=-.32+own*(j*1.05+.12*sin(t*.13+j)),q=u=>{const p=spin([r*cos(u),r*sin(u)*mix(.55,1,k[1]),0],ax,ay);return[p[0]*cos(az)-p[1]*sin(az),p[0]*sin(az)+p[1]*cos(az),p[2]]}
   for(let h=0;h<24;h++){let on=false,z=0;c.beginPath();for(let i=0;i<=10;i++){const p=q((h*10+i)/240*TAU);z+=p[2]/11;if(p[2]<0&&hypot(p[0],p[1])<R*.995){on=false;continue}on?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]);on=true}const f=clamp(.5+z/r/1.7);c.lineCap='butt';T.line(.26+.70*f,.8+.55*f)}
   const p=q(t*(.26-.04*j)+j*2.3+.6);if(p[2]>0||hypot(p[0],p[1])>R+.02)T.ball(p[0],p[1],j?.018:.027,j?'pearl':'coral')}},
-// Even rings leave one still point and fade.
-ripple(c,T,a,k,t){const n=5+Math.round(k[0]*14),r=.30+.34*k[1],s=mix(1,.22,k[2]);for(let j=0;j<n;j++){const f=((j+t*.38)%n)/n;T.ring(0,0,f*r,f*r*s);T.line((1-f)**.8*.98*clamp(f*8),1.5)}T.ball(0,0,.055,'coral')},
 // Clear discs slide over each other. Where they meet, the light grows.
 glass(c,T,a,k,t,px){const n=3+Math.round(k[0]*5),w=mix(.2,1.2,k[1]);for(let j=0;j<n;j++){const u=j*w+t*.2,m=(n-1)/2*w+t*.2;pane(c,px,.19*cos(u)-.09*cos(m),.125*sin(u)-.06*sin(m),.25+.022*j,.37*k[2],.85)}},
 // Every disc drifts on its own path. shaders.js puts the pearl where all of them overlap.

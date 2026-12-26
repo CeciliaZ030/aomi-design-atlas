@@ -6,7 +6,7 @@ Four self-contained pages. Open any of them in a browser. They need no network, 
 | --- | --- |
 | `atlas.html` | The brand atlas. Eight chapters, from Philosophy to Applications, with working specimens and downloads. |
 | `registry.html` | The component registry. 55 entries, each with the component running live, when it shows up and its ideal shape, in production's design or in Atlas v2. Tokens are at the end. |
-| `visuals.html` | The moving pictures. 16 elements grown from the Material and Geometry chapters, the cover and After Sleep, each with color, light and motion controls, and a mock landing page built from them. |
+| `visuals.html` | The moving pictures. A gallery of full scenes with an hour, glow, grain, speed and line control for each, 14 single elements grown from the Material and Geometry chapters, the cover and After Sleep, and a mock landing page built from both. |
 | `chat.html` | A mock Chat built from those same components. All data is synthetic. |
 
 Nothing here moves funds. The pages block every network request, and the payment and chain SDKs are replaced by stubs.
@@ -50,6 +50,8 @@ npm install
 node scripts/build.mjs        # registry.html and chat.html
 python3 build.py              # atlas.html
 python3 scripts/visuals.py    # visuals.html, from visuals/
+node scripts/stills.mjs visuals/scene-stills evening barrel zip    # redraw named scene stills, then build again
+python3 scripts/scenes.py     # brings the scene sketches from .cache/ into visuals/, then builds visuals.html
 ```
 
 To move to a newer production commit, check it out and regenerate everything:

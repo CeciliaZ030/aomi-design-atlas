@@ -1,9 +1,16 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Aomi visuals</title><meta name="claude:search" content="A studio for Aomi’s moving brand pictures. Tune the color, light and motion of 12 elements, such as a chrome horizon, a pearl, a wave and an infinity ribbon, by day or by night. A second tab builds a mock landing page from them, with sections to add, move and swap. Also a motion library, shader gallery or visual motif playground.">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Aomi visuals</title><meta name="claude:search" content="A gallery of Aomi’s moving brand pictures. Full scenes such as a wave of keys, a zip closed by a pearl, a tower of drawers and glass discs over water, each by day, evening or night. A second tab tunes the color, light and motion of single elements, such as a chrome horizon, a pearl and an infinity ribbon. A third builds a mock landing page from both, with sections to add, move and swap. Also a motion library, shader gallery or hero background picker.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><style>STYLE</style></head><body>
-<header><a class="identity" href="index.html#cover" aria-label="Aomi Design Atlas">LOGO<span>aomi</span></a><nav id="views" aria-label="Visuals"><a href="#elements" aria-current="page">Elements</a><a href="#page">Mock page</a></nav><nav aria-label="Atlas"><a class="quiet" href="index.html">Atlas</a><a class="quiet" href="registry.html">Registry</a><a class="quiet" href="chat.html">Chat</a></nav></header>
-<main id="elements">
-<div class="title"><h1>Visuals</h1><p>Sixteen moving pieces. Six are bodies of light, and ten are lines with one rule each. Pick one, then tune its color, light and motion. The mock page uses the same settings.</p></div>
-<div id="studio"><div id="stage"><canvas></canvas><span id="caption"></span><button id="leave" class="outline">Exit full view</button><button id="pause" class="pause"></button></div>
+<header><a class="identity" href="index.html#cover" aria-label="Aomi Design Atlas">LOGO<span>aomi</span></a><nav id="views" aria-label="Visuals"><a href="#scenes" aria-current="page">Scenes</a><a href="#elements">Elements</a><a href="#page">Mock page</a></nav><nav aria-label="Atlas"><a class="quiet" href="index.html">Atlas</a><a class="quiet" href="registry.html">Registry</a><a class="quiet" href="chat.html">Chat</a></nav></header>
+<main id="scenes">
+<h1 class="unseen">Scenes</h1>
+<div id="scene" class="stage"><canvas></canvas><button class="leave outline">Exit full view</button><button class="wider" id="whole" aria-label="Full view"></button><button class="pause"></button></div>
+<div id="about"><div aria-live="polite"><h2 id="title"></h2><p id="words"></p></div>
+<div id="dials"><div class="row"><div class="tabs" id="hour" role="group" aria-label="Hour"></div><button class="quiet" id="again">Reset</button></div><div id="knobs"></div></div></div>
+<nav id="wall" aria-label="All scenes"></nav>
+</main>
+<main id="elements" hidden>
+<div class="title"><h1>Elements</h1><p><span id="tally"></span> Pick one, then tune its color, light and motion. The mock page uses the same settings.</p></div>
+<div id="studio"><div id="stage" class="stage"><canvas></canvas><span id="caption"></span><button class="leave outline">Exit full view</button><button class="pause"></button></div>
 <div id="panel"><h2 id="name"></h2><p id="text"></p>
 <div class="row"><div class="tabs" id="mode" role="group" aria-label="Hour"><button value="day">Day</button><button value="night">Night</button></div><button class="quiet" id="alone">Full view</button></div>
 <div class="palette"><h4>Color</h4><div id="palettes"></div><div id="colors"></div></div>
@@ -14,7 +21,7 @@
 <div id="sheet"></div>
 </main>
 <main id="page" hidden>
-<div class="title small"><h1>Mock page</h1><p>A landing page made from the elements. Swap a picture, move a section or add another. The words come from the Atlas and today’s site, and the request is a sample.</p></div>
+<div class="title small"><h1>Mock page</h1><p>A landing page made from the scenes and elements. Swap a picture, move a section or add another. The words come from the Atlas and today’s site, and the request is a sample.</p></div>
 <div class="bar stick"><div><div class="tabs" id="presets" role="group" aria-label="Composition"></div><select id="add" aria-label="Add a section"></select></div><div><div class="tabs" id="width" role="group" aria-label="Width"><button value="desktop" aria-pressed="true">Desktop</button><button value="phone" aria-pressed="false">Phone</button></div><button class="outline" data-all="mixed">Mixed</button><button class="outline" data-all="day">Day</button><button class="outline" data-all="night">Night</button><button class="outline" id="tools">Hide tools</button></div></div>
 <div id="mock" class="desktop"></div>
 </main>
