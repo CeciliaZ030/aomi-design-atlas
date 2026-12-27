@@ -23,15 +23,33 @@ vec3 shade(vec3 p,vec3 n,vec3 rd,float id){if(id>2.5)return mix(studio(reflect(r
 vec3 img(vec2 uv,vec2 P,vec2 q){begin();SUN=normalize(vec3(-.75,.45,-.62));vec3 d=ray(P);vec2 h=trace(EYE,d,30.,150);vec3 e=EYE+d*(1.6-EYE.z)/d.z;vec2 w=turn(e.xy,A);float k=length((w-vec2(0.,.6))*vec2(1.2,.55));vec3 c=mix(vec3(1.,.90,.85),vec3(.90,.68,.65),smoothstep(.2,1.8,k));c=mix(c,vec3(.50,.60,.79),smoothstep(1.5,4.,k));
  if(h.x>0.){vec3 p=EYE+d*h.x,n=normal(p,.0012*h.x);c=shade(p,n,d,h.y);vec2 z=turn(p.xy,A);float s=side(z,z.x>0.?1.:-1.).x;c+=vec3(.95,.62,.54)*exp(-s*2.6)*smoothstep(-.3,1.6,z.y)*.24*(h.y>1.8&&h.y<2.5?0.:1.);}return c*(1.-.20*dot(P,P));}`,
 archive:KIT+`
-const float RR=4.,N=18.,H=1.30,M=9.;
+const float RR=3.95,N=18.,H=1.32,M=9.,CH=.66,UP=.98;float PX;bool AO=false;
 vec3 cell(vec3 p){float a=atan(p.y,p.x);return vec3(floor(a/TAU*N),floor(p.z/H),a);}
-float open_(vec2 c){float v=c.y-M*c.x/N-t*.10,w=mod(v+M*.5,M)-M*.5;return 1.75*smoothstep(.95,.12,abs(w))+.10*hash(c+40.);}
-vec2 map(vec3 p){float r=length(p.xy);vec3 c=cell(p);float ha=PI/N,a=c.z-(c.x+.5)*TAU/N;vec2 q=r*vec2(cos(a),sin(a));float z=p.z-(c.y+.5)*H,e=open_(c.xy),f=RR-e;
- float w=f*tan(ha)*.93;vec3 l=vec3(q.y,z,q.x-f-1.5);float d=box(l,vec3(min(w,.62),H*.455,1.5),.05);d=max(d,-box(l-vec3(0.,.22,.10),vec3(min(w,.62)-.07,H*.6,1.44),.02));vec2 h=vec2(d,1.);h=un(h,vec2(box(l+vec3(0.,0.,1.45),vec3(min(w,.62),H*.455,.05),.035),1.));h=un(h,vec2(length(l+vec3(0.,0.,1.58))-.075,2.));
- h=un(h,vec2(RR+.25-r,3.));float b=min(r*(ha-abs(a)),H*.5-abs(z))+.035;if(r>RR-1.98)h.x=min(h.x,max(b,.03));else h.x=min(h.x,RR-1.94-r);if(p.z>15.6)h=vec2(max(15.7-p.z,.0)+.5,0.);return h;}
-vec3 shade(vec3 p,vec3 n,vec3 rd,float id){if(id>2.5)return vec3(.13,.23,.39);if(id>1.5)return mix(asPearl(n),vec3(.60,.72,.90),.30);vec3 c=cell(p);float e=smoothstep(.2,1.4,open_(c.xy)),h=hash(c.xy+7.),up=smoothstep(0.,15.,p.z);vec3 a=mix(mix(vec3(.27,.43,.67),vec3(.36,.53,.77),h),vec3(.98,.96,.96),e);if(mod(c.x*5.+c.y*7.,53.)<1.)a=vec3(1.,.70,.63);
- float o=occ(p,n),d=clamp(.30+.55*n.z+.35*dot(n,normalize(vec3(-p.xy,3.))),0.,1.);return a*mix(vec3(.40,.50,.68),vec3(1.10,1.05,1.02),d*(.55+.6*up))*mix(.45,1.,o)*(1.+.38*e)+vec3(.95,.72,.66)*max(n.z,0.)*.20*up;}
-vec3 img(vec2 uv,vec2 P,vec2 q){begin();vec3 d=ray(P);vec2 h=trace(EYE,d,40.,170);vec3 e=EYE+d*(15.6-EYE.z)/d.z;float r=length(e.xy);vec3 sky=mix(vec3(1.,.96,.92),vec3(.62,.75,.92),smoothstep(.0,3.3,length(e.xy-vec2(-.8,-.8))));sky=mix(sky,vec3(.93,.72,.68),smoothstep(2.5,4.,r)*.8);vec3 c=sky;if(h.x>0.){vec3 p=EYE+d*h.x;c=dim(shade(p,normal(p,.001*h.x+.0008),d,h.y),vec3(.56,.66,.84),h.x-3.,.028);}vec3 o=proj(vec3(0.,0.,15.6));return c+vec3(1.,.86,.80)*exp(-length(P-o.xy)*4.2)*.26;}`,
+float open_(vec2 c){float v=c.y-M*c.x/N-t*.10,w=mod(v+M*.5,M)-M*.5;return UP*smoothstep(1.05,.12,abs(w))+.07*hash(c+40.);}
+// The key's own space: x and z across its face, y up from its foot. The face looks into the tower.
+vec3 key(vec3 p,vec3 c,float e){float a=c.z-(c.x+.5)*TAU/N,r=length(p.xy);return vec3(r*sin(a),RR+CH-e-r*cos(a),p.z-(c.y+.5)*H);}
+// A keycap: a wide foot, sides that lean in, soft corners and a face dished for a fingertip.
+float cap(vec3 l){float k=clamp(l.y/CH,0.,1.);vec2 q=l.xz/(1.-.27*k*(1.25-.25*k));float top=CH-.075*max(0.,1.-dot(l.xz,l.xz)*3.4);vec3 b=vec3(.625,top*.5,.605);vec3 d=vec3(abs(q)-b.xz+.15,0.);float side=length(max(d.xy,0.))+min(max(d.x,d.y),0.)-.15;vec2 g=vec2(side,abs(l.y-top*.5)-top*.5)+.07;return (length(max(g,0.))+min(max(g.x,g.y),0.)-.07)*.74;}
+vec2 map(vec3 p){float r=length(p.xy);vec3 c=cell(p);float e=open_(c.xy);vec3 l=key(p,c,e);vec2 h=vec2(cap(l),1.);
+ // Under a raised key: a cross-shaped stem, and the switch it rises from.
+ vec3 m=vec3(l.x,l.y+e,l.z);float st=min(box(l+vec3(0.,.55,0.),vec3(.20,.62,.07),.02),box(l+vec3(0.,.55,0.),vec3(.07,.62,.20),.02));h=un(h,vec2(st,2.));h=un(h,vec2(box(m-vec3(0.,.02,0.),vec3(.40-.10*clamp(m.y+.1,0.,.3),.22,.40-.10*clamp(m.y+.1,0.,.3)),.05),4.));
+ h=un(h,vec2(RR+CH+.08-r,3.));float ha=PI/N,a=c.z-(c.x+.5)*TAU/N,b=min(r*(ha-abs(a)),H*.5-abs(p.z-(c.y+.5)*H))+.035,in_=RR-UP-.12;if(AO)h.x+=0.;else if(r>in_)h.x=min(h.x,max(b,.03));else h.x=min(h.x,in_+.04-r);if(p.z>15.6)h=vec2(max(15.7-p.z,.0)+.5,0.);return un(h,vec2(balls(p),5.));}
+float mark(vec2 q,float h,float e){float k=floor(h*9.),d;if(k<1.)d=abs(length(q)-.12);else if(k<2.)d=min(abs(length(q-vec2(.05,0.))-.09),abs(length(q+vec2(.05,0.))-.09));else if(k<3.)d=max(abs(q.y-.040*sin(q.x*21.))*.77,abs(q.x)-.15);else if(k<4.)d=max(abs(q.y),abs(q.x)-.12);else if(k<5.)d=length(q)-.022;else return 0.;return (1.-smoothstep(.012-e*.5,.012+e,d))*min(1.,.026/e);}
+vec3 shade(vec3 p,vec3 n,vec3 rd,float id){if(id>4.5){vec3 v=asPearl(n);return v*mix(vec3(.66,.74,.90),vec3(1.03),smoothstep(-.9,.5,dot(n,normalize(vec3(-.4,.5,-.6)))))+vec3(1.,.80,.74)*pow(1.-max(dot(n,-rd),0.),3.)*.16;}
+ AO=true;float o=occ(p,n),up=smoothstep(0.,15.,p.z);AO=false;if(id>3.5)return vec3(.20,.32,.52)*mix(.5,1.15,o);if(id>2.5)return vec3(.13,.23,.39)*mix(.6,1.,o);if(id>1.5)return vec3(.76,.57,.57)*mix(.55,1.1,o);
+ vec3 c=cell(p);float ex=open_(c.xy),e=smoothstep(.12,.85,ex),h=hash(c.xy+7.);vec3 l=key(p,c,ex);vec3 a=mix(mix(vec3(.27,.43,.67),vec3(.36,.53,.77),h),vec3(.95,.94,.96),e);bool co=mod(c.x*5.+c.y*7.,53.)<1.;if(co)a=vec3(.95,.68,.62);
+ float in_=dot(n,normalize(vec3(-p.xy,0.))),face=smoothstep(.72,.95,in_),d=clamp(.30+.50*n.z+.38*dot(n,normalize(vec3(-p.xy,3.))),0.,1.);
+ a*=mix(mix(vec3(.74,.80,.90),vec3(.90,.95,1.04),e),vec3(1.05,1.05,1.04)-.09*e,face);vec3 v=a*mix(vec3(.40,.50,.68),vec3(1.10,1.05,1.02),d*(.60+.55*up))*mix(.42,1.,o)*(1.+.30*e);
+ // Light catches the rounded edge, and settles in the dish.
+ float lip=smoothstep(.35,.70,in_)*(1.-smoothstep(.80,.97,in_))*smoothstep(CH*.6,CH*.9,l.y);v+=mix(SB,cream,.5)*lip*.20;v+=cream*pow(max(dot(reflect(rd,n),normalize(vec3(-.25,.3,.9))),0.),14.)*.16*(1.-.75*e);
+ float far=length(p-EYE);v=mix(v,e>.5||co?vec3(.30,.42,.62):vec3(.93,.95,1.),mark(vec2(l.x,l.z),hash(c.xy+31.),max(far*PX*1.2,.005))*.75*face*exp(-max(far-5.,0.)*.12));return v+vec3(.95,.72,.66)*max(n.z,0.)*.20*up;}
+vec3 lit_(vec3 d,float s,float id){vec3 p=EYE+d*s;return dim(shade(p,normal(p,.001*s+.0008),d,id),vec3(.56,.66,.84),s-3.,.028);}
+vec3 img(vec2 uv,vec2 P,vec2 q){begin();PX=1./(min(R.y,R.x*.92)*LENS_);vec3 d=ray(P);
+ vec3 e=EYE+d*(15.6-EYE.z)/d.z;float r=length(e.xy);vec3 sky=mix(vec3(1.,.96,.92),vec3(.62,.75,.92),smoothstep(.0,3.3,length(e.xy-vec2(-.8,-.8))));sky=mix(sky,vec3(.93,.72,.68),smoothstep(2.5,4.,r)*.8);
+ // An edge the ray just misses keeps a share of the pixel, so edges stay smooth.
+ float s=.02,hit=-1.,id=0.,ec=0.,es=0.,ei=0.,ph=1e3,ps=0.,pi_=0.;for(int i=0;i<190;i++){vec3 p=EYE+d*s;vec2 h=map(p);if(h.y>.5&&h.x<.0009*s+.0003){hit=s;id=h.y;break;}if(h.x>ph&&pi_>.5&&ph<PX*ps){float k=1.-ph/(PX*ps);if(k>ec){ec=k;es=ps;ei=pi_;}}ph=h.x;ps=s;pi_=h.y;s+=h.x;if(s>40.)break;}
+ vec3 c=hit>0.?lit_(d,hit,id):sky;if(ec>.02&&(hit<0.||hit-es>.05))c=mix(c,lit_(d,es,ei),ec);
+ vec3 o=proj(vec3(0.,0.,15.6));return c+vec3(1.,.86,.80)*exp(-length(P-o.xy)*4.2)*.26*(id>4.5?.25:1.);}`,
 beads:KIT+`
 const float W=.80,G=7.5;
 float edge(float r){return 4.+3.2*sin(r*.42-t*.12)+1.1*sin(r*.93+1.+t*.12);}
@@ -73,7 +91,7 @@ vec3 img(vec2 uv,vec2 P,vec2 q){begin();SUN=normalize(vec3(-.65,.55,-.75));vec3 
 const {sin,cos,PI,hypot,min,max}=Math,TAU=PI*2,clamp=x=>max(0,min(1,x))
 const FORMS={
 zip(t){return{lines:[],balls:[[0,.12,-.42,.80]]}},
-archive(){return{lines:[],balls:[]}},
+archive(t){return{lines:[],balls:[[.95+.12*sin(t*TAU/22),.75+.16*sin(t*TAU/16),6.4,.92],[-1.0+.1*sin(t*TAU/19+1),1.35+.14*sin(t*TAU/14+2),8.6,.36],[-.75+.08*sin(t*TAU/17+3),-1.55+.12*sin(t*TAU/13+4),4.6,.19],[1.5+.1*sin(t*TAU/21+5),-1.2+.12*sin(t*TAU/18),10.5,.30]]}},
 beads(){return{lines:[],balls:[]}},
 meet(t){const a=.5+.5*cos((t+6)*TAU/24),s=.95+1.35*(1-a);return{lines:[],balls:[[.55-.18*s,-.05+.05*sin(t*TAU/12),0,1.45],[.75+.98*s,.35+.45*s,-.1,.78],[-2.9,1.35+.12*sin(t*TAU/18),.4,.24],[-2.2,-1.6+.1*sin(t*TAU/14+2),.2,.36]]}},
 inside(t){return{lines:[],balls:[[.25*sin(t*TAU/26),-.15+.2*sin(t*TAU/18),6.2,.62]]}},
@@ -81,7 +99,7 @@ lock(){return{lines:[],balls:[]}},
 }
 const LIST=[
 ['zip','The zip','Two sides come together, one tooth at a time. A pearl does the closing.',[0,0,-7.6],[-.55,.15,0],1.02],
-['archive','The archive','You look up a tower of drawers. The right ones open by themselves and climb to the light.',[-1.1,-.9,0],[.9,.75,14],.72],
+['archive','The archive','You look up a tower of keys. They rise in turn and climb to the light. A pearl floats in the space they leave.',[-1.1,-.9,0],[.9,.75,14],.72],
 ['beads','The count','White rods with no end. The beads cross over one by one, and the count keeps itself.',[-1.2,-2.8,-6.6],[6.0,2.2,0],.95],
 ['meet','Two drops','A small drop leaves a large one and comes back. The straight lines behind them bend and straighten.',[0,0,-7],[0,0,0],1.18],
 ['inside','One surface','A single smooth wall with no start and no end. A pearl leads the way through.',[.5,-.35,0],[-.3,.35,9],.62],
