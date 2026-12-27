@@ -21,7 +21,7 @@ function drawScene(el,v){
  c.setTransform(1,0,0,1,0,0)
  if(look.glow>0){c.save();c.globalCompositeOperation='screen';c.globalAlpha=look.glow;if('filter'in c){c.filter=`blur(${W*.010}px)`;c.drawImage(el,0,0)}else{const k=max(1,Math.round(W*.012));soft.width=Math.ceil(W/k);soft.height=Math.ceil(H/k);soft.getContext('2d').drawImage(el,0,0,soft.width,soft.height);c.imageSmoothingQuality='high';c.drawImage(soft,0,0,W,H)}c.restore()}
  gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));const ms=performance.now()-t0;v.n=(v.n||0)+1
- if(moving&&v.n>2){if(ms>22&&a*b>9e4)v.g*=clamp(max(.5,sqrt(18/ms)));else if(ms<7&&v.n>30&&v.g<1&&!v.up){v.up=1;v.g=min(1,v.g*1.25)}}
+ if(moving&&v.n>2){if(ms>22&&a*b>2.2e5)v.g*=clamp(max(.5,sqrt(18/ms)));else if(ms<7&&v.n>30&&v.g<1&&!v.up){v.up=1;v.g=min(1,v.g*1.25)}}
  // On a very slow machine, leave as much time for the page as the picture took.
  rest=performance.now()+(ms>40?min(ms,900):0);if(words)readable(el,v,W,H)}
 let rest=0

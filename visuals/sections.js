@@ -2,7 +2,7 @@
 const art=(n=0)=>`<canvas data-n="${n}"></canvas>`,button=(t,c='')=>`<a href="#page" class="cta ${c}">${t}</a>`
 const request=`<div class="card"><small>Sample request</small><p class="ask">Supply 1,200 USDC to Aave on Base</p><dl><div><dt>You supply</dt><dd>1,200.00 USDC</dd></div><div><dt>You receive</dt><dd>1,200.00 aUSDC</dd></div><div><dt>Network fee</dt><dd>$0.02</dd></div><div><dt>Simulation</dt><dd class="ok">Passed</dd></div></dl><div class="acts">${button('Reject','no')}${button('Send')}</div></div>`
 // The same for scenes. flip turns the picture round, so the open side meets the words. tx and ty are for tall frames.
-const ASIDE={'scene/barrel':{x:.20,flip:true},'scene/meet':{x:.34,y:-.15,size:.9}}
+const ASIDE={'scene/barrel':{x:.40,flip:true},'scene/meet':{x:.34,y:-.15,size:.9}}
 // The first scene that exists, or an element.
 const either=(...ids)=>ids.find(id=>SCENE[id]||byId[id])
 // Where the subject sits when words share the picture. Bodies move right, skies stay.
